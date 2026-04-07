@@ -1,0 +1,9 @@
+{
+  "title": "Week 6",
+  "description": "Encryption, Modes & Key Management",
+  "pages": [
+    "encryption",
+    "opera-modes",
+    "KM-and-FIPS"
+  ]
+}

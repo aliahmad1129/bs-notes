@@ -3,3 +3,26 @@ title: Week 3
 ---
 
 # Information Security - Week 3
+import { WeekOverview } from '@/components/week-overview';
+
+<WeekOverview
+  title="Algebraic Structures in Cryptography"
+  description="Exploring the foundational mathematical sets—Groups, Rings, and Fields—that make modern encryption algorithms possible."
+  modules={[
+    {
+      title: "Group Theory",
+      description: "The foundational algebraic structure containing a set of elements and a single operation.",
+      link: "/docs/info-sec/w3/group-theory"
+    },
+    {
+      title: "Rings",
+      description: "Upgrading groups to handle two operations (Addition and Multiplication) simultaneously.",
+      link: "/docs/info-sec/w3/rings"
+    },
+    {
+      title: "Fields",
+      description: "The ultimate mathematical structure where addition, subtraction, multiplication, and perfect division all exist.",
+      link: "/docs/info-sec/w3/fields"
+    }
+  ]}
+/>

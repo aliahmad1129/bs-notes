@@ -1,0 +1,145 @@
+---
+title: Security Mechanisms
+description: Technical implementations, protocols, and algorithms used to enforce security principles.
+---
+
+import { MathWrapper } from '@/components/mdx/math-wrapper';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Security Mechanisms
+
+While security *principles* (like Least Privilege) are the abstract goals of a system, security **mechanisms** are the technical implementations—the actual tools, protocols, and algorithms used to enforce those goals.
+
+## Categorization: Specific vs. Pervasive
+
+In cybersecurity architecture, mechanisms are divided into two broad classes based on their scope within a system.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+  {/* Specific Mechanisms */}
+  <div className="bg-card border border-border/50 rounded-xl p-6 shadow-sm">
+    <div className="flex items-center gap-3 border-b border-border/50 pb-3 mb-4">
+      <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center border border-blue-500/30">
+        <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+      </div>
+      <h3 className="font-bold text-lg text-foreground">Specific Mechanisms</h3>
+    </div>
+    <p className="text-sm text-muted-foreground mb-4">These operate at specific protocol layers (like OSI layers) to provide targeted services.</p>
+    <ul className="space-y-3 text-sm text-muted-foreground list-disc pl-5 marker:text-blue-500">
+      <li><strong>Encipherment:</strong> Mathematical algorithms to transform data into unreadable formats (Confidentiality).</li>
+      <li><strong>Digital Signatures:</strong> Cryptographic data appended to prove sender identity and prevent tampering (Authenticity/Integrity).</li>
+      <li><strong>Access Control:</strong> ACLs defining who can read, write, or execute resources.</li>
+      <li><strong>Traffic Padding:</strong> Inserting "bogus" data into a stream to defeat traffic analysis attacks.</li>
+    </ul>
+  </div>
+
+  {/* Pervasive Mechanisms */}
+  <div className="bg-card border border-border/50 rounded-xl p-6 shadow-sm">
+    <div className="flex items-center gap-3 border-b border-border/50 pb-3 mb-4">
+      <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center border border-purple-500/30">
+        <svg className="w-5 h-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+      </div>
+      <h3 className="font-bold text-lg text-foreground">Pervasive Mechanisms</h3>
+    </div>
+    <p className="text-sm text-muted-foreground mb-4">These are not layer-specific; they support the overall security posture of the entire environment.</p>
+    <ul className="space-y-3 text-sm text-muted-foreground list-disc pl-5 marker:text-purple-500">
+      <li><strong>Security Audit Trail:</strong> Chronological record of system activities (logs) for examination of security events.</li>
+      <li><strong>Security Labels:</strong> Tags attached to data (e.g., "Top Secret") that help automated systems enforce policies.</li>
+      <li><strong>Event Detection:</strong> Real-time monitoring for abnormal activities, often via Intrusion Detection Systems (IDS).</li>
+    </ul>
+  </div>
+</div>
+
+### Technical Mechanisms by Goal
+
+A Bachelor's level understanding requires mapping these tools to the security service they provide:
+
+| Security Goal | Primary Mechanism | Technical Implementation Examples |
+| :--- | :--- | :--- |
+| **Confidentiality** | Encipherment | AES (Symmetric), RSA (Asymmetric), VPN Tunnels. |
+| **Integrity** | Data Integrity / Hashing | SHA-256 hashes, Digital Signatures, HMAC. |
+| **Authentication** | Authentication Exchange | Kerberos, Multi-Factor Authentication (MFA), Biometrics. |
+| **Availability** | Redundancy & Recovery | Load Balancers, DDoS Mitigation, Cloud Backups. |
+| **Non-Repudiation** | Notarization / Signatures | Digital Signatures, Trusted Third Party (TTP) logging. |
+
+---
+
+## Implementation Challenges
+
+Deploying these mechanisms involves trade-offs that go beyond pure code:
+1. **Computational Overhead:** Strong encryption (like RSA with large keys) requires more CPU cycles, introducing latency in real-time systems or draining batteries in IoT devices.
+2. **Key Management:** Cryptography is only as secure as the protection of the keys. Distributing, storing, and revoking keys is the most common point of failure.
+3. **False Positives:** Detection mechanisms (anomaly-based IDS) may mistakenly flag legitimate traffic as an attack, causing major business disruption if set to active "Prevention" mode (IPS).
+
+---
+
+## Deep Dive: Cryptographic Mechanisms
+
+This is the "how" of data protection. Think of it as the difference between a house key and a mailbox.
+
+<div className="bg-card border border-border/50 rounded-xl shadow-sm my-6 overflow-hidden">
+  <div className="p-5 border-b border-border/50 bg-muted/20">
+    <h4 className="font-bold text-foreground">Symmetric Encryption (Secret Key)</h4>
+  </div>
+  <div className="p-5">
+    <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+      <li><strong>The Concept:</strong> One single key is used to both encrypt and decrypt the data.</li>
+      <li><strong>The Mechanism:</strong> Algorithms like <strong>AES-256</strong>. It is incredibly fast and efficient for bulk data (like encrypting hard drives).</li>
+      <li><strong>The Challenge:</strong> <em>Key Distribution.</em> How do you get the key to the recipient safely? If an attacker sniffs the key during delivery, the system collapses.</li>
+    </ul>
+  </div>
+</div>
+
+<div className="bg-card border border-border/50 rounded-xl shadow-sm my-6 overflow-hidden">
+  <div className="p-5 border-b border-border/50 bg-muted/20">
+    <h4 className="font-bold text-foreground">Asymmetric Encryption (Public Key)</h4>
+  </div>
+  <div className="p-5">
+    <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+      <li><strong>The Concept:</strong> Uses a mathematically linked key pair. Anything encrypted with the Public Key can only be decrypted by the Private Key.</li>
+      <li><strong>The Mechanism:</strong> Algorithms like <strong>RSA</strong> or <strong>ECC</strong>. You give your Public Key to the world but keep your Private Key a secret.</li>
+      <li><strong>The Use Case:</strong> Solves the distribution problem. However, it is computationally "heavy" (slow), so it is mostly used to securely exchange a fast <em>symmetric</em> key for the session.</li>
+    </ul>
+    <MathWrapper title="Asymmetric Logic">
+      $$ C = E_{Public}(P) \quad \implies \quad P = D_{Private}(C) $$
+    </MathWrapper>
+  </div>
+</div>
+
+---
+
+## Deep Dive: Access Control Mechanisms
+
+This is the "who" of security—enforcing the Principle of Least Privilege.
+
+* **Role-Based Access Control (RBAC):** Permissions are tied to *Roles*, not individuals. You don't give "John" access to the server; you put John in the "SysAdmin" group. It’s easy to manage at scale.
+* **Attribute-Based Access Control (ABAC):** The "next level." It grants access based on a combination of attributes: *Subject* (Who), *Resource* (What), and *Environment* (Where/When). 
+  * *Logic:* "Allow Manager to access Payroll only if they are on the Office WiFi during Business Hours." It is highly granular and supports Context-Aware Zero Trust.
+
+---
+
+## Deep Dive: Integrity Mechanisms (Hashing)
+
+Hashing is often confused with encryption, but it’s a **one-way street**.
+
+<Callout title="The Avalanche Effect" type="warn">
+An algorithm (like SHA-256) takes an input and produces a fixed-size string. If even one bit of the original file changes, the resulting hash changes completely.
+</Callout>
+
+* **The Goal:** To ensure Integrity. 
+* **Bachelor's Level Tip:** Remember that hashes **cannot** be "decrypted" back to the original text. They are used for verifying passwords (storing the hash, not the plaintext) and checking if a downloaded file has been tampered with.
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Symmetric vs Asymmetric Speed:</strong> Symmetric (AES) is exceptionally fast and used for bulk data. Asymmetric (RSA) is mathematically complex, slow, and primarily used for secure key exchanges and digital signatures.</li>
+    <li><strong className="text-indigo-500">Hashing is NOT Encryption:</strong> Encryption provides Confidentiality and is reversible (two-way). Hashing provides Integrity and is irreversible (one-way).</li>
+    <li><strong>RBAC vs ABAC:</strong> RBAC uses static groups (Roles). ABAC uses dynamic, environmental context (Time, Location, Device State).</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** The concrete software and hardware controls (algorithms, ACLs, protocols) that bring theoretical security principles to life.
+* **Core Mechanism:** They map to the CIA triad. Encryption mechanisms ensure Confidentiality, Hashing ensures Integrity, and Load Balancing ensures Availability.
+* **Significance:** Knowing *which* mechanism to use is critical. Overusing heavy mechanisms (like RSA everywhere) causes system latency, while underusing them leaves data exposed. Modern security relies on combining them efficiently.

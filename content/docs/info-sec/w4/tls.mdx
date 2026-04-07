@@ -1,0 +1,96 @@
+---
+title: The TLS Handshake
+description: How principles and mechanisms unite to create a secure, encrypted web session.
+---
+
+import { MathWrapper } from '@/components/mdx/math-wrapper';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# The TLS Handshake
+
+In a standard **TLS (Transport Layer Security)** handshake—the "S" in HTTPS—all the abstract principles and technical mechanisms we previously discussed work together in a highly choreographed sequence. 
+
+Their unified goal is to turn a public, untrusted connection into a perfectly private, tamper-proof tunnel. Think of TLS as a strict three-stage process: **Authentication, Key Exchange, and Bulk Encryption.**
+
+---
+
+## Stage 1: The Handshake (Authentication)
+
+When you navigate to `https://google.com`, your browser doesn't know if it's actually talking to Google or a hacker trying to intercept traffic.
+
+<div className="bg-card border border-border/50 p-6 rounded-xl shadow-sm my-6">
+  <ul className="space-y-3 text-sm text-muted-foreground list-none">
+    <li>🔹 **The Mechanism:** Asymmetric Encryption (RSA or ECC) and Digital Certificates.</li>
+    <li>🔹 **The Action:** Google sends its <em>Public Key</em> locked inside a <em>Digital Certificate</em>. This certificate has been signed by a trusted third party known as a Certificate Authority (CA).</li>
+    <li>🔹 **The Validation:** Your browser uses the CA’s public key (pre-installed on your OS) to verify the digital signature on Google's certificate. This definitively proves Google is who they say they are.</li>
+  </ul>
+</div>
+
+---
+
+## Stage 2: The Secret Swap (Key Exchange)
+
+Now that we trust the server, we need a way to encrypt our data. Asymmetric encryption is too slow for sending high-definition video or large files. We desperately need to establish a fast **Symmetric Key**.
+
+<div className="bg-card border border-border/50 p-6 rounded-xl shadow-sm my-6">
+  <ul className="space-y-3 text-sm text-muted-foreground list-none">
+    <li>🔹 **The Mechanism:** Diffie-Hellman (DH) or RSA Key Transport.</li>
+    <li>🔹 **The Action:** The browser and server use the server's mathematically proven Public Key to securely negotiate a brand-new, temporary <strong>Session Key</strong> (a symmetric key).</li>
+    <li>🔹 **The Result:** Because this was negotiated using heavy asymmetric encryption, an eavesdropper watching the network "handshake" cannot mathematically deduce what the final Session Key is.</li>
+  </ul>
+</div>
+
+---
+
+## Stage 3: The Tunnel (Bulk Encryption & Integrity)
+
+Once the handshake is over and the Session Key is established, the heavy lifting begins.
+
+<div className="bg-card border border-border/50 p-6 rounded-xl shadow-sm my-6">
+  <ul className="space-y-3 text-sm text-muted-foreground list-none">
+    <li>🔹 **The Mechanism:** Symmetric Encryption (AES) and Hashing (SHA-256).</li>
+    <li>🔹 **The Action:** Every packet sent between you and the server is now rapidly encrypted using that negotiated Session Key via AES.</li>
+    <li>🔹 **Integrity Check:** For every single message, a Message Authentication Code (MAC)—which is essentially a keyed hash—is attached. If a hacker tries to modify a packet in transit, the hash won't match, and your browser will immediately drop the connection.</li>
+  </ul>
+</div>
+
+---
+
+## Summary for the Bachelor's Level
+
+The entire TLS architecture maps perfectly to the security goals we established:
+
+| Step | Mechanism Used | Security Goal |
+| :--- | :--- | :--- |
+| **Identity Check** | Digital Certificates / Public Key | Authentication |
+| **Secret Sharing** | Asymmetric Encryption (RSA/DH) | Confidentiality (Setup phase) |
+| **Data Transfer** | Symmetric Encryption (AES) | Confidentiality (Bulk phase) |
+| **Tamper Proofing** | Hashing (HMAC/SHA) | Integrity |
+
+---
+
+## Why "Session" Keys? (Forward Secrecy)
+
+Why don't we just use one master symmetric key for everything? Because of a critical security principle called **Forward Secrecy**.
+
+<Callout title="The Power of Forward Secrecy" type="info">
+If a hacker records all your encrypted network traffic today, and then successfully steals Google’s "Master" Private Key a year from now, they <strong>still cannot decrypt</strong> today's traffic. 
+
+This is because the Session Key used to encrypt your data was entirely unique to that one specific conversation and was permanently deleted from memory as soon as you closed the browser tab.
+</Callout>
+
+---
+
+## Exam Critical Points
+<div className="bg-red-500/5 border-l-4 border-red-500 p-4 rounded-xl my-6 shadow-sm">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-red-500">TLS is a Hybrid System:</strong> It leverages the security/distribution power of Asymmetric Encryption to set up the connection, and then switches to the speed of Symmetric Encryption for the actual data transfer.</li>
+    <li><strong className="text-red-500">The Role of the CA:</strong> Without a Certificate Authority signing the digital certificate, Asymmetric encryption provides Confidentiality but fails at Authentication (you could be encrypting data securely for an attacker).</li>
+    <li><strong>Forward Secrecy</strong> guarantees that compromised long-term keys do not compromise past session keys.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** Transport Layer Security is the foundational cryptographic protocol securing the modern internet (HTTPS).
+* **Core Mechanism:** A three-step orchestration: Authenticate identity via certificates, securely negotiate a symmetric session key via asymmetric math, and use that fast symmetric key to encrypt bulk data while attaching hashes to prevent tampering.
+* **Significance:** TLS perfectly demonstrates Defense in Depth and Complete Mediation. It proves that practical security requires combining multiple distinct mechanisms (Hashing + Symmetric + Asymmetric) to achieve comprehensive CIA protection.

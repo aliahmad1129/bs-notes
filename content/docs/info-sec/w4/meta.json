@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../.source/json-schema/docs.meta.json",
+  "title": "Week 4",
+  "pages": [
+    "sec-principals",
+    "sec-mechanics",
+    "tls"
+  ]
+}

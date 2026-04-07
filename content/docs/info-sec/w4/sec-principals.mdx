@@ -1,0 +1,179 @@
+---
+title: Security Design Principles
+description: High-level guidelines for building robust, resilient, and attack-resistant systems.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Security Design Principles
+
+Security design principles are high-level guidelines for building systems that are robust and resilient from the start. For a Bachelor's level understanding, these principles are the architectural "best practices" that ensure a system's **Confidentiality, Integrity, and Availability (CIA)** are maintained even under severe attack.
+
+## Foundational Principles (Saltzer & Schroeder)
+
+Originally published in 1975, these eight principles remain the gold standard for secure software and system design.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">1. Least Privilege</h4>
+    <p className="text-sm text-foreground mb-2">Users or processes should only have the minimum permissions needed to do their job.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> If a student only needs to <em>read</em> a file, don't give them <em>edit</em> or <em>delete</em> rights.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">2. Fail-Safe Defaults</h4>
+    <p className="text-sm text-foreground mb-2">Systems should deny access by default. If something breaks, it should "fail" into a secure state.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> A locked door that stays locked during a power outage is fail-safe for security.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">3. Economy of Mechanism</h4>
+    <p className="text-sm text-foreground mb-2">Keep the design as simple and small as possible.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> Simple code is easier to check for bugs; complex code hides vulnerabilities.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">4. Complete Mediation</h4>
+    <p className="text-sm text-foreground mb-2">Every single access attempt must be checked every time.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> Don't just check an ID at the front gate; check it again at the classroom and the lab door.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">5. Open Design</h4>
+    <p className="text-sm text-foreground mb-2">Security shouldn't depend on keeping the "blueprint" secret (Avoid Security by Obscurity).</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> A good lock is secure even if you know how it works; it only opens if you have the key.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">6. Separation of Privilege</h4>
+    <p className="text-sm text-foreground mb-2">Require more than one condition to grant access to sensitive tasks.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> Like a bank vault that needs two different people to turn two different keys simultaneously.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">7. Least Common Mechanism</h4>
+    <p className="text-sm text-foreground mb-2">Minimize sharing resources between different users.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> If everyone uses the same "shared" folder, one infected file can reach everyone.
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">8. Psychological Acceptability</h4>
+    <p className="text-sm text-foreground mb-2">Security must be easy enough that users actually use it correctly.</p>
+    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm text-muted-foreground">
+      <strong>Simple Term:</strong> If a password policy is too hard, people will just write their passwords on sticky notes.
+    </div>
+  </div>
+</div>
+
+---
+
+## Modern Design Principles
+
+As systems have evolved into the cloud and distributed networks, newer principles have become essential:
+
+* **Defense in Depth:** Use multiple, independent layers of security. *(Concept: Even if an attacker gets past the firewall, they still face encryption and multi-factor authentication).*
+* **Minimize Attack Surface:** Reduce the number of ways an attacker can get in. *(Concept: Turn off unused ports, delete old accounts, and remove unnecessary software).*
+* **Zero Trust Architecture:** Never trust, always verify—even inside your own network. *(Concept: Treat every request as if it comes from a hostile source on the public internet).*
+
+---
+
+## Applied Principles: The Secure Banking App
+
+To bridge the gap between abstract principles and technical mechanisms, let’s apply them to a Secure Banking App using a layered defense strategy (Defense in Depth).
+
+<div className="space-y-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-blue-500 mb-1">1. Least Privilege</h4>
+    <p className="text-sm text-muted-foreground"><strong>Scenario:</strong> A call center employee helps a customer.</p>
+    <p className="text-sm text-foreground mt-2"><strong>Mechanism (RBAC):</strong> They are assigned a Customer Service Role, allowing them to `SELECT` (read) specific rows but restricting them from `DROP` (deleting) tables or seeing full masked 16-digit credit card numbers.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-purple-500 mb-1">2. Complete Mediation</h4>
+    <p className="text-sm text-muted-foreground"><strong>Scenario:</strong> A user logs in and tries to transfer $5,000.</p>
+    <p className="text-sm text-foreground mt-2"><strong>Mechanism (Session Tokens):</strong> The system validates the JWT (JSON Web Token) for *every* API call (`/transfer-funds`). For high-value transfers, it triggers **Step-up Authentication** (TOTP or fingerprint).</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-green-500 mb-1">3. Fail-Safe Defaults</h4>
+    <p className="text-sm text-muted-foreground"><strong>Scenario:</strong> The database server crashes during a transfer.</p>
+    <p className="text-sm text-foreground mt-2"><strong>Mechanism (Atomic Transactions):</strong> Using ACID properties, if $100 is deducted but the deposit fails, the transaction rolls back. The default state is no money moved.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-orange-500 mb-1">4. Minimize Attack Surface</h4>
+    <p className="text-sm text-muted-foreground"><strong>Scenario:</strong> Communicating with external payment gateways.</p>
+    <p className="text-sm text-foreground mt-2"><strong>Mechanism (API Gateway):</strong> The core database is hidden behind a DMZ. Only hardened endpoints are open; SSH/RDP ports are strictly closed to the public internet.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-red-500 mb-1">5. Economy of Mechanism</h4>
+    <p className="text-sm text-muted-foreground"><strong>Scenario:</strong> Designing the login logic.</p>
+    <p className="text-sm text-foreground mt-2"><strong>Mechanism (Standard Libraries):</strong> Avoid "rolling your own crypto." Developers use well-vetted libraries like OpenSSL or Bcrypt for hashing instead of complex custom algorithms.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-teal-500 mb-1">6. Psychological Acceptability</h4>
+    <p className="text-sm text-muted-foreground"><strong>Scenario:</strong> Enforcing 2FA.</p>
+    <p className="text-sm text-foreground mt-2"><strong>Mechanism (Biometrics):</strong> The app uses FaceID or TouchID. It is highly secure but takes one second, ensuring users don't bypass or disable the security.</p>
+  </div>
+</div>
+
+---
+
+## Attack Analysis: When Principles Break
+
+Analyzing attacks at the Bachelor's level involves identifying exactly which architectural "promise" was broken.
+
+### 1. SQL Injection (SQLi)
+An adversary inserts malicious SQL code into an input field to manipulate the backend database.
+* **Failure 1 (Trust No One):** The system incorrectly trusts user input, treating "data" as "executable code."
+* **Failure 2 (Least Privilege):** The web app connects using an "admin" account, allowing the attacker to `DROP TABLE Users` instead of just reading data.
+* **Failure 3 (Economy of Mechanism):** Using complex string concatenation instead of standardized parameters.
+* **The Fix:** Use **Prepared Statements**. This mechanism pre-compiles queries and treats input strictly as literal values.
+
+### 2. Man-in-the-Middle (MitM)
+An attacker secretly relays and alters communication between the app and the server.
+* **Failure 1 (Complete Mediation):** Failing to verify the server's identity for *every* new session allows proxy insertion.
+* **Failure 2 (Fail-Safe Defaults):** The app "fails open," allowing connections even if the SSL certificate is invalid.
+* **Failure 3 (Open Design):** Relying on network secrecy instead of robust encryption.
+* **The Fix:** Use **Certificate Pinning** (trusting only one specific bank certificate) and **HSTS** (forcing HTTPS).
+
+### Principles vs. Practice (Banking Summary)
+
+| Feature | Principle at Risk | If it Fails... | Mechanism to Fix |
+| :--- | :--- | :--- | :--- |
+| **Login Input** | Trust No One | **SQL Injection:** Attacker steals the database. | Prepared Statements / Sanitization |
+| **WiFi Connection** | Complete Mediation | **MitM:** Attacker sniffs your password. | TLS Encryption & Certificate Pinning |
+| **Database Access** | Least Privilege | **Privilege Escalation:** Low-level bug becomes total breach. | Restricted User Roles (RBAC) |
+| **Error Messages** | Economy of Mechanism | **Information Leakage:** Verbose errors expose DB structure. | Generic Error Pages |
+
+---
+
+## Exam Critical Points
+<div className="bg-red-500/5 border-l-4 border-red-500 p-4 rounded-xl my-6 shadow-sm">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-red-500">Security by Obscurity is a flaw.</strong> The <em>Open Design</em> principle dictates that a system must remain secure even if the attacker knows its exact architecture, relying solely on key secrecy.</li>
+    <li><strong className="text-red-500">Fail-Safe vs Fail-Open:</strong> Fail-safe means defaulting to a <em>denied</em> state during errors to protect confidentiality, even at the cost of availability.</li>
+    <li>A single attack (like SQLi) usually indicates the failure of <strong>multiple</strong> design principles simultaneously (e.g., lack of input validation + violation of least privilege).</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** High-level architectural rules (like Saltzer & Schroeder's 8 principles and modern Zero Trust concepts) that dictate how secure software should behave.
+* **Core Mechanism:** They enforce boundaries. Whether through Least Privilege (restricting power), Complete Mediation (checking every request), or Economy of Mechanism (keeping code simple).
+* **Significance:** Principles act as the blueprint. Without them, deploying technical mechanisms (like firewalls or encryption) results in a fragile system easily bypassed by logic flaws like SQLi or MitM attacks.

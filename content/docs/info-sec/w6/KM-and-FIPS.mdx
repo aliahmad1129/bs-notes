@@ -1,0 +1,92 @@
+---
+title: Key Management & Hardware
+description: Lifecycle strategies and FIPS 140-2 hardware standards for securing cryptographic keys.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Key Management & FIPS Hardware
+
+Encryption algorithms are publicly known. Therefore, the absolute security of any ciphertext relies 100% on the secrecy of the key. 
+
+Implementing both **key rotation policies** and **FIPS 140-2 security levels** provides a comprehensive defense-in-depth strategy. While FIPS standards ensure the *physical and logical integrity* of the "vault" where keys live, rotation policies minimize the *impact of a breach* if a key is ever compromised.
+
+---
+
+## 1. Key Rotation Policy: The Lifecycle Strategy
+
+Key rotation is the practice of regularly retiring old cryptographic keys and replacing them with new ones.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-2">Scheduled Rotation</h4>
+    <p className="text-sm text-muted-foreground">Keys are changed at fixed intervals (e.g., every 90 days) based on data sensitivity and regulatory requirements like PCI DSS or HIPAA.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-orange-500 mb-2">Event-Driven Rotation</h4>
+    <p className="text-sm text-muted-foreground">Emergency rotation is triggered by specific security events, such as an employee with administrative access leaving the company or a suspected system breach.</p>
+  </div>
+</div>
+
+### Benefits of Rotation
+* **Limits Exposure Window:** If an attacker steals a key, it becomes useless once the rotation occurs.
+* **Reduces "Key Wear":** Limiting how much data is encrypted with a single key makes cryptanalysis (cracking the code by observing massive amounts of ciphertext) exponentially harder.
+
+---
+
+## 2. FIPS 140-2: The Hardware Benchmark
+
+The Federal Information Processing Standard (FIPS) 140-2 defines the strict security requirements for the **cryptographic modules** themselves (the hardware and software housing the keys). 
+
+It is divided into four increasing levels of security:
+
+| Level | Focus | Primary Requirements |
+| :--- | :--- | :--- |
+| **Level 1** | Basic Security | Uses at least one approved algorithm; no specific physical security mechanisms required. |
+| **Level 2** | Tamper Evidence | Adds requirements for **tamper-evident** seals or coatings and role-based authentication. |
+| **Level 3** | Tamper Resistance | Requires physical resistance to intrusion, **identity-based authentication**, and strict logical separation of critical data interfaces. |
+| **Level 4** | Environmental Protection | Provides the highest security, including "tamper-active" responses like **automatic zeroization** (erasing keys) if an intrusion, voltage spike, or thermal attack is detected. |
+
+---
+
+## 3. Combining Them in Practice
+
+In a high-security enterprise environment, you combine physical hardware constraints with logical lifecycle policies to create a **"Secure Enclave"**.
+
+<div className="bg-card border border-border/50 rounded-xl overflow-hidden shadow-sm my-6">
+  <div className="p-5 border-b border-border/50 bg-muted/20">
+    <h4 className="font-bold text-foreground">The Secure Enclave Architecture</h4>
+  </div>
+  <div className="p-5 space-y-4">
+    <div>
+      <span className="font-bold text-blue-500">The Hardware (FIPS):</span>
+      <p className="text-sm text-muted-foreground mt-1">You store your keys in a **FIPS 140-2 Level 3** Hardware Security Module (HSM). This makes the keys physically impossible to extract in plaintext, even if someone steals the server chassis.</p>
+    </div>
+    <div>
+      <span className="font-bold text-purple-500">The Policy (Rotation):</span>
+      <p className="text-sm text-muted-foreground mt-1">You configure your Key Management Service (KMS) to automatically rotate those keys every 6 months.</p>
+    </div>
+  </div>
+</div>
+
+<Callout title="The Ultimate Result" type="info">
+This combined architecture ensures that even if a highly sophisticated attacker manages to bypass the physical FIPS protections (which is incredibly hard), any key they *might* have found will soon expire and become useless anyway.
+</Callout>
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Key Wear:</strong> A major reason for scheduled key rotation. The more data encrypted with one key, the more sample data cryptanalysts have to perform pattern analysis.</li>
+    <li><strong className="text-indigo-500">FIPS Level 3 vs Level 4:</strong> Level 3 requires resistance to physical entry. Level 4 actively monitors environmental variables (like extreme temperature drops used to freeze RAM) and will self-destruct the keys (Zeroization) if triggered.</li>
+    <li>Security is bipartite: FIPS secures the <em>container</em>, while Rotation Policy secures the <em>lifecycle</em>.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** The operational protocols and physical hardware standards used to generate, store, and retire encryption keys.
+* **Core Concept:** Key rotation limits the damage window of a stolen key. FIPS 140-2 guarantees that the hardware storing the keys is resilient against physical tampering and environmental attacks.
+* **Significance:** Cryptography without robust key management is security theater. Relying solely on strong math (AES-256) is pointless if the key is stored in a plaintext file or kept indefinitely without rotation.

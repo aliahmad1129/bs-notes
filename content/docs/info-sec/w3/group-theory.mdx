@@ -1,0 +1,130 @@
+---
+title: Group Theory
+description: The foundational algebraic structure containing a set of elements and a single operation.
+---
+
+import { MathWrapper } from '@/components/mdx/math-wrapper';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Group Theory
+
+In cryptography, we cannot just use normal math because computers have size limits. We need closed mathematical "universes" where numbers behave predictably. This is where **Algebraic Structures** come in.
+
+The simplest and most foundational algebraic structure is called a **Group**.
+
+## What is a Group?
+
+Think of a Group as an exclusive VIP Club. To be a "Group", you need two things:
+1. **A Set ($G$):** A collection of items (like integers: $... -2, -1, 0, 1, 2 ...$).
+2. **An Operation ($*$):** A rule to combine two items (like Addition $+$ or Multiplication $\times$).
+
+For the club $(G, *)$ to be legally called a **Group**, it *must* pass four strict rules (Axioms).
+
+<div className="space-y-4 my-6">
+  <div className="bg-card border border-border/50 p-5 rounded-xl shadow-sm flex flex-col md:flex-row gap-4 items-start">
+    <div className="bg-blue-500/10 text-blue-500 font-bold px-3 py-1 rounded-lg border border-blue-500/20 text-center min-w-[40px]">1</div>
+    <div>
+      <h4 className="font-bold text-foreground mb-1">Closure</h4>
+      <p className="text-sm text-muted-foreground mb-2">If you take any two members of the club and combine them, the result must ALSO be a member of the club. No outsiders allowed.</p>
+      <div className="bg-black/10 dark:bg-black/40 p-2 rounded text-xs font-mono">If a ∈ G and b ∈ G, then (a * b) ∈ G.</div>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 p-5 rounded-xl shadow-sm flex flex-col md:flex-row gap-4 items-start">
+    <div className="bg-purple-500/10 text-purple-500 font-bold px-3 py-1 rounded-lg border border-purple-500/20 text-center min-w-[40px]">2</div>
+    <div>
+      <h4 className="font-bold text-foreground mb-1">Associativity</h4>
+      <p className="text-sm text-muted-foreground mb-2">When combining three members, the grouping (where you put the brackets) doesn't matter.</p>
+      <div className="bg-black/10 dark:bg-black/40 p-2 rounded text-xs font-mono">(a * b) * c = a * (b * c)</div>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 p-5 rounded-xl shadow-sm flex flex-col md:flex-row gap-4 items-start">
+    <div className="bg-green-500/10 text-green-500 font-bold px-3 py-1 rounded-lg border border-green-500/20 text-center min-w-[40px]">3</div>
+    <div>
+      <h4 className="font-bold text-foreground mb-1">Identity Element</h4>
+      <p className="text-sm text-muted-foreground mb-2">There must be a "ghost" member ($e$). If you combine any member with the ghost, they stay exactly the same.</p>
+      <div className="bg-black/10 dark:bg-black/40 p-2 rounded text-xs font-mono">a * e = a  (and)  e * a = a</div>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 p-5 rounded-xl shadow-sm flex flex-col md:flex-row gap-4 items-start">
+    <div className="bg-orange-500/10 text-orange-500 font-bold px-3 py-1 rounded-lg border border-orange-500/20 text-center min-w-[40px]">4</div>
+    <div>
+      <h4 className="font-bold text-foreground mb-1">Inverse Element</h4>
+      <p className="text-sm text-muted-foreground mb-2">Every member must have a "partner" ($a^{-1}$). When they combine, they obliterate each other and become the ghost (Identity element).</p>
+      <div className="bg-black/10 dark:bg-black/40 p-2 rounded text-xs font-mono">a * a⁻¹ = e  (and)  a⁻¹ * a = e</div>
+    </div>
+  </div>
+</div>
+
+<Callout title="The Abelian Upgrade" type="info">
+If a group passes a 5th rule—**Commutativity** ($a * b = b * a$)—it becomes a special, high-tier group known as an **Abelian Group**.
+</Callout>
+
+---
+
+## Step-by-Step Problem Solving
+
+Let's test our understanding by checking if different sets are Groups.
+
+### Question 1: Are Integers under Addition $(\mathbb{Z}, +)$ a Group?
+* **Step 1 (Closure):** Take two integers (e.g., $5$ and $3$). $5 + 3 = 8$. $8$ is an integer. *Pass.*
+* **Step 2 (Associative):** $(1 + 2) + 3 = 1 + (2 + 3) \implies 6 = 6$. *Pass.*
+* **Step 3 (Identity):** Is there a number that changes nothing? Yes, **$0$**. ($5 + 0 = 5$). *Pass.*
+* **Step 4 (Inverse):** Does every integer have a partner that results in $0$? Yes, negative numbers. ($5 + (-5) = 0$). *Pass.*
+* **Conclusion:** **YES.** $(\mathbb{Z}, +)$ is a Group! Because $A + B = B + A$, it is also an Abelian Group.
+
+---
+
+### Question 2: Are Natural Numbers under Addition $(\mathbb{N}, +)$ a Group?
+*(Note: $\mathbb{N} = \{1, 2, 3, 4 ...\}$)*
+* **Step 1 (Closure):** $2 + 3 = 5$. $5 \in \mathbb{N}$. *Pass.*
+* **Step 2 (Associative):** Addition is always associative. *Pass.*
+* **Step 3 (Identity):** We need a number $e$ where $5 + e = 5$. The answer is $0$. However, **$0$ is NOT a Natural Number**. 
+* **Conclusion:** **NO.** It fails the identity rule. $(\mathbb{N}, +)$ is not a group.
+
+---
+
+### Question 3: Are Integers under Multiplication $(\mathbb{Z}, \times)$ a Group?
+* **Step 1 (Closure):** $5 \times 3 = 15$. Integer $\times$ Integer = Integer. *Pass.*
+* **Step 2 (Associative):** Multiplication is associative. *Pass.*
+* **Step 3 (Identity):** $5 \times e = 5$. The ghost is **$1$**. $1 \in \mathbb{Z}$. *Pass.*
+* **Step 4 (Inverse):** We need a partner for $5$ that equals $1$. $5 \times x = 1 \implies x = \frac{1}{5}$. But **$\frac{1}{5}$ is a fraction, not an integer!**
+* **Conclusion:** **NO.** Most elements do not have integer inverses. $(\mathbb{Z}, \times)$ is not a group.
+
+---
+
+### Question 4: Is the set of Even Integers under Addition a Group?
+*(Set: $... -4, -2, 0, 2, 4 ...$)*
+* **Step 1 (Closure):** Even $+$ Even $=$ Even. ($2 + 4 = 6$). *Pass.*
+* **Step 2 (Associative):** Addition is associative. *Pass.*
+* **Step 3 (Identity):** $2 + 0 = 2$. $0$ is an even integer. *Pass.*
+* **Step 4 (Inverse):** The inverse of $4$ is $-4$. Both are even integers. *Pass.*
+* **Conclusion:** **YES.** It is a valid group.
+
+---
+
+### Question 5: What is the Identity and Inverse of 7 in the Group of Real Numbers under Addition $(\mathbb{R}, +)$?
+* **Step 1 (Identify Operation):** The operation is addition ($+$).
+* **Step 2 (Find Identity):** The identity element $e$ under addition is always $0$ because $a + 0 = a$.
+* **Step 3 (Find Inverse):** To find the inverse of $7$, we solve $7 + a^{-1} = 0$. 
+* **Step 4 (Solve):** $a^{-1} = -7$.
+* **Conclusion:** The Identity is **$0$** and the Inverse is **$-7$**.
+
+---
+
+## Exam Critical Points
+<div className="bg-red-500/5 border-l-4 border-red-500 p-4 rounded-r-xl my-6">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-red-500">Commutativity is NOT required for a basic Group.</strong> A group only needs Closure, Associativity, Identity, and Inverse.</li>
+    <li><strong className="text-red-500">The Abelian Trigger:</strong> If the question asks if it is an <em>Abelian</em> group, you MUST prove $a * b = b * a$.</li>
+    <li>The Identity element for Addition is always $0$. The Identity element for Multiplication is always $1$.</li>
+    <li>Integers ($\mathbb{Z}$) form a group under Addition, but they <strong>fail</strong> under Multiplication because fractions (inverses) do not exist in $\mathbb{Z}$.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** A mathematical set bound by a single operation that behaves perfectly predictably without breaking its own rules.
+* **Core Axioms:** Closure (stays inside the set), Associativity (brackets don't matter), Identity (a do-nothing element), and Inverse (a reset element).
+* **Significance:** Cryptography relies on "Finite Groups" to scramble data using keys. Because the group follows strict rules, we are mathematically guaranteed that a decryption key (the Inverse) will perfectly reset the ciphertext back to the plaintext (the Identity).

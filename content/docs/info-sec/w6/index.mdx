@@ -3,3 +3,26 @@ title: Week 6
 ---
 
 # Information Security - Week 6
+import { WeekOverview } from '@/components/week-overview';
+
+<WeekOverview
+  title="Encryption, Modes & Key Management"
+  description="Diving deeper into encryption processes, block cipher modes of operation, and securing cryptographic hardware."
+  modules={[
+    {
+      title: "Encryption Fundamentals",
+      description: "The mathematical process of converting plaintext into ciphertext and its core methodologies.",
+      link: "/docs/info-sec/w6/encryption"
+    },
+    {
+      title: "Modes of Operation",
+      description: "How block ciphers apply encryption to large streams of data.",
+      link: "/docs/info-sec/w6/opera-modes"
+    },
+    {
+      title: "Key Management & Hardware",
+      description: "Lifecycle strategies and FIPS 140-2 hardware standards for securing cryptographic keys.",
+      link: "/docs/info-sec/w6/KM-and-FIPS"
+    }
+  ]}
+/>

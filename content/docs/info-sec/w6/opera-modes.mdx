@@ -1,0 +1,100 @@
+---
+title: Modes of Operation
+description: How block ciphers apply encryption to large streams of data.
+---
+
+import { MathWrapper } from '@/components/mdx/math-wrapper';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Modes of Operation
+
+When we talk about **Block Ciphers** (like **AES**), we are dealing with algorithms that encrypt data in fixed-size chunks (e.g., 128 bits). However, most data—like a PDF or a high-definition video—is much larger than one block.
+
+**Modes of Operation** are the strategies used to apply a block cipher to a sequence of blocks. At a Bachelor's level, you need to understand that choosing the wrong mode can make even the strongest encryption (AES-256) completely useless.
+
+---
+
+## 1. Electronic Codebook (ECB) — The "Never Use This" Mode
+
+This is the simplest mode. Each block of plaintext ($P_i$) is encrypted independently using the exact same key ($k$).
+
+<MathWrapper title="ECB Logic">
+$$ C_i = E_k(P_i) $$
+</MathWrapper>
+
+* **The Flaw:** Identical plaintext blocks produce identical ciphertext blocks.
+* **The Visual Failure:** If you encrypt a bitmap image of a penguin in ECB mode, the "pattern" of the penguin is still visible in the encrypted data. It hides the specific color details, but completely leaks the *structure*.
+* **Verdict:** Only used for very small, random data (like a single key), never for messages or files.
+
+---
+
+## 2. Cipher Block Chaining (CBC) — The Classic Choice
+
+To solve the pattern problem, CBC "chains" the blocks together using an **Initialization Vector (IV)** and XOR ($\oplus$) operations.
+
+* **The Logic:** Each plaintext block is XORed with the *previous* ciphertext block before being encrypted.
+* **The Benefit:** Identical plaintext blocks now result in completely different ciphertext.
+* **The Requirement:** You need a random **IV** for the first block so that the same message encrypted twice looks different both times.
+* **The Weakness:** It is **sequential**. You cannot encrypt block #10 until block #9 is finished. This makes it slow on modern multi-core CPUs. It is also vulnerable to "Padding Oracle" attacks.
+
+---
+
+## 3. Counter Mode (CTR) — The Speed Demon
+
+CTR turns a block cipher into a **Stream Cipher**. Instead of encrypting the data directly, it encrypts a "counter" value (a nonce + a sequence number) and XORs that result with the plaintext.
+
+<MathWrapper title="CTR Logic">
+$$ C_i = P_i \oplus E_k(\text{nonce} + i) $$
+</MathWrapper>
+
+* **The Benefit (Parallelism):** Since each block only depends on the counter and the key, you can encrypt block #1 and block #100 at the exact same time. It’s incredibly fast.
+* **The Risk (Nonce Reuse):** If you ever use the same nonce/counter with the same key twice, an attacker can XOR the two ciphertexts together and completely recover the plaintext.
+
+---
+
+## 4. Galois/Counter Mode (GCM) — The Modern Standard
+
+GCM is the "gold standard" used in **TLS 1.3**. It is an **AEAD** (Authenticated Encryption with Associated Data) mode.
+
+* **The Logic:** It combines **CTR mode** (for speed/encryption) with a **Galois Field** multiplication (for authentication).
+* **The "Killer Feature":** It provides **Integrity** and **Confidentiality** at the same time. If an attacker changes even one bit of the ciphertext, the decryption will fail with a hard error.
+* **The Benefit:** It prevents "bit-flipping" attacks where an attacker changes an encrypted "0" to a "1" to alter a transaction amount without knowing the key.
+
+---
+
+## Summary Comparison Table
+
+| Mode | Parallel? | Pattern Hiding? | Authenticated? | Best Use Case |
+| :--- | :--- | :--- | :--- | :--- |
+| **ECB** | Yes | <span className="text-red-500 font-bold">No</span> | No | Almost never |
+| **CBC** | No | Yes | No | Legacy systems / Disk encryption |
+| **CTR** | Yes | Yes | No | High-speed streaming |
+| **GCM** | Yes | Yes | <span className="text-green-500 font-bold">Yes</span> | **Web traffic (HTTPS), VPNs** |
+
+---
+
+## Bachelor's Level Tip: The "Malleability" Problem
+
+<Callout title="Ciphertext Malleability" type="warn">
+In modes like CBC or CTR (without a Message Authentication Code - MAC), the ciphertext is **malleable**. 
+
+An attacker might not be able to *read* your message, but they can *change* it. For example, in an encrypted bank transfer, an attacker could flip bits in the encrypted "Amount" field. Even if they don't know what the new amount is, they've successfully tampered with the data. 
+
+This is exactly why **GCM** is the preferred choice today—it catches that tampering immediately via its built-in authentication tag.
+</Callout>
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">ECB Weakness:</strong> ECB fails because equal plaintext blocks map to equal ciphertext blocks, leaking structural data.</li>
+    <li><strong className="text-indigo-500">CBC Dependency:</strong> CBC cannot be heavily parallelized because block $N$ requires the output of block $N-1$ to begin its XOR operation.</li>
+    <li><strong>GCM Supremacy:</strong> GCM is the industry standard because it offers the speed of CTR mode while inherently solving the malleability problem through built-in AEAD integrity checking.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** The strategic algorithms used to apply a fixed-size block cipher (like AES) to large, variable-length files or data streams.
+* **Core Concept:** Modes manipulate how the output of one block affects the next. The goal is to hide patterns, maximize CPU parallelism, and prevent tampering.
+* **Significance:** Even the most secure encryption algorithm in the world is vulnerable if implemented with a weak mode (like ECB) or a malleable mode (like plain CTR without a MAC). Modern security relies on GCM for comprehensive safety.
