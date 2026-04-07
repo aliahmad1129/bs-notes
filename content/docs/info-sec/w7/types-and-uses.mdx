@@ -1,0 +1,81 @@
+---
+title: Types & Uses
+description: Visible vs. Invisible signatures and their applications in modern industry.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Types of Digital Signatures
+
+In enterprise environments (such as Adobe Acrobat or corporate portals), digital signatures can be applied in different ways depending on the compliance and visual requirements of the document.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-blue-500 mb-2">1. Visible Digital Signatures</h4>
+    <p className="text-sm text-foreground mb-2">This signature is physically rendered on the document's pages, looking like an actual handwritten signature that was scanned and placed digitally.</p>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
+      <li>Often includes visual metadata like the signer's name, the exact timestamp, location, and a badge indicating digital certificate validity.</li>
+      <li><strong>Purpose:</strong> Helps human viewers easily see and verify the signer's identity directly on the screen or when printed.</li>
+      <li><strong>Example:</strong> A signature block at the bottom of a PDF invoice or a signed HR contract.</li>
+    </ul>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-purple-500 mb-2">2. Invisible Digital Signatures</h4>
+    <p className="text-sm text-foreground mb-2">There is no visual mark or text placed on the document pages themselves. The signature is embedded deep within the file's metadata.</p>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
+      <li>Software like Adobe Reader will show a blue banner at the top of the screen stating "Signed and all signatures are valid."</li>
+      <li><strong>Purpose:</strong> Used when the visual layout of the document cannot be altered, but mathematical proof of integrity is still required.</li>
+      <li><strong>Example:</strong> Signing a background software executable file or a macro script.</li>
+    </ul>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm md:col-span-2">
+    <h4 className="font-bold text-green-500 mb-2">3. Approval vs. Certifying Signatures</h4>
+    <p className="text-sm text-foreground mb-2">These are workflow-specific classifications:</p>
+    <ul className="text-sm text-muted-foreground list-disc pl-4 space-y-2">
+      <li><strong>Approval Signature:</strong> A standard signature applied by individuals (like a manager approving a request). Multiple people can apply approval signatures to the same document without invalidating previous ones.</li>
+      <li><strong>Certifying Signature:</strong> Typically applied by the document creator. It "locks" the document. The creator can specify what changes are allowed (e.g., "Users can only fill in form fields, but cannot alter text"). If unauthorized changes occur, the entire certification breaks.</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+## Industry Applications (Uses)
+
+Because digital signatures are legally recognized under IT laws in most countries (e.g., Information Technology Act, 2000 in India; ESIGN Act in the USA), they have fundamentally transformed how industries operate.
+
+### E-Governance
+Governments use digital signatures to eliminate massive amounts of paper overhead and prevent fraud in citizen services.
+* **Filing Income Tax Returns:** Citizens securely submit financial data, proving it came from them.
+* **Submitting Applications:** Applying for licenses or grants without physically visiting a government office.
+* **Internal Government Approvals:** Securely signing state documents and legislative orders.
+
+### E-Commerce
+The foundation of modern digital business relies on non-repudiation.
+* **Digital Invoices and Bills:** Proving to clients that an invoice legitimately originated from the vendor and hasn't been altered by a hacker intercepting the email.
+* **Online Contracts:** Validating B2B (Business-to-Business) vendor agreements with immediate legal binding power.
+
+### Banking & Finance
+Financial institutions face the highest risk of fraud, requiring the strictest signature protocols.
+* **Digital Fund Transfers:** Authenticating massive institutional wire transfers (SWIFT network).
+* **Loan Agreements:** Allowing customers to remotely sign mortgage and loan papers.
+* **Secure Communications:** Ensuring that daily batch files exchanged between international banks are perfectly authentic and pure.
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Legal Equivalence:</strong> In most modern jurisdictions, a verified digital signature carries the exact same legal weight as a wet-ink physical signature in a court of law.</li>
+    <li><strong className="text-indigo-500">Visible vs Invisible:</strong> The core cryptography remains <em>exactly the same</em> for both. The only difference is whether the software renders a visual stamp on the page UI.</li>
+    <li><strong>Certifying Signatures:</strong> Remember that certifying signatures restrict future modifications to a document to prevent unauthorized alterations in a multi-step workflow.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** The practical deployment of digital signature cryptography into UI workflows and legal industries.
+* **Core Mechanisms:** Software allows signatures to be visible (like a stamp), invisible (metadata only), or certifying (locking the document from future edits).
+* **Significance:** By providing legal validity, non-repudiation, and total integrity, digital signatures allow sensitive sectors like Finance and Government to operate entirely online, saving billions in paper and logistical costs.

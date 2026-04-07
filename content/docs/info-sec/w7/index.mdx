@@ -3,3 +3,31 @@ title: Week 7
 ---
 
 # Information Security - Week 7
+import { WeekOverview } from '@/components/week-overview';
+
+<WeekOverview
+  title="Hashing & Digital Signatures"
+  description="Understanding one-way mathematical functions and how they form the foundations of digital authenticity, integrity, and non-repudiation."
+  modules={[
+    {
+      title: "Cryptographic Hashing",
+      description: "Understanding one-way mathematical functions, the 6 key properties, and modern hashing algorithms.",
+      link: "/docs/info-sec/w7/hashing"
+    },
+    {
+      title: "Digital Signatures (Theory)",
+      description: "The cryptographic equivalent of a handwritten seal, ensuring authenticity and non-repudiation.",
+      link: "/docs/info-sec/w7/digi-signatures"
+    },
+    {
+      title: "The Signature Process",
+      description: "Step-by-step breakdown of how a document is hashed, signed, sent, and verified.",
+      link: "/docs/info-sec/w7/signature-process"
+    },
+    {
+      title: "Types & Uses",
+      description: "Visible vs. Invisible signatures and their applications in modern industry.",
+      link: "/docs/info-sec/w7/types-and-uses"
+    }
+  ]}
+/>

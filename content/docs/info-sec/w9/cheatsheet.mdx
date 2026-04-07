@@ -1,0 +1,151 @@
+---
+title: "Midterm Cheatsheet"
+description: "A high-density rapid review guide mapped to the official course syllabus."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Midterm Cheatsheet
+
+This rapid-review guide is strictly aligned with your official course topics. It uses high-density tables and classical Markdown structures for quick exam preparation.
+
+---
+
+## 1. Math Foundations I: Divisibility & Equations
+
+<Callout title="Exam Rule" type="info">
+$\text{GCD}(A, 0) = |A|$, but $\text{GCD}(0, 0)$ is undefined. If $\text{GCD}(A, B) = 1$, the numbers are **Coprime** (or relatively prime).
+</Callout>
+
+| Concept | Rule / Formula | Key Takeaway |
+| :--- | :--- | :--- |
+| **Divisibility** | $A = B \cdot Q$ (Remainder = $0$) | Modulo operation ($A \pmod B = 0$) confirms divisibility. |
+| **Euclidean Algorithm** | $A = BQ + R \implies \text{GCD}(A,B) = \text{GCD}(B,R)$ | Shift variables until $R = 0$. The last non-zero $R$ is the GCD. |
+| **Linear Diophantine (LDE)** | $ax + by = c$ | **Existence Rule:** Has integer solutions *if and only if* $\text{GCD}(a,b)$ perfectly divides $c$. |
+| **Homogeneous LDE** | $ax + by = 0$ | Always has the trivial solution $(0,0)$. |
+
+---
+
+## 2. Math Foundations II: Primes & CRT
+
+| Concept | Definition & Exam Notes |
+| :--- | :--- |
+| **Prime Numbers** | Divisible only by 1 and itself. **2** is the only even prime. **1** is NOT prime. Primes are the backbone of RSA. |
+| **Congruence** | $A \equiv B \pmod N$ mathematically means $N$ perfectly divides $(A - B)$. |
+| **Modular Inverse** | $A \cdot A^{-1} \equiv 1 \pmod M$. **Rule:** The inverse ONLY exists if $\text{GCD}(A, M) = 1$. |
+| **Chinese Remainder Theorem**| Solves simultaneous modulo equations: $X \equiv a_i \pmod{m_i}$. |
+| **CRT Prerequisite** | The moduli ($m_1, m_2 \dots$) MUST be pairwise relatively prime (coprime). |
+| **CRT Master Formula** | $X = (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1} + \dots) \pmod M$ |
+
+---
+
+## 3. Algebraic Structures
+
+<Callout title="The Hierarchy" type="warn">
+Every Field is a Ring, and every Ring is a Group. But a Group is not necessarily a Ring.
+</Callout>
+
+| Structure | Operations | Required Axioms |
+| :--- | :--- | :--- |
+| **Group** | 1 (e.g., $+$) | 1. Closure<br/>2. Associativity<br/>3. Identity Element (e.g., $0$)<br/>4. Inverse Element<br/>*(If Commutative $\implies$ Abelian Group)* |
+| **Ring** | 2 ($+$, $\times$) | 1. Must be an Abelian Group under addition.<br/>2. Must be Closed/Associative under multiplication.<br/>3. Must satisfy the **Distributive Property**. |
+| **Field** | 2 ($+$, $\times$) | 1. Must be a Commutative Ring with Identity.<br/>2. **Every non-zero element MUST have a multiplicative inverse.** (This allows perfect division). |
+
+*Note: **Finite Fields (Galois Fields)** like $GF(p)$ are only valid if $p$ is a Prime Number.*
+
+---
+
+## 4. Security Principles & Mechanisms
+
+### The CIA Triad + Extensions
+
+* **Confidentiality:** No unauthorized reading (Encryption).
+* **Integrity:** No unauthorized writing/altering (Hashing).
+* **Availability:** Systems remain accessible (Backups, DDoS mitigation).
+* **Non-Repudiation:** Sender cannot deny sending the message (Digital Signatures).
+
+### Saltzer & Schroeder Design Principles
+
+| Principle | Meaning in Practice |
+| :--- | :--- |
+| **Fail-Safe Defaults** | Default to "Deny". If a system breaks, it locks down, it does not open up. |
+| **Complete Mediation** | Every single access request must be checked against privileges, every time. |
+| **Open Design** | Security rests on the secrecy of the *key*, not hiding how the algorithm works. |
+| **Least Privilege** | Give users only the bare minimum permissions needed to do their job. |
+| **Separation of Duties** | Require multiple distinct people to complete one highly sensitive task. |
+
+---
+
+## 5. Cryptography (Symmetric, Asymmetric, Encryption)
+
+### The Two Paradigms
+
+| Feature | Symmetric Cryptography (AES) | Asymmetric Cryptography (RSA/ECC) |
+| :--- | :--- | :--- |
+| **Keys Used** | 1 Shared Secret Key | 2 Linked Keys (Public & Private) |
+| **Speed** | Extremely Fast | Very Slow (Heavy computation) |
+| **Primary Goal** | Bulk Data Confidentiality | Secure Key Exchange & Signatures |
+| **Major Flaw** | Key Distribution is highly dangerous | Computationally heavy / Large keys |
+
+### Block Cipher Modes of Operation (Encryption)
+
+| Mode | Parallel? | Characteristics & Verdict |
+| :--- | :--- | :--- |
+| **ECB** | Yes | Identical plaintext = identical ciphertext. Leaks visual patterns. **Do not use.** |
+| **CBC** | No | Chains blocks via XOR. Good, but sequential/slow. Vulnerable to padding attacks. |
+| **CTR** | Yes | Turns blocks into streams via a nonce. Fast. Fails catastrophically if nonce reused. |
+| **GCM** | Yes | **Gold Standard.** Provides high speed AND Integrity via AEAD (Authentication). |
+
+---
+
+## 6. Hashing & Digital Signatures
+
+### Cryptographic Hashing Requirements
+Hashing is a **one-way** mathematical function. A secure hash (like SHA-256) must be:
+1.  **Deterministic:** Same input always yields the same exact output.
+2.  **Pre-image Resistant:** Impossible to reverse-engineer the hash back to the original file.
+3.  **Collision Resistant:** Impossible to find two different files that yield the same hash.
+4.  **Avalanche Effect:** Changing 1 single bit of input radically changes the entire output hash.
+
+### Digital Signatures
+
+<Callout title="Key Usage Reversal" type="info">
+In encryption, you use the Receiver's Public Key to lock data. In Digital Signatures, you use the **Sender's Private Key** to sign data.
+</Callout>
+
+| Phase | Action | Key Used |
+| :--- | :--- | :--- |
+| **Creation (Sender)** | Sender hashes the document $\rightarrow$ *encrypts* the hash. | Sender's **Private Key** |
+| **Verification (Receiver)** | Receiver *decrypts* the signature to reveal the original hash $\rightarrow$ compares it to a freshly generated hash. | Sender's **Public Key** |
+
+**Signature Types:**
+* **Visible:** Appears on the UI (like a scanned handwritten signature on a PDF).
+* **Invisible:** Embedded purely in the metadata.
+* **Certifying:** Locks the document and restricts future modifications.
+
+---
+
+## 7. Key Management
+
+Security rests entirely on the key. Key Management defines the administration of these keys.
+
+### The 10-Stage Lifecycle
+1. **Generation:** Created using high-quality RNGs.
+2. **Establishment:** Safely distributed (KDC or PKI).
+3. **Installation:** Configured in secure modules (HSMs).
+4. **Storage:** Kept in HSMs. *Never* stored in plaintext.
+5. **Usage:** Actively used under strict RBAC policies.
+6. **Backup (Escrow):** Encrypted copies stored off-site for disaster recovery of *active* keys.
+7. **Rotation:** Periodically replacing keys to limit data exposure (reduce blast radius / key wear).
+8. **Archival:** Storing *expired* keys solely to decrypt historical data or verify old signatures.
+9. **Revocation:** Invalidating a key *before* expiration due to a breach.
+10. **Destruction:** Permanent erasure via **Zeroization** to prevent forensic recovery.
+
+### Key Terminology
+
+| Term | Definition |
+| :--- | :--- |
+| **KDC** | Key Distribution Center. Distributes temporary session keys in real-time. |
+| **KMS** | Key Management System. Automates the entire enterprise lifecycle (rotation, archival). |
+| **Envelope Enc.** | Master Key encrypts $\rightarrow$ KEK. KEK encrypts $\rightarrow$ DEK. DEK encrypts raw data. |
+| **X.509 Cert** | Binds a Public Key to an identity, verified and signed by a Certificate Authority (CA). |

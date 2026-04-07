@@ -1,0 +1,124 @@
+---
+title: Digital Signatures (Theory)
+description: The cryptographic equivalent of a handwritten seal, ensuring authenticity and non-repudiation.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Introduction to Digital Signatures
+
+A **Digital Signature** is a mathematical technique used to validate the authenticity and integrity of a digital message, document, or software. 
+
+To a Bachelor's level student, it is the cryptographic equivalent of a handwritten signature or a stamped wax seal, but significantly more secure and tamper-proof. While a handwritten signature can be forged by a skilled human, a digital signature is mathematically bound to both the **identity of the sender** and the **specific contents of the document**.
+
+## The Three Core Features
+
+Digital signatures provide three critical security services that encryption alone cannot offer:
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+    <div className="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center mx-auto mb-3">
+      <svg className="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+    </div>
+    <h4 className="font-bold text-foreground mb-2">Authentication</h4>
+    <p className="text-sm text-muted-foreground">It definitively proves *who* signed the message. It confirms the message came from a known, trusted source.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+    <div className="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-3">
+      <svg className="w-6 h-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+    </div>
+    <h4 className="font-bold text-foreground mb-2">Integrity</h4>
+    <p className="text-sm text-muted-foreground">It ensures that the message or document has not been altered, tampered with, or corrupted in transit after it was signed.</p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+    <div className="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center mx-auto mb-3">
+      <svg className="w-6 h-6 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+    </div>
+    <h4 className="font-bold text-foreground mb-2">Non-repudiation</h4>
+    <p className="text-sm text-muted-foreground">The sender cannot later deny sending the message or signing the document because the digital signature uniquely belongs to their secret key.</p>
+  </div>
+</div>
+
+---
+
+## Digital Signatures vs. Encryption
+
+Students often confuse these two concepts because they both use Asymmetric Cryptography (Public/Private keys). Here is the fundamental technical distinction:
+
+* **Encryption** is for **Confidentiality** (keeping secrets).
+* **Digital Signatures** are for **Authenticity** (proving identity).
+
+<div className="overflow-x-auto my-6">
+  <table className="w-full text-left border-collapse">
+    <thead>
+      <tr className="bg-muted/30 border-y border-border/50">
+        <th className="py-3 px-4 font-bold text-foreground">Action</th>
+        <th className="py-3 px-4 font-bold text-foreground">Key Used</th>
+        <th className="py-3 px-4 font-bold text-foreground">Primary Purpose</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-border/50 bg-card text-sm">
+      <tr>
+        <td className="py-3 px-4 font-bold text-blue-500">Encrypting a Message</td>
+        <td className="py-3 px-4">Receiver's <span className="font-bold">Public Key</span></td>
+        <td className="py-3 px-4">Only the receiver (who holds the private key) can read it.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold text-purple-500">Signing a Message</td>
+        <td className="py-3 px-4">Sender's <span className="font-bold text-red-500">Private Key</span></td>
+        <td className="py-3 px-4">Everyone with your public key can verify it was definitely you.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+---
+
+## Standards and Algorithms
+
+In enterprise environments, you will encounter three main algorithmic standards for generating digital signatures:
+
+1. **RSA Signatures:** The oldest and most widely compatible standard. It relies on the immense mathematical difficulty of factoring the product of large prime numbers.
+2. **DSA (Digital Signature Algorithm):** A Federal Information Processing Standard (FIPS) that uses modular exponentiation (mathematically similar to the Diffie-Hellman key exchange).
+3. **ECDSA (Elliptic Curve DSA):** The modern gold standard. Used extensively in **Bitcoin, Ethereum, and TLS 1.3**. It offers the exact same security as RSA but requires significantly smaller keys, resulting in much faster processing and less bandwidth usage.
+
+---
+
+## The "Chain of Trust" (Digital Certificates)
+
+A digital signature is only as good as your certainty that the Public Key actually belongs to the person claiming it. 
+
+<Callout title="The Impersonation Problem" type="warn">
+If an attacker generates a key pair, gives you their Public Key, and says, "Hi, I am your Bank, here is my key," they can now send you fake, digitally signed documents that will mathematically verify as "correct"!
+</Callout>
+
+To solve this, the industry relies on **Digital Certificates (X.509 format)**. 
+A **Certificate Authority (CA)** (a globally trusted entity like DigiCert, GlobalSign, or Let's Encrypt) acts as a digital notary. The CA verifies the bank's real-world identity and then signs the bank's Public Key with the CA's own digital signature. Because your operating system natively trusts the CA, it by extension trusts the bank's key.
+
+---
+
+## Why do we hash before signing?
+
+A common question is: *Why don't we just encrypt the entire PDF document with the Private Key to sign it?*
+
+1. **Speed:** Asymmetric encryption (like RSA) is mathematically heavy and incredibly slow. Encrypting a 1GB video file with an RSA private key would crash the system or take hours. Hashing that 1GB file into a 256-bit string and encrypting *just the hash* takes milliseconds.
+2. **Fixed Size:** The resulting digital signature stays very small (e.g., 256 bits or a few kilobytes) regardless of whether the original document is 1 page or 10,000 pages long.
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Key Usage Reversal:</strong> In signatures, the sender uses their <strong>Private Key</strong> to sign (encrypt the hash), and the receiver uses the sender's <strong>Public Key</strong> to verify (decrypt the hash). This is the exact opposite of data encryption.</li>
+    <li><strong className="text-indigo-500">Non-Repudiation:</strong> This is the most unique feature of a digital signature. Because only the sender possesses their Private Key, they cannot legally or technically claim that someone else forged the signature.</li>
+    <li><strong className="text-indigo-500">The Role of Hashing:</strong> We never sign the raw document. We hash the document first, and sign the resulting fixed-length digest to optimize speed and efficiency.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** A mathematical seal proving the origin and integrity of a digital asset.
+* **Core Mechanism:** It relies on Asymmetric cryptography (RSA/ECDSA). The sender encrypts a hash of the document with their private key; the receiver decrypts it with the public key to verify it.
+* **Significance:** It forms the basis of trust on the internet. Without digital signatures, software updates could be easily replaced with malware, and electronic banking contracts would have no legal or technical validity.

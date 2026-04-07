@@ -1,0 +1,118 @@
+---
+title: Cryptographic Hashing
+description: Understanding one-way mathematical functions, the 6 key properties, and modern hashing algorithms.
+---
+
+import { YoutubeEmbed } from '@/components/mdx/youtube-embed';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Introduction to Cryptographic Hashing
+
+Before diving into the text, please watch this introductory video to visualize how hashing transforms data.
+
+<YoutubeEmbed videoId="jNoUtbK8hv4" title="Introduction to Cryptographic Hashing" />
+
+In cryptography, **hashing** is a mathematical process that transforms an input of any size (from a single word to a 10GB movie file) into a fixed-length string of characters, typically represented as a hexadecimal value. This output is known as a **hash value**, **message digest**, or **fingerprint**. 
+
+Unlike encryption, which is designed to be reversed (decrypted) with a key, hashing is a **one-way function**. It is designed to be computationally impossible to reverse-engineer the original data from its hash.
+
+---
+
+## The 6 Key Properties of Cryptographic Hashing
+
+To be considered cryptographically secure and viable for industry use, a hash function must strictly satisfy these six fundamental properties:
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-1">1. Deterministic</h4>
+    <p className="text-sm text-muted-foreground">The same input will always produce the exact same hash output, no matter how many times you run it.</p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-1">2. Quick Computation</h4>
+    <p className="text-sm text-muted-foreground">The function must be highly efficient, able to process massive amounts of data and return a hash value almost instantly.</p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-1">3. Pre-image Resistance</h4>
+    <p className="text-sm text-muted-foreground">It must be computationally infeasible to guess or find the original input given only its output hash value. (The "one-way" property).</p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-primary mb-1">4. Second Pre-image Resistance</h4>
+    <p className="text-sm text-muted-foreground">Given an input, it should be nearly impossible to find a *different* input that produces the exact same hash.</p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-red-500">
+    <h4 className="font-bold text-red-500 mb-1">5. Collision Resistance</h4>
+    <p className="text-sm text-muted-foreground">It should be extremely difficult to find **any two distinct inputs** in the entire universe that result in the same hash.</p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-purple-500">
+    <h4 className="font-bold text-purple-500 mb-1">6. Avalanche Effect</h4>
+    <p className="text-sm text-muted-foreground">A tiny change in the input (like flipping a single binary bit or changing a lowercase letter to uppercase) must lead to a massive, completely unpredictable change in the final hash.</p>
+  </div>
+</div>
+
+---
+
+## Common Hashing Algorithms
+
+At a Bachelor's level, you must be able to identify which algorithms are legacy (unsafe) and which are modern standards.
+
+<div className="space-y-4 my-6">
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-red-500/10 text-red-500 font-bold px-3 py-1 rounded border border-red-500/20 whitespace-nowrap">MD5 & SHA-1</div>
+    <div>
+      <h4 className="font-bold text-foreground">Legacy & Broken</h4>
+      <p className="text-sm text-muted-foreground">**MD5** (128-bit) and **SHA-1** (160-bit) were historically popular for their speed. However, they are now considered *cryptographically broken* because supercomputers have successfully generated "collisions" (violating property #5).</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-green-500/10 text-green-500 font-bold px-3 py-1 rounded border border-green-500/20 whitespace-nowrap">SHA-256 (SHA-2)</div>
+    <div>
+      <h4 className="font-bold text-foreground">The Industry Standard</h4>
+      <p className="text-sm text-muted-foreground">Generates a 256-bit hash. It is widely used in the Bitcoin blockchain and modern SSL/TLS certificates. It remains highly resistant to modern attacks.</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-blue-500/10 text-blue-500 font-bold px-3 py-1 rounded border border-blue-500/20 whitespace-nowrap">SHA-3 (Keccak)</div>
+    <div>
+      <h4 className="font-bold text-foreground">The Modern Backup</h4>
+      <p className="text-sm text-muted-foreground">Adopted by NIST as a backup to SHA-2. It uses a unique "sponge construction" mechanism, making it internally different and mathematically distinct from its predecessors.</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-orange-500/10 text-orange-500 font-bold px-3 py-1 rounded border border-orange-500/20 whitespace-nowrap">bcrypt & Argon2</div>
+    <div>
+      <h4 className="font-bold text-foreground">Password Hashing</h4>
+      <p className="text-sm text-muted-foreground">Unlike SHA-256 which is fast, these are designed to be intentionally *slow* and use a "salt" (random data appended to the password) to severely hinder brute-force and rainbow table attacks. **Argon2** is currently the ultimate standard for password storage.</p>
+    </div>
+  </div>
+</div>
+
+---
+
+## Summary of Applications
+
+Why do we hash? Here are the four primary use cases in modern computing:
+
+1. **Password Storage:** Websites store hashes of passwords instead of the plaintext passwords themselves. If the database is breached, hackers only steal unreadable hashes.
+2. **Data Integrity:** Users can download a large file (like a Linux ISO) and compare its hash with the hash published on the official website to guarantee the file wasn't corrupted or injected with malware during download.
+3. **Digital Signatures:** Hashing ensures that a digital document hasn't been altered after being mathematically signed by the sender.
+4. **Blockchain:** Cryptocurrencies use hashes to link blocks of transactions together in an immutable, tamper-proof chain.
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Encryption vs. Hashing:</strong> Encryption is a two-way street (reversible with a key). Hashing is a strict one-way street (irreversible).</li>
+    <li><strong className="text-indigo-500">The Avalanche Effect:</strong> If an exam question asks what happens when a single comma is added to a 500-page document, the answer is that the resulting hash will be completely and radically different.</li>
+    <li><strong className="text-indigo-500">Password Hashing Speed:</strong> Fast algorithms (like SHA-256) are actually <em>bad</em> for storing passwords because they allow hackers to guess billions of combinations per second. Slow algorithms (bcrypt, Argon2) are required.</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** A mathematical algorithm that condenses variable-length data into a fixed-length cryptographic fingerprint.
+* **Core Mechanisms:** Strict collision resistance, pre-image resistance, and the avalanche effect ensure the hash is perfectly unique to the original file.
+* **Significance:** Hashing is the backbone of data integrity. Without it, we could not securely store passwords, verify software downloads, or build decentralized ledgers like blockchains.

@@ -1,0 +1,107 @@
+---
+title: The Signature Process
+description: Step-by-step breakdown of how a document is hashed, signed, sent, and verified.
+---
+
+import { ImageWrapper } from '@/components/mdx/image-wrapper';
+import { Callout } from 'fumadocs-ui/components/callout';
+import signingProcess1 from './files/6.2.1-Digi-signatures.jpeg'; // Jules: Map to Drive
+import verifyingProcess1 from './files/6.1-Digi-signature.jpeg'; // Jules: Map to Drive
+
+# How Digital Signatures Work
+
+To truly understand how a digital signature guarantees both Integrity and Authenticity, we must trace the exact step-by-step flow of the data. The process is divided into two distinct phases: **Creation (Sender)** and **Verification (Receiver)**.
+
+---
+
+## Phase A: Creating the Signature (The Sender)
+
+Let's assume Alice wants to send a highly sensitive Salary Approval document to the Finance Department. 
+
+<div className="space-y-4 my-6">
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-orange-500/10 text-orange-500 font-bold px-3 py-1 rounded border border-orange-500/20">Step 1</div>
+    <div>
+      <h4 className="font-bold text-foreground">Hashing the Document</h4>
+      <p className="text-sm text-muted-foreground">Alice uploads the document. Her computer runs the entire document through a hashing algorithm (like SHA-256). This generates a unique, fixed-length digital fingerprint (e.g., `a91b4f32d5e7...`). If even a single decimal point in the salary document changes, this hash will change entirely.</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-green-500/10 text-green-500 font-bold px-3 py-1 rounded border border-green-500/20">Step 2</div>
+    <div>
+      <h4 className="font-bold text-foreground">Encrypting the Hash (Signing)</h4>
+      <p className="text-sm text-muted-foreground">Alice's system takes that raw hash and encrypts it using her top-secret **Private Key**. This encrypted hash *is* the actual Digital Signature. It proves that Alice—and no one else—approved the exact contents of that document.</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-blue-500/10 text-blue-500 font-bold px-3 py-1 rounded border border-blue-500/20">Step 3</div>
+    <div>
+      <h4 className="font-bold text-foreground">Sending the Data</h4>
+      <p className="text-sm text-muted-foreground">Alice emails two distinct items to the Finance Department: <br/>1. The original, unencrypted Salary Approval document.<br/>2. The Digital Signature (the encrypted hash).</p>
+    </div>
+  </div>
+</div>
+
+<ImageWrapper 
+  title="The Signing Flow"
+  lightSrc={signingProcess1}
+  darkSrc={signingProcess1}
+  alt="Flowchart showing the signing process: Hashing the document -> Encrypting the hash with private key -> Sending the document with signature." 
+/>
+
+---
+
+## Phase B: Verifying the Signature (The Receiver)
+
+The Finance Department (Bob) receives the email. Bob’s computer must now verify two things: that the document really came from Alice, and that it wasn't intercepted and modified by a hacker.
+
+<div className="space-y-4 my-6">
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-purple-500/10 text-purple-500 font-bold px-3 py-1 rounded border border-purple-500/20">Step 4</div>
+    <div>
+      <h4 className="font-bold text-foreground">Independent Hashing</h4>
+      <p className="text-sm text-muted-foreground">Bob's system takes the unencrypted, plain document Alice sent and runs it through the exact same hashing algorithm (SHA-256). This generates a **New Hash** based on the file Bob actually received.</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-teal-500/10 text-teal-500 font-bold px-3 py-1 rounded border border-teal-500/20">Step 5</div>
+    <div>
+      <h4 className="font-bold text-foreground">Decrypting the Signature</h4>
+      <p className="text-sm text-muted-foreground">Bob's system takes the attached Digital Signature and decrypts it using **Alice's Public Key**. If the decryption is successful, it outputs the **Original Hash** that Alice created on her machine.</p>
+    </div>
+  </div>
+
+  <div className="flex items-start gap-4 bg-card border-2 border-primary/40 p-4 rounded-xl shadow-md">
+    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">Step 6</div>
+    <div>
+      <h4 className="font-bold text-foreground">Hash Comparison (The Final Test)</h4>
+      <p className="text-sm text-muted-foreground">The system places the **New Hash** next to the **Original Hash**. <br/>✅ **If they match perfectly:** The system confirms the document is authentic and unaltered.<br/>❌ **If they do not match:** The document was tampered with in transit, OR it was signed by someone else entirely.</p>
+    </div>
+  </div>
+</div>
+
+<ImageWrapper 
+  title="The Verification Flow"
+  lightSrc={verifyingProcess1}
+  darkSrc={verifyingProcess1}
+  alt="Flowchart showing the verification process: Generating a new hash -> Decrypting the signature -> Hash comparison." 
+/>
+
+---
+
+## Exam Critical Points
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Verification Failure Modes:</strong> If the final hashes do not match, it guarantees one of two things happened: either the file content was altered (Integrity failure), or a different private key was used to sign it (Authentication failure).</li>
+    <li><strong className="text-indigo-500">The Document is NOT Encrypted:</strong> A standard digital signature process does not hide the contents of the document. The document itself is sent in plaintext; only the <em>hash</em> is encrypted. If confidentiality is also required, the entire package must be subsequently encrypted with the receiver's public key (Hybrid approach).</li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+* **What it is:** The mechanical workflow of applying asymmetric cryptography and hashing to a file.
+* **Core Mechanism:** Sender hashes data $\rightarrow$ encrypts hash with Private Key. Receiver hashes data $\rightarrow$ decrypts signature with Public Key $\rightarrow$ compares the two hashes.
+* **Significance:** This strict multi-step process mathematically removes human trust from the equation, allowing computers to definitively verify the origin and purity of a file over an untrusted network.
