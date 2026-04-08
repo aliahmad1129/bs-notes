@@ -72,11 +72,11 @@ export function ThemeToggle({
   return (
     <LayoutGroup>
       <div className={container} data-theme-toggle='' {...props}>
-        {themes.map(({ key, icon: Icon }) => {
+        {themes.map(({ key, icon: Icon, label }) => {
           const isActive = value === key
           return (
             <button
-              aria-label={key}
+              aria-label={label}
               className='relative size-6.5 rounded-full p-1.5'
               key={key}
               onClick={() => setTheme(key)}

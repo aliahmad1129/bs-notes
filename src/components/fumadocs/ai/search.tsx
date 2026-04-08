@@ -47,6 +47,7 @@ function Header() {
         <p className='font-medium text-sm'>Ask AI</p>
         <div className='flex items-center gap-1.5'>
           <button
+            aria-label='Clear messages'
             className={cn(
               buttonVariants({
                 color: 'secondary',
@@ -86,6 +87,7 @@ function SearchAIActions() {
 
   return (
     <button
+      aria-label='Regenerate response'
       className={cn(
         buttonVariants({
           color: 'secondary',
@@ -151,6 +153,7 @@ function SearchAIInput(props: ComponentProps<'form'>) {
       />
       {isLoading ? (
         <button
+          aria-label='Stop generation'
           className={cn(
             buttonVariants({
               color: 'secondary',
@@ -167,6 +170,7 @@ function SearchAIInput(props: ComponentProps<'form'>) {
         </button>
       ) : (
         <button
+          aria-label='Send message'
           className={cn(
             buttonVariants({
               color: 'secondary',
