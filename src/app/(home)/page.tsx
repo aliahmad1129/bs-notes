@@ -69,7 +69,7 @@ export default function HomePage(): ReactElement {
             <Link
               key={subject.title}
               href={subject.href}
-              className='rounded-2xl border border-fd-border bg-fd-card p-6 shadow-lg transition-all hover:bg-fd-accent/50 hover:text-fd-accent-foreground'
+              className='rounded-2xl border border-fd-border bg-fd-card p-6 shadow-lg transition-all hover:bg-fd-accent/50 hover:text-fd-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-primary focus-visible:ring-offset-2'
             >
               <div className='mb-4 size-10 rounded-lg border bg-fd-background p-2 shadow-sm'>
                 {subject.icon}
