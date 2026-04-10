@@ -26,7 +26,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { tags } from '@/lib/constants'
+import { tags, tagsMap } from '@/lib/constants'
 
 export default function CustomSearchDialog(props: SharedProps) {
   const [open, setOpen] = useState(false)
@@ -122,7 +122,7 @@ export default function CustomSearchDialog(props: SharedProps) {
               })}
             >
               <span className='me-2 text-fd-muted-foreground/80'>Filter</span>
-              {tags.find((item) => item.value === tag)?.name}
+              {tagsMap.get(tag)?.name}
               <ChevronDown className='size-3.5 text-fd-muted-foreground' />
             </PopoverTrigger>
             <PopoverContent align='start' className='flex flex-col gap-1 p-1'>

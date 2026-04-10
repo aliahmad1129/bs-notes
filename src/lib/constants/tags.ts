@@ -25,3 +25,7 @@ export const tags: Tag[] = [
     value: 'changelog',
   },
 ]
+
+export const tagsMap = new Map<string | undefined, Tag>(
+  tags.map((tag) => [tag.value, tag])
+)
