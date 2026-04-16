@@ -5,6 +5,7 @@ description: Solving a system of simultaneous congruent equations with different
 
 import { MathWrapper } from '@/components/mdx/math-wrapper';
 import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 # Chinese Remainder Theorem (CRT)
 
@@ -87,20 +88,77 @@ $M = m_1 \times m_2 \times m_3 = 3 \times 5 \times 7 = \mathbf{105}$
 
 #### Step 3: Find Inverses ($M_i^{-1}$)
 
-* **For $M_1^{-1}$:**
-  $35 \times M_1^{-1} \equiv 1 \pmod 3$
-  *(Since $35 \equiv 2 \pmod 3$)*
-  $2 \times M_1^{-1} \equiv 1 \pmod 3 \implies \mathbf{M_1^{-1} = 2}$ (Because $2 \times 2 = 4 \equiv 1 \pmod 3$).
+<Steps>
+<Step>
+**For $M_1^{-1}$:**
 
-* **For $M_2^{-1}$:**
-  $21 \times M_2^{-1} \equiv 1 \pmod 5$
-  *(Since $21 \equiv 1 \pmod 5$)*
-  $1 \times M_2^{-1} \equiv 1 \pmod 5 \implies \mathbf{M_2^{-1} = 1}$.
+We need to solve $35 \times M_1^{-1} \equiv 1 \pmod 3$.
 
-* **For $M_3^{-1}$:**
-  $15 \times M_3^{-1} \equiv 1 \pmod 7$
-  *(Since $15 \equiv 1 \pmod 7$)*
-  $1 \times M_3^{-1} \equiv 1 \pmod 7 \implies \mathbf{M_3^{-1} = 1}$.
+Let's try values starting from $1$:
+
+**Let $M_1^{-1} = 1$:**
+$$
+\begin{aligned}
+35(1) &\equiv 1 \pmod 3 \\
+35 \pmod 3 &= 1 \\
+\frac{35}{3} &= 11 \text{ remainder } 2 \\
+\mathbf{2} &\neq \mathbf{1}
+\end{aligned}
+$$
+
+**Let $M_1^{-1} = 2$:**
+$$
+\begin{aligned}
+35(2) &\equiv 1 \pmod 3 \\
+70 \pmod 3 &= 1 \\
+\frac{70}{3} &= 23 \text{ remainder } 1 \\
+\mathbf{1} &= \mathbf{1} \text{ (Match!)}
+\end{aligned}
+$$
+
+Since we reached $1 = 1$, our inverse is **$\mathbf{M_1^{-1} = 2}$**.
+</Step>
+
+<Step>
+**For $M_2^{-1}$:**
+
+We need to solve $21 \times M_2^{-1} \equiv 1 \pmod 5$.
+
+Let's try values starting from $1$:
+
+**Let $M_2^{-1} = 1$:**
+$$
+\begin{aligned}
+21(1) &\equiv 1 \pmod 5 \\
+21 \pmod 5 &= 1 \\
+\frac{21}{5} &= 4 \text{ remainder } 1 \\
+\mathbf{1} &= \mathbf{1} \text{ (Match!)}
+\end{aligned}
+$$
+
+Since we immediately reached $1 = 1$, our inverse is **$\mathbf{M_2^{-1} = 1}$**.
+</Step>
+
+<Step>
+**For $M_3^{-1}$:**
+
+We need to solve $15 \times M_3^{-1} \equiv 1 \pmod 7$.
+
+Let's try values starting from $1$:
+
+**Let $M_3^{-1} = 1$:**
+$$
+\begin{aligned}
+15(1) &\equiv 1 \pmod 7 \\
+15 \pmod 7 &= 1 \\
+\frac{15}{7} &= 2 \text{ remainder } 1 \\
+\mathbf{1} &= \mathbf{1} \text{ (Match!)}
+\end{aligned}
+$$
+
+Since we immediately reached $1 = 1$, our inverse is **$\mathbf{M_3^{-1} = 1}$**.
+</Step>
+</Steps>
 
 #### Step 4: Master Formula
 
@@ -115,10 +173,61 @@ X &= 233 \pmod{105}
 $$
 </MathWrapper>
 
-To reduce $233 \pmod{105}$, we subtract $105$ twice ($210$). 
-$X = 233 - 210 = \mathbf{23}$
+To reduce $233 \pmod{105}$, we perform long division to find the remainder:
 
-**Final Answer: $X = 23$** *(Check: $23 \pmod 3 = 2$, $23 \pmod 5 = 3$, $23 \pmod 7 = 2$. It works!)*
+<MathWrapper title="Long Division">
+$$
+\begin{array}{r}
+  2 \\
+105 \overline{) 233} \\
+  \underline{- 210} \\
+  \mathbf{23}
+\end{array}
+$$
+</MathWrapper>
+
+$X = \text{Remainder} = \text{ }$<span className="border-2 border-primary text-primary rounded-full px-2 py-0.5 font-bold">23</span>
+
+**Final Answer: $X = 23$**
+
+#### Verification
+
+Let's plug $X = 23$ back into the original equations to verify our solution:
+
+**Equation 1:** ✅
+$$
+\begin{aligned}
+X &\equiv 2 \pmod 3 \\
+23 &\equiv 2 \pmod 3 \\
+23 \pmod 3 &= 2 \\
+\frac{23}{3} &= 7 \text{ remainder } 2 \\
+\mathbf{2} &= \mathbf{2}
+\end{aligned}
+$$
+
+**Equation 2:** ✅
+$$
+\begin{aligned}
+X &\equiv 3 \pmod 5 \\
+23 &\equiv 3 \pmod 5 \\
+23 \pmod 5 &= 3 \\
+\frac{23}{5} &= 4 \text{ remainder } 3 \\
+\mathbf{3} &= \mathbf{3}
+\end{aligned}
+$$
+
+**Equation 3:** ✅
+$$
+\begin{aligned}
+X &\equiv 2 \pmod 7 \\
+23 &\equiv 2 \pmod 7 \\
+23 \pmod 7 &= 2 \\
+\frac{23}{7} &= 3 \text{ remainder } 2 \\
+\mathbf{2} &= \mathbf{2}
+\end{aligned}
+$$
+
+Since all relations resulted in exact matches ($2 = 2$, $3 = 3$), the solution is confirmed correct!
 
 ---
 
@@ -141,15 +250,77 @@ $M = m_1 \times m_2 = 4 \times 5 = \mathbf{20}$
 
 #### Step 3: Find Inverses ($M_i^{-1}$)
 
-* **For $M_1^{-1}$:**
-  $5 \times M_1^{-1} \equiv 1 \pmod 4$
-  *(Since $5 \equiv 1 \pmod 4$)*
-  $1 \times M_1^{-1} \equiv 1 \pmod 4 \implies \mathbf{M_1^{-1} = 1}$.
+<Steps>
+<Step>
+**For $M_1^{-1}$:**
 
-* **For $M_2^{-1}$:**
-  $4 \times M_2^{-1} \equiv 1 \pmod 5$
-  *(Since $4 \equiv 4 \pmod 5$)*
-  $4 \times M_2^{-1} \equiv 1 \pmod 5 \implies \mathbf{M_2^{-1} = 4}$ (Because $4 \times 4 = 16 \equiv 1 \pmod 5$).
+We need to solve $5 \times M_1^{-1} \equiv 1 \pmod 4$.
+
+Let's try values starting from $1$:
+
+**Let $M_1^{-1} = 1$:**
+$$
+\begin{aligned}
+5(1) &\equiv 1 \pmod 4 \\
+5 \pmod 4 &= 1 \\
+\frac{5}{4} &= 1 \text{ remainder } 1 \\
+\mathbf{1} &= \mathbf{1} \text{ (Match!)}
+\end{aligned}
+$$
+
+Since we immediately reached $1 = 1$, our inverse is **$\mathbf{M_1^{-1} = 1}$**.
+</Step>
+
+<Step>
+**For $M_2^{-1}$:**
+
+We need to solve $4 \times M_2^{-1} \equiv 1 \pmod 5$.
+
+Let's try values starting from $1$:
+
+**Let $M_2^{-1} = 1$:**
+$$
+\begin{aligned}
+4(1) &\equiv 1 \pmod 5 \\
+4 \pmod 5 &= 1 \\
+\frac{4}{5} &= 0 \text{ remainder } 4 \\
+\mathbf{4} &\neq \mathbf{1}
+\end{aligned}
+$$
+
+**Let $M_2^{-1} = 2$:**
+$$
+\begin{aligned}
+4(2) &\equiv 1 \pmod 5 \\
+8 \pmod 5 &= 1 \\
+\frac{8}{5} &= 1 \text{ remainder } 3 \\
+\mathbf{3} &\neq \mathbf{1}
+\end{aligned}
+$$
+
+**Let $M_2^{-1} = 3$:**
+$$
+\begin{aligned}
+4(3) &\equiv 1 \pmod 5 \\
+12 \pmod 5 &= 1 \\
+\frac{12}{5} &= 2 \text{ remainder } 2 \\
+\mathbf{2} &\neq \mathbf{1}
+\end{aligned}
+$$
+
+**Let $M_2^{-1} = 4$:**
+$$
+\begin{aligned}
+4(4) &\equiv 1 \pmod 5 \\
+16 \pmod 5 &= 1 \\
+\frac{16}{5} &= 3 \text{ remainder } 1 \\
+\mathbf{1} &= \mathbf{1} \text{ (Match!)}
+\end{aligned}
+$$
+
+Since we reached $1 = 1$, our inverse is **$\mathbf{M_2^{-1} = 4}$**.
+</Step>
+</Steps>
 
 #### Step 4: Master Formula
 
@@ -164,10 +335,50 @@ X &= 53 \pmod{20}
 $$
 </MathWrapper>
 
-To reduce $53 \pmod{20}$, we subtract $20$ twice ($40$). 
-$X = 53 - 40 = \mathbf{13}$
+To reduce $53 \pmod{20}$, we perform long division to find the remainder:
 
-**Final Answer: $X = 13$** *(Check: $13 \pmod 4 = 1$, $13 \pmod 5 = 3$. It works!)*
+<MathWrapper title="Long Division">
+$$
+\begin{array}{r}
+  2 \\
+20 \overline{) 53} \\
+  \underline{- 40} \\
+  \mathbf{13}
+\end{array}
+$$
+</MathWrapper>
+
+$X = \text{Remainder} = \text{ }$<span className="border-2 border-primary text-primary rounded-full px-2 py-0.5 font-bold">13</span>
+
+**Final Answer: $X = 13$**
+
+#### Verification
+
+Let's plug $X = 13$ back into the original equations to verify our solution:
+
+**Equation 1:** ✅
+$$
+\begin{aligned}
+X &\equiv 1 \pmod 4 \\
+13 &\equiv 1 \pmod 4 \\
+13 \pmod 4 &= 1 \\
+\frac{13}{4} &= 3 \text{ remainder } 1 \\
+\mathbf{1} &= \mathbf{1}
+\end{aligned}
+$$
+
+**Equation 2:** ✅
+$$
+\begin{aligned}
+X &\equiv 3 \pmod 5 \\
+13 &\equiv 3 \pmod 5 \\
+13 \pmod 5 &= 3 \\
+\frac{13}{5} &= 2 \text{ remainder } 3 \\
+\mathbf{3} &= \mathbf{3}
+\end{aligned}
+$$
+
+Since all relations resulted in exact matches, the solution is confirmed correct!
 
 ---
 
