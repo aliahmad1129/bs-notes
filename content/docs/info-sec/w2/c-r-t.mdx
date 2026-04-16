@@ -1,11 +1,11 @@
 ---
-title : Chinese Remainder Theorem
+title: Chinese Remainder Theorem
 description: Solving a system of simultaneous congruent equations with different, coprime moduli.
 ---
 
-import { MathWrapper } from '@/components/mdx/math-wrapper';
-import { Callout } from 'fumadocs-ui/components/callout';
-import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { MathWrapper } from "@/components/mdx/math-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Step, Steps } from "fumadocs-ui/components/steps";
 
 # Chinese Remainder Theorem (CRT)
 
@@ -19,10 +19,11 @@ $$ X \equiv a_2 \pmod{m_2} $$
 $$ \dots $$
 $$ X \equiv a_n \pmod{m_n} $$
 
-*CRT states that this system has a unique solution modulo $M$ (where $M$ is the product of all individual moduli) IF and ONLY IF the moduli ($m_1, m_2, \dots, m_n$) are relatively prime pairwise.*
+_CRT states that this system has a unique solution modulo $M$ (where $M$ is the product of all individual moduli) IF and ONLY IF the moduli ($m_1, m_2, \dots, m_n$) are relatively prime pairwise._
 
 <MathWrapper title="The Master CRT Formula">
-$$ X = (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1} + \dots + a_n M_n M_n^{-1}) \pmod M $$
+  $$ X = (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1} + \dots + a_n M_n M_n^{-1}) \pmod
+  M $$
 </MathWrapper>
 
 ---
@@ -33,31 +34,58 @@ To solve a CRT problem, follow these precise steps:
 
 <div className="space-y-4 my-6">
   <div className="flex gap-4 items-start bg-card border border-border/50 p-4 rounded-xl shadow-sm">
-    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">1</div>
+    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">
+      1
+    </div>
     <div>
-      <h4 className="font-bold text-foreground">Calculate Global Modulus ($M$)</h4>
-      <p className="text-sm text-muted-foreground">Multiply all the small moduli together: $M = m_1 \times m_2 \times \dots \times m_n$.</p>
+      <h4 className="font-bold text-foreground">
+        Calculate Global Modulus ($M$)
+      </h4>
+      <p className="text-sm text-muted-foreground">
+        Multiply all the small moduli together: $M = m_1 \times m_2 \times \dots
+        \times m_n$.
+      </p>
     </div>
   </div>
   <div className="flex gap-4 items-start bg-card border border-border/50 p-4 rounded-xl shadow-sm">
-    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">2</div>
+    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">
+      2
+    </div>
     <div>
-      <h4 className="font-bold text-foreground">Calculate Partial Moduli ($M_i$)</h4>
-      <p className="text-sm text-muted-foreground">For each equation, divide the Global Modulus by its specific small modulus: $M_i = \frac{M}{m_i}$.</p>
+      <h4 className="font-bold text-foreground">
+        Calculate Partial Moduli ($M_i$)
+      </h4>
+      <p className="text-sm text-muted-foreground">
+        For each equation, divide the Global Modulus by its specific small
+        modulus: $M_i = \frac{M}
+        {m_i}$.
+      </p>
     </div>
   </div>
   <div className="flex gap-4 items-start bg-card border border-border/50 p-4 rounded-xl shadow-sm">
-    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">3</div>
+    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">
+      3
+    </div>
     <div>
-      <h4 className="font-bold text-foreground">Find Modular Inverses ($M_i^{-1}$)</h4>
-      <p className="text-sm text-muted-foreground">For each equation, solve for the inverse of $M_i$ under its original small modulo: $M_i \times M_i^{-1} \equiv 1 \pmod{m_i}$.</p>
+      <h4 className="font-bold text-foreground">
+        Find Modular Inverses ($M_i^{-1}$)
+      </h4>
+      <p className="text-sm text-muted-foreground">
+        For each equation, solve for the inverse of $M_i$ under its original
+        small modulo: $M_i \times M_i^{-1} \equiv 1 \pmod{m_i}$.
+      </p>
     </div>
   </div>
   <div className="flex gap-4 items-start bg-card border border-border/50 p-4 rounded-xl shadow-sm">
-    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">4</div>
+    <div className="bg-primary/10 text-primary font-bold px-3 py-1 rounded border border-primary/20">
+      4
+    </div>
     <div>
       <h4 className="font-bold text-foreground">Apply the Master Formula</h4>
-      <p className="text-sm text-muted-foreground">Plug all variables ($a_i, M_i, M_i^{-1}$) into the master formula and sum them up. Take the final result modulo $M$.</p>
+      <p className="text-sm text-muted-foreground">
+        Plug all variables ($a_i, M_i, M_i^{-1}$) into the master formula and
+        sum them up. Take the final result modulo $M$.
+      </p>
     </div>
   </div>
 </div>
@@ -69,22 +97,26 @@ To solve a CRT problem, follow these precise steps:
 ### Example 1: Three Equations
 
 Solve the following system for $X$:
+
 1. $X \equiv 2 \pmod 3$
 2. $X \equiv 3 \pmod 5$
 3. $X \equiv 2 \pmod 7$
 
 **Extracted Variables:**
-* $a_1 = 2, m_1 = 3$
-* $a_2 = 3, m_2 = 5$
-* $a_3 = 2, m_3 = 7$
+
+- $a_1 = 2, m_1 = 3$
+- $a_2 = 3, m_2 = 5$
+- $a_3 = 2, m_3 = 7$
 
 #### Step 1: Find $M$
+
 $M = m_1 \times m_2 \times m_3 = 3 \times 5 \times 7 = \mathbf{105}$
 
 #### Step 2: Find Partial Moduli ($M_i$)
-* $M_1 = \frac{M}{m_1} = \frac{105}{3} = \mathbf{35}$
-* $M_2 = \frac{M}{m_2} = \frac{105}{5} = \mathbf{21}$
-* $M_3 = \frac{M}{m_3} = \frac{105}{7} = \mathbf{15}$
+
+- $M_1 = \frac{M}{m_1} = \frac{105}{3} = \mathbf{35}$
+- $M_2 = \frac{M}{m_2} = \frac{105}{5} = \mathbf{21}$
+- $M_3 = \frac{M}{m_3} = \frac{105}{7} = \mathbf{15}$
 
 #### Step 3: Find Inverses ($M_i^{-1}$)
 
@@ -97,6 +129,7 @@ We need to solve $35 \times M_1^{-1} \equiv 1 \pmod 3$.
 Let's try values starting from $1$:
 
 **Let $M_1^{-1} = 1$:**
+
 $$
 \begin{aligned}
 35(1) &\equiv 1 \pmod 3 \\
@@ -107,6 +140,7 @@ $$
 $$
 
 **Let $M_1^{-1} = 2$:**
+
 $$
 \begin{aligned}
 35(2) &\equiv 1 \pmod 3 \\
@@ -117,6 +151,7 @@ $$
 $$
 
 Since we reached $1 = 1$, our inverse is **$\mathbf{M_1^{-1} = 2}$**.
+
 </Step>
 
 <Step>
@@ -127,6 +162,7 @@ We need to solve $21 \times M_2^{-1} \equiv 1 \pmod 5$.
 Let's try values starting from $1$:
 
 **Let $M_2^{-1} = 1$:**
+
 $$
 \begin{aligned}
 21(1) &\equiv 1 \pmod 5 \\
@@ -137,6 +173,7 @@ $$
 $$
 
 Since we immediately reached $1 = 1$, our inverse is **$\mathbf{M_2^{-1} = 1}$**.
+
 </Step>
 
 <Step>
@@ -147,6 +184,7 @@ We need to solve $15 \times M_3^{-1} \equiv 1 \pmod 7$.
 Let's try values starting from $1$:
 
 **Let $M_3^{-1} = 1$:**
+
 $$
 \begin{aligned}
 15(1) &\equiv 1 \pmod 7 \\
@@ -157,20 +195,19 @@ $$
 $$
 
 Since we immediately reached $1 = 1$, our inverse is **$\mathbf{M_3^{-1} = 1}$**.
+
 </Step>
 </Steps>
 
 #### Step 4: Master Formula
 
 <MathWrapper title="Final Calculation">
-$$
-\begin{aligned}
-X &= (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1} + a_3 M_3 M_3^{-1}) \pmod M \\[1em]
-X &= (2 \times 35 \times 2 + 3 \times 21 \times 1 + 2 \times 15 \times 1) \pmod{105} \\[1em]
-X &= (140 + 63 + 30) \pmod{105} \\[1em]
-X &= 233 \pmod{105}
-\end{aligned}
-$$
+  $$ \begin{aligned}X &= (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1} + a_3 M_3 M_3^{-1}
+  ) \pmod M \\[1em] X &= (2 \times 35 \times 2 + 3 \times 21 \times 1 + 2 \times
+  15 \times 1) \pmod{105} \\[1em] X &= (140 + 63 + 30) \pmod{105} \\[1em] X &=
+  233 \pmod{105}
+  \end{aligned}
+  $$
 </MathWrapper>
 
 To reduce $233 \pmod{105}$, we perform long division to find the remainder:
@@ -194,7 +231,8 @@ $X = \text{Remainder} = \text{ }$<span className="border-2 border-primary text-p
 
 Let's plug $X = 23$ back into the original equations to verify our solution:
 
-**Equation 1:** ✅
+**Equation 1:**
+
 $$
 \begin{aligned}
 X &\equiv 2 \pmod 3 \\
@@ -205,7 +243,8 @@ X &\equiv 2 \pmod 3 \\
 \end{aligned}
 $$
 
-**Equation 2:** ✅
+**Equation 2:**
+
 $$
 \begin{aligned}
 X &\equiv 3 \pmod 5 \\
@@ -216,7 +255,8 @@ X &\equiv 3 \pmod 5 \\
 \end{aligned}
 $$
 
-**Equation 3:** ✅
+**Equation 3:**
+
 $$
 \begin{aligned}
 X &\equiv 2 \pmod 7 \\
@@ -234,19 +274,23 @@ Since all relations resulted in exact matches ($2 = 2$, $3 = 3$), the solution i
 ### Example 2: Two Equations
 
 Solve the following system for $X$:
+
 1. $X \equiv 1 \pmod 4$
 2. $X \equiv 3 \pmod 5$
 
 **Extracted Variables:**
-* $a_1 = 1, m_1 = 4$
-* $a_2 = 3, m_2 = 5$
+
+- $a_1 = 1, m_1 = 4$
+- $a_2 = 3, m_2 = 5$
 
 #### Step 1: Find $M$
+
 $M = m_1 \times m_2 = 4 \times 5 = \mathbf{20}$
 
 #### Step 2: Find Partial Moduli ($M_i$)
-* $M_1 = \frac{M}{m_1} = \frac{20}{4} = \mathbf{5}$
-* $M_2 = \frac{M}{m_2} = \frac{20}{5} = \mathbf{4}$
+
+- $M_1 = \frac{M}{m_1} = \frac{20}{4} = \mathbf{5}$
+- $M_2 = \frac{M}{m_2} = \frac{20}{5} = \mathbf{4}$
 
 #### Step 3: Find Inverses ($M_i^{-1}$)
 
@@ -259,6 +303,7 @@ We need to solve $5 \times M_1^{-1} \equiv 1 \pmod 4$.
 Let's try values starting from $1$:
 
 **Let $M_1^{-1} = 1$:**
+
 $$
 \begin{aligned}
 5(1) &\equiv 1 \pmod 4 \\
@@ -269,6 +314,7 @@ $$
 $$
 
 Since we immediately reached $1 = 1$, our inverse is **$\mathbf{M_1^{-1} = 1}$**.
+
 </Step>
 
 <Step>
@@ -279,6 +325,7 @@ We need to solve $4 \times M_2^{-1} \equiv 1 \pmod 5$.
 Let's try values starting from $1$:
 
 **Let $M_2^{-1} = 1$:**
+
 $$
 \begin{aligned}
 4(1) &\equiv 1 \pmod 5 \\
@@ -289,6 +336,7 @@ $$
 $$
 
 **Let $M_2^{-1} = 2$:**
+
 $$
 \begin{aligned}
 4(2) &\equiv 1 \pmod 5 \\
@@ -299,6 +347,7 @@ $$
 $$
 
 **Let $M_2^{-1} = 3$:**
+
 $$
 \begin{aligned}
 4(3) &\equiv 1 \pmod 5 \\
@@ -309,6 +358,7 @@ $$
 $$
 
 **Let $M_2^{-1} = 4$:**
+
 $$
 \begin{aligned}
 4(4) &\equiv 1 \pmod 5 \\
@@ -319,20 +369,18 @@ $$
 $$
 
 Since we reached $1 = 1$, our inverse is **$\mathbf{M_2^{-1} = 4}$**.
+
 </Step>
 </Steps>
 
 #### Step 4: Master Formula
 
 <MathWrapper title="Final Calculation">
-$$
-\begin{aligned}
-X &= (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1}) \pmod M \\[1em]
-X &= (1 \times 5 \times 1 + 3 \times 4 \times 4) \pmod{20} \\[1em]
-X &= (5 + 48) \pmod{20} \\[1em]
-X &= 53 \pmod{20}
-\end{aligned}
-$$
+  $$ \begin{aligned}X &= (a_1 M_1 M_1^{-1} + a_2 M_2 M_2^{-1}) \pmod M \\[1em] X
+  &= (1 \times 5 \times 1 + 3 \times 4 \times 4) \pmod{20} \\[1em] X &= (5 + 48)
+  \pmod{20} \\[1em] X &= 53 \pmod{20}
+  \end{aligned}
+  $$
 </MathWrapper>
 
 To reduce $53 \pmod{20}$, we perform long division to find the remainder:
@@ -357,6 +405,7 @@ $X = \text{Remainder} = \text{ }$<span className="border-2 border-primary text-p
 Let's plug $X = 13$ back into the original equations to verify our solution:
 
 **Equation 1:** ✅
+
 $$
 \begin{aligned}
 X &\equiv 1 \pmod 4 \\
@@ -368,6 +417,7 @@ X &\equiv 1 \pmod 4 \\
 $$
 
 **Equation 2:** ✅
+
 $$
 \begin{aligned}
 X &\equiv 3 \pmod 5 \\
@@ -383,15 +433,28 @@ Since all relations resulted in exact matches, the solution is confirmed correct
 ---
 
 ## Exam Critical Points
+
 <div className="bg-red-500/5 border-l-4 border-red-500 p-4 rounded-r-xl my-6">
   <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
-    <li><strong className="text-red-500">The Coprime Condition:</strong> The CRT is ONLY applicable if all moduli ($m_1, m_2, \dots$) are pairwise relatively prime (e.g., $\text{GCD}(m_1, m_2) = 1$).</li>
-    <li><strong className="text-red-500">Modulo Reduction:</strong> Never forget the final step! The master formula yields a massive sum, but the final answer <strong>MUST</strong> be reduced using $\pmod M$.</li>
-    <li>When finding the inverse $M_i^{-1}$, you must solve it relative to the <em>small</em> modulus $m_i$, NOT the global modulus $M$.</li>
+    <li>
+      <strong className="text-red-500">The Coprime Condition:</strong> The CRT
+      is ONLY applicable if all moduli ($m_1, m_2, \dots$) are pairwise
+      relatively prime (e.g., $\text{GCD}(m_1, m_2) = 1$).
+    </li>
+    <li>
+      <strong className="text-red-500">Modulo Reduction:</strong> Never forget
+      the final step! The master formula yields a massive sum, but the final
+      answer <strong>MUST</strong> be reduced using $\pmod M$.
+    </li>
+    <li>
+      When finding the inverse $M_i^{-1}$, you must solve it relative to the{" "}
+      <em>small</em> modulus $m_i$, NOT the global modulus $M$.
+    </li>
   </ul>
 </div>
 
 ## Comprehensive Summary
-* **What it is:** A mathematical theorem ensuring a single unique integer solution exists for a system of multiple modulo equations.
-* **Core Mechanism:** It breaks the system into sub-problems by isolating each modulus, calculating a partial block ($M_i$), determining its modular inverse, and mapping it back to the original remainders ($a_i$) to construct a unified result.
-* **Significance:** CRT allows massive computational operations to be broken down into smaller, parallel modular computations, vastly speeding up cryptographic functions like RSA decryption.
+
+- **What it is:** A mathematical theorem ensuring a single unique integer solution exists for a system of multiple modulo equations.
+- **Core Mechanism:** It breaks the system into sub-problems by isolating each modulus, calculating a partial block ($M_i$), determining its modular inverse, and mapping it back to the original remainders ($a_i$) to construct a unified result.
+- **Significance:** CRT allows massive computational operations to be broken down into smaller, parallel modular computations, vastly speeding up cryptographic functions like RSA decryption.
