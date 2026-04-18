@@ -1,0 +1,139 @@
+---
+title: Deferred & Immediate Update
+description: Analyzing the two primary log-based recovery protocols and how they dictate database writes.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import undoRedoTimeline from "./files/undo-redo-timeline.png"; // Jules: Map to Drive
+
+# Log-Based Recovery Protocols
+
+When a transaction modifies data, the DBMS must decide _when_ to write those changes to the actual physical database disk. This decision defines the recovery protocol. There are two primary techniques: **Deferred Update** and **Immediate Update**.
+
+---
+
+## 1. Deferred Update (No-Undo / Redo)
+
+Under the deferred update protocol, actual updates are **not written to the database until the transaction officially commits**.
+
+### The Step-by-Step Process:
+
+1. Transaction starts $\rightarrow$ write `[Start T]` to the log.
+2. Transaction modifies data $\rightarrow$ write the update to the log (After-Image only). **Do not touch the database buffers or disk.**
+3. Transaction commits $\rightarrow$ write `[Commit T]` to the log.
+4. **Force-write** all log records to the disk.
+5. _Only now_ are the updates actually written to the database disk.
+
+### Recovery Logic on System Crash:
+
+- **If a transaction aborted or crashed before committing:** We do absolutely nothing. Because we deferred the write, the actual database was never touched. No **UNDO** is required.
+- **If a transaction committed, but crashed before the DB write finished:** We find the `[Start T]` and `[Commit T]` in the log. We take the After-Images from the log and write them to the database to ensure they are saved. This is a **REDO**.
+
+---
+
+## 2. Immediate Update (Undo / Redo)
+
+Under the immediate update protocol, updates are applied to the database buffers (and potentially the disk) **as they occur**, without waiting for the transaction to commit.
+
+### The Write-Ahead Log (WAL) Protocol
+
+Because we are modifying the database _before_ the transaction is finalized, a strict rule must be followed: **The log record containing the Before-Image must be written to disk before the corresponding update is written to the database.** If we break this rule, write to the database, and crash before logging the Before-Image, we permanently corrupt the database with no way to undo the change.
+
+### The Step-by-Step Process:
+
+1. Transaction starts $\rightarrow$ write `[Start T]` to the log.
+2. Transaction modifies data $\rightarrow$ write both Before-Image and After-Image to the log.
+3. Write the update to the live database buffers.
+4. Transaction commits $\rightarrow$ write `[Commit T]` to the log.
+
+### Recovery Logic on System Crash:
+
+- **Committed Transactions:** If the log has `[Start T]` and `[Commit T]`, the transaction is **REDONE** using the After-Images to guarantee the data reached the physical disk.
+- **Uncommitted Transactions:** If the log has a `[Start T]` but _no_ `[Commit T]`, the transaction was active during the crash. It must be **UNDONE**. The recovery manager reads the log _backwards_ and applies the Before-Images to restore the database to its pristine state.
+
+---
+
+## 3. Visualizing Recovery
+
+<ImageWrapper
+  title="Example of UNDO/REDO Timeline"
+  lightSrc={undoRedoTimeline}
+  darkSrc={undoRedoTimeline}
+  alt="A technical timeline diagram illustrating database transaction recovery. T1 and T6 cross the system crash line without a commit (UNDO). T4 and T5 commit after the checkpoint but before the crash (REDO)."
+/>
+
+<div className="overflow-x-auto my-6">
+  <table className="w-full text-left border-collapse">
+    <thead>
+      <tr className="bg-muted/30 border-y border-border/50">
+        <th className="py-3 px-4 font-bold text-foreground">Feature</th>
+        <th className="py-3 px-4 font-bold text-foreground">Deferred Update</th>
+        <th className="py-3 px-4 font-bold text-foreground">
+          Immediate Update
+        </th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-border/50 bg-card text-sm">
+      <tr>
+        <td className="py-3 px-4 font-bold">When is DB modified?</td>
+        <td className="py-3 px-4 text-blue-500">Only after Commit</td>
+        <td className="py-3 px-4 text-purple-500">
+          Continuously during execution
+        </td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold">Needs Before-Image in Log?</td>
+        <td className="py-3 px-4">No</td>
+        <td className="py-3 px-4 font-bold text-red-500">Yes (Crucial)</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold">UNDO Required on Crash?</td>
+        <td className="py-3 px-4 bg-green-500/10">Never (No-Undo)</td>
+        <td className="py-3 px-4 bg-red-500/10">
+          Yes, for active transactions
+        </td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold">REDO Required on Crash?</td>
+        <td className="py-3 px-4">Yes</td>
+        <td className="py-3 px-4">Yes</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">Write-Ahead Logging (WAL):</strong>{" "}
+      This is arguably the most important rule in immediate update recovery. You
+      must know that log records <em>always</em> hit the disk before the
+      database buffers hit the disk.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Idempotency of REDO:</strong> If a
+      transaction committed, and its data <em>did</em> reach the database before
+      the crash, running a REDO operation using the log's After-Image simply
+      overwrites the data with the exact same data. It causes no harm (it is
+      idempotent) but guarantees safety.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Reverse Order for UNDO:</strong> When
+      undoing an aborted transaction under Immediate Update, the before-images
+      must be written back in the <em>reverse order</em> they were logged in
+      case a single item was updated multiple times.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** The strict protocols governing exactly when temporary data changes become permanent database updates.
+- **Core Mechanism:** Deferred updates hold changes back until commit (requiring only REDO). Immediate updates push changes continuously (requiring both UNDO for failed transactions and REDO for committed ones).
+- **Significance:** These protocols balance system performance (Immediate is faster for active execution) with recovery overhead (Deferred is simpler to recover from but requires more memory to hold changes).

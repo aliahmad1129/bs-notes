@@ -1,0 +1,106 @@
+---
+title: Log-Based Recovery
+description: The anatomy of the transaction log file and how journaling protects database consistency.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import logSegmentImg from "./files/log-segment-example.png"; // Jules: Map to Drive
+
+# Log-Based Recovery (Journaling)
+
+To assist with recovery and guarantee data consistency, the DBMS provides a logging facility (often called journaling). The DBMS maintains a special, highly protected file called a **log** that tracks the current state of transactions and every single update made to the database.
+
+If the database is the "current state of the world," the log is the "historical timeline of every action that shaped the world."
+
+---
+
+## 1. Anatomy of a Log Record
+
+Every time a transaction modifies data (insert, delete, or update), a new log record is created. A standard transaction log record contains the following critical components:
+
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+    <h4 className="font-bold text-foreground mb-2">Transaction ID</h4>
+    <p className="text-sm text-muted-foreground">A unique identifier mapping the action to a specific running transaction (e.g., `T1`, `T2`).</p>
+  </div>
+
+<div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+  <h4 className="font-bold text-foreground mb-2">Data Item ID</h4>
+  <p className="text-sm text-muted-foreground">
+    The exact location or identifier of the record/row being affected.
+  </p>
+</div>
+
+<div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+  <h4 className="font-bold text-blue-500 mb-2">Before-Image (BI)</h4>
+  <p className="text-sm text-muted-foreground">
+    The original value of the data <em>before</em> the change (crucial for UNDO
+    operations).
+  </p>
+</div>
+
+<div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center">
+  <h4 className="font-bold text-green-500 mb-2">After-Image (AI)</h4>
+  <p className="text-sm text-muted-foreground">
+    The new, updated value of the data <em>after</em> the change (crucial for
+    REDO operations).
+  </p>
+</div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm text-center lg:col-span-2">
+    <h4 className="font-bold text-purple-500 mb-2">Pointers & Management Info</h4>
+    <p className="text-sm text-muted-foreground">Pointers linking back to the <em>previous</em> log record and forward to the <em>next</em> log record for that specific transaction. This forms a sequential chain allowing the system to read a transaction's history backward or forward.</p>
+  </div>
+</div>
+
+<ImageWrapper
+  title="Log File Segment Example"
+  lightSrc={logSegmentImg}
+  darkSrc={logSegmentImg}
+  alt="A tabular diagram illustrating a segment of a database transaction log file showing transactions T1, T2, T3 with before-images, after-images, and sequential pPtr/nPtr links."
+/>
+
+---
+
+## 2. Log Management & Storage
+
+Because the transaction log is the ultimate lifeline of the database, its physical management is critical.
+
+- **Duplexing/Triplexing:** The log file is rarely kept in just one place. It is duplexed (two copies) or triplexed (three copies) on separate, fast direct-access storage devices. If one hard drive physically fails, the secondary log takes over instantly.
+- **High-Water Marks:** To manage vast amounts of data, the online log is split. Records are written to File A until it reaches a specific capacity (e.g., 70% full—the high-water mark). At this point, the DBMS opens File B for new logs, and File A is quietly transferred to offline archival storage (like tape) to free up space.
+
+<Callout title="Checkpoint Records" type="info">
+  In addition to data changes, the log also contains{" "}
+  <strong>Checkpoint records</strong>, which act as synchronization markers. (We
+  will cover these in depth in a later module).
+</Callout>
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">Before vs. After Images:</strong>{" "}
+      Understand their distinct purposes. The Before-Image (BI) is required to{" "}
+      <em>rollback/undo</em> a failed transaction. The After-Image (AI) is
+      required to <em>rollforward/redo</em> a committed transaction that didn't
+      make it to disk.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Sequential Pointers:</strong> Log
+      records are chronological for the whole system, but the pointers (pPtr,
+      nPtr) allow the DBMS to quickly traverse the history of a{" "}
+      <em>single specific transaction</em> without scanning the entire file.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** A highly secure, sequential file that tracks every modification made to the database.
+- **Core Mechanism:** Storing the Transaction ID, Before-Image, and After-Image of every changed data item, linked by relational pointers.
+- **Significance:** It guarantees that even if the physical database file is corrupted or RAM is lost, the exact state of the data can be mathematically reconstructed by replaying the log.
