@@ -1,0 +1,116 @@
+---
+title: ARIES Algorithm
+description: Exploring the gold standard of database recovery, featuring LSNs, Write-Ahead Logging, and Compensation Log Records.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import ariesTimeline from "./files/aries-timeline.png"; // Jules: Map to Drive
+
+# The ARIES Recovery Algorithm
+
+**ARIES** (Algorithm for Recovery and Isolation Exploiting Semantics) is a highly advanced, industrial-strength database recovery algorithm developed by IBM. It is the foundational architecture behind almost all modern relational database systems, including DB2, SQL Server, and PostgreSQL.
+
+ARIES relies on three core principles: **Write-Ahead Logging (WAL)**, **Repeating History during REDO**, and **Logging Changes during UNDO**.
+
+---
+
+## 1. Log Sequence Numbers (LSN)
+
+In ARIES, every single log record is assigned a unique, monotonically increasing **Log Sequence Number (LSN)**. This acts as the absolute timeline of the database.
+
+Furthermore, every data page on the physical disk contains a `pageLSN` field. This field stores the LSN of the _last operation that modified this specific page_. By comparing the `pageLSN` on the disk to the LSN in the log, ARIES knows exactly which updates made it to disk and which ones were lost in a crash.
+
+---
+
+## 2. The Three Phases of ARIES
+
+When a system crashes and restarts, ARIES executes a strictly ordered, three-phase recovery process:
+
+<div className="space-y-4 my-6">
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-blue-500/10 text-blue-500 font-bold px-3 py-1 rounded border border-blue-500/20 whitespace-nowrap">Phase 1</div>
+    <div>
+      <h4 className="font-bold text-foreground">Analysis Phase</h4>
+      <div className="text-sm text-muted-foreground">ARIES scans the log forward starting from the last successful Checkpoint. It identifies which transactions were active at the time of the crash (the "losers") and determines the exact LSN where the Redo phase must begin (the oldest unwritten dirty page).</div>
+    </div>
+  </div>
+
+<div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+  <div className="bg-green-500/10 text-green-500 font-bold px-3 py-1 rounded border border-green-500/20 whitespace-nowrap">
+    Phase 2
+  </div>
+  <div>
+    <h4 className="font-bold text-foreground">
+      Redo Phase (Repeating History)
+    </h4>
+    <div className="text-sm text-muted-foreground">
+      ARIES scans forward again, applying <em>every</em> logged update (even for
+      transactions that eventually aborted). It brings the database back to the
+      exact physical state it was in a millisecond before the crash. This
+      principle is called <strong>Repeating History</strong>.
+    </div>
+  </div>
+</div>
+
+  <div className="flex items-start gap-4 bg-card border border-border/50 p-4 rounded-xl shadow-sm">
+    <div className="bg-red-500/10 text-red-500 font-bold px-3 py-1 rounded border border-red-500/20 whitespace-nowrap">Phase 3</div>
+    <div>
+      <h4 className="font-bold text-foreground">Undo Phase</h4>
+      <div className="text-sm text-muted-foreground">Finally, ARIES scans backward through the log. It takes the "loser" transactions identified in Phase 1 and undoes their operations one by one, safely rolling the database back to a clean state.</div>
+    </div>
+  </div>
+</div>
+
+<ImageWrapper
+  title="The Three Phases of ARIES"
+  lightSrc={ariesTimeline}
+  darkSrc={ariesTimeline}
+  alt="A technical timeline diagram illustrating the three phases of the ARIES database recovery algorithm. Arrows show Analysis moving forward from a Checkpoint, Redo moving forward from the oldest dirty page, and Undo moving backward from the crash point."
+/>
+
+---
+
+## 3. Compensation Log Records (CLRs)
+
+The most brilliant innovation of ARIES happens during the **Undo Phase**.
+
+If the system crashes _while_ it is trying to perform a recovery, undoing the same transaction twice could severely corrupt the database. To solve this, ARIES logs its own recovery actions.
+
+When ARIES undoes an operation, it writes a special **Compensation Log Record (CLR)** to the log.
+
+- The CLR acts as an After-Image of the rollback.
+- The CLR contains an `UndoNextLSN` pointer. This pointer tells the system the next log record to undo for that transaction.
+
+**The Result:** If the system crashes _during_ the Undo phase, upon the next restart, ARIES will read the CLR, look at the `UndoNextLSN` pointer, and seamlessly skip the operations it already rolled back, ensuring it never attempts to undo the same operation twice.
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">Repeating History:</strong> This is a
+      massive buzzword for ARIES. You must know that Phase 2 (Redo) reapplies{" "}
+      <em>everything</em>—even the actions of transactions that crashed and will
+      immediately be undone in Phase 3. This reconstructs the exact crashed
+      state.
+    </li>
+    <li>
+      <strong className="text-indigo-500">
+        CLRs (Compensation Log Records):
+      </strong>{" "}
+      CLRs guarantee that Undo operations are idempotent. Because a CLR is an
+      update record itself, it is <em>never undone</em>, preventing infinite
+      recovery loops during repetitive crashes.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** A robust, industry-standard recovery algorithm created by IBM based on LSNs and Write-Ahead Logging.
+- **Core Mechanism:** It utilizes three distinct phases: Analysis (finding the state of the system), Redo (repeating history to recreate the exact crash state), and Undo (rolling back incomplete transactions using CLRs).
+- **Significance:** ARIES solved the complex problems of fine-granularity locking, fuzzy checkpoints, and repetitive system crashes during recovery, becoming the blueprint for modern enterprise databases.

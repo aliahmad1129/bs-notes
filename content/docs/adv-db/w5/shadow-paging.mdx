@@ -1,0 +1,126 @@
+---
+title: Shadow Paging
+description: An alternative recovery technique using copy-on-write semantics and directory pointer manipulation.
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+# Shadow Paging
+
+While log-based recovery (Immediate/Deferred updates) is the industry standard, **Shadow Paging** offers a radically different approach to database recovery. Instead of keeping a meticulous journal of every single change, shadow paging uses a "copy-on-write" philosophy manipulating file directories.
+
+In this model, the database is divided into fixed-size blocks called **pages**.
+
+---
+
+## 1. The Core Mechanism
+
+To manage these pages, the DBMS maintains two directories during a transaction:
+
+1. **The Current Directory:** Points to the active database pages currently being viewed and used by the system.
+2. **The Shadow Directory:** A hidden, untouched backup directory that points to the state of the database _before_ the current transaction started.
+
+### How Updates Work
+
+When a transaction wants to modify a page (e.g., Page 4), it is **not allowed** to overwrite the existing Page 4 on the disk. Instead:
+
+1. The DBMS copies the old Page 4 into memory.
+2. The DBMS modifies the page in memory.
+3. The DBMS writes this new page to a _completely brand new, empty block_ on the disk (let's call it Page 4-New).
+4. The **Current Directory** is updated to point to Page 4-New.
+5. The **Shadow Directory** still points to the old, unmodified Page 4.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-green-500">
+    <h4 className="font-bold text-foreground mb-2">Committing a Transaction</h4>
+    <div className="text-sm text-muted-foreground">If the transaction commits successfully, the DBMS simply deletes the Shadow Directory. The Current Directory becomes the new official truth. The old pages are marked as "free space" to be overwritten later.</div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-red-500">
+    <h4 className="font-bold text-foreground mb-2">Aborting / Crashing</h4>
+    <div className="text-sm text-muted-foreground">If the system crashes or the transaction aborts, the DBMS deletes the Current Directory. It immediately restores the Shadow Directory. The database instantly reverts to its previous pristine state.</div>
+  </div>
+</div>
+
+---
+
+## 2. Advantages and Disadvantages
+
+Shadow paging is elegant, but its physical disk requirements make it unsuitable for massive, highly concurrent enterprise databases.
+
+<div className="overflow-x-auto my-6">
+  <table className="w-full text-left border-collapse">
+    <thead>
+      <tr className="bg-muted/30 border-y border-border/50">
+        <th className="py-3 px-4 font-bold text-foreground w-1/2">
+          Advantages
+        </th>
+        <th className="py-3 px-4 font-bold text-foreground w-1/2">
+          Disadvantages
+        </th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-border/50 bg-card text-sm">
+      <tr>
+        <td className="py-3 px-4">
+          <strong className="text-green-500 block">No UNDO / No REDO</strong>
+          Because the old data is never overwritten until commit, recovery is
+          instantaneous. No log parsing is required.
+        </td>
+        <td className="py-3 px-4">
+          <strong className="text-red-500 block">Data Fragmentation</strong>
+          Writing to new blocks scatters logically related pages all over the
+          physical disk, destroying sequential read performance.
+        </td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4">
+          <strong className="text-green-500 block">Immediate Reversion</strong>
+          Restoring an aborted state is as simple as flipping a single pointer
+          from the Current directory back to the Shadow directory.
+        </td>
+        <td className="py-3 px-4">
+          <strong className="text-red-500 block">
+            Garbage Collection Overhead
+          </strong>
+          The DBMS must constantly scan the disk to find and reclaim the
+          "abandoned" old pages, which is highly CPU-intensive.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Callout title="Concurrency Limitation" type="warn">
+  Pure shadow paging struggles heavily with concurrency. If multiple
+  transactions try to update different pages simultaneously, managing the split
+  between multiple shadow and current directories becomes exceptionally complex.
+</Callout>
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">NO Log Dependency:</strong> Understand
+      that pure shadow paging does not rely on a transaction log with
+      Before-Images and After-Images to perform rollbacks. It relies entirely on
+      directory pointer switching.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Copy-on-Write:</strong> If asked for
+      the defining characteristic of Shadow Paging, it is that existing disk
+      pages are <em>never overwritten</em> by active transactions. New data is
+      always written to a new disk location.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** A recovery technique that maintains two page directories to manage database state without overwriting original data.
+- **Core Mechanism:** Updates are written to completely new disk blocks. Reverting a failure simply means discarding the new directory and falling back to the "shadow" directory.
+- **Significance:** It provides incredibly fast recovery times (no UNDO/REDO) at the heavy cost of severe physical disk fragmentation and complex garbage collection.

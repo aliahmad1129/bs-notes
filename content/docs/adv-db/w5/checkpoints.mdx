@@ -1,0 +1,93 @@
+---
+title: Checkpoints in Database Recovery
+description: Understanding how checkpoints reduce recovery time by synchronizing volatile buffers with the physical disk.
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+# Checkpoints in Database Recovery
+
+In log-based recovery systems, the transaction log is a continuously growing file. If a system crashes, reading the log from the very beginning to determine which transactions to undo or redo could take hours, if not days.
+
+To solve this problem, Database Management Systems (DBMS) periodically perform a synchronization operation known as a **Checkpoint**.
+
+---
+
+## 1. The Problem with Unbounded Logs
+
+Imagine a database that has been running for six months. Millions of transactions have occurred.
+If a crash happens, the recovery manager theoretically needs to scan the entire log to verify that every committed transaction's data actually made it from the RAM buffers to the physical hard drive.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-red-500 mb-2">Without Checkpoints</h4>
+    <div className="text-sm text-foreground mb-2">The system must scan the log from `Transaction 1` all the way to `Transaction 1,000,000` just to be safe. Recovery time is effectively proportional to the lifespan of the database.</div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm bg-green-500/5 border-green-500/30">
+    <h4 className="font-bold text-green-600 mb-2">With Checkpoints</h4>
+    <div className="text-sm text-foreground mb-2">The DBMS periodically "draws a line in the sand," guaranteeing that all data before this line is safely on the disk. Recovery only scans back to the latest line.</div>
+  </div>
+</div>
+
+---
+
+## 2. How a Checkpoint Works
+
+A checkpoint is an internal DBMS maintenance task. When a checkpoint is triggered (either by a time interval, like every 5 minutes, or a log volume threshold), the DBMS executes the following strict sequence of operations:
+
+1. **Suspend Execution:** Temporarily halt the execution of all new transactions.
+2. **Force-Write Log:** Force all main-memory log records to the physical log on the disk.
+3. **Force-Write Data:** Force all modified (dirty) database buffers from main memory to the physical database disk.
+4. **Write Checkpoint Record:** Append a special `[checkpoint]` record to the log and force it to disk. This record contains a list of all transactions that were currently active at the exact moment the checkpoint occurred.
+5. **Resume Execution:** Allow transactions to continue processing.
+
+<Callout title="Fuzzy Checkpoints" type="info">
+  Modern systems rarely suspend *all* transactions, as that would cause terrible
+  performance bottlenecks. Instead, they use "Fuzzy Checkpoints" which track the
+  oldest unwritten dirty page and allow transactions to continue while
+  background writers slowly flush buffers to disk.
+</Callout>
+
+---
+
+## 3. Recovery Logic with Checkpoints
+
+When the system restarts after a crash, the recovery manager searches backward through the log to find the _most recent_ `[checkpoint]` record.
+
+Once found, the recovery manager uses the checkpoint to divide transactions into two categories:
+
+- **Transactions committed before the checkpoint:** Ignored. The checkpoint guarantees their data is already safely on the disk.
+- **Transactions active during or started after the checkpoint:** Must be evaluated. They will be **REDONE** if they have a `[commit]` record after the checkpoint, or **UNDONE** if they do not.
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">Purpose:</strong> The sole purpose of
+      a checkpoint is to minimize recovery time by limiting how far back the
+      system needs to scan the log file.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Buffer Flushing:</strong> A checkpoint
+      forces <em>database buffers</em> to disk, not just log records. This is
+      what makes it a true synchronization point.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Active Transaction List:</strong> The
+      `[checkpoint]` log record always includes a list of transactions `[T1, T4,
+      T7]` that were currently running when the checkpoint was taken, so the
+      recovery manager knows exactly which transactions still need monitoring.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** A periodic synchronization marker written to the transaction log.
+- **Core Mechanism:** It forces all modified data in volatile RAM to be written permanently to the non-volatile disk.
+- **Significance:** It serves as a "save state," drastically reducing the time required to recover a database after a system crash by preventing unnecessary REDO operations for ancient transactions.

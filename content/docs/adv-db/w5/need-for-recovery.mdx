@@ -20,7 +20,7 @@ The storage of data utilizes different media types, categorized by their speed a
 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
   <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
     <h4 className="font-bold text-red-500 mb-2">Main Memory (Volatile)</h4>
-    <p className="text-sm text-foreground mb-2">Fast, working memory (RAM) where active database buffers reside.</p>
+    <div className="text-sm text-foreground mb-2">Fast, working memory (RAM) where active database buffers reside.</div>
     <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
       <li><strong>Risk:</strong> Does not survive system crashes. If power is lost, all unwritten data in the buffers vanishes instantly.</li>
     </ul>
@@ -28,9 +28,9 @@ The storage of data utilizes different media types, categorized by their speed a
 
 <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
   <h4 className="font-bold text-blue-500 mb-2">Magnetic Disk (Non-Volatile)</h4>
-  <p className="text-sm text-foreground mb-2">
+  <div className="text-sm text-foreground mb-2">
     Online storage where the actual database files are kept.
-  </p>
+  </div>
   <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
     <li>
       <strong>Risk:</strong> Slower but survives power loss. However, it is
@@ -43,9 +43,9 @@ The storage of data utilizes different media types, categorized by their speed a
   <h4 className="font-bold text-purple-500 mb-2">
     Magnetic/Optical Tape (Offline)
   </h4>
-  <p className="text-sm text-foreground mb-2">
+  <div className="text-sm text-foreground mb-2">
     Used primarily for long-term backups.
-  </p>
+  </div>
   <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
     <li>
       <strong>Benefit:</strong> Highly reliable offline storage, but strictly
@@ -56,7 +56,7 @@ The storage of data utilizes different media types, categorized by their speed a
 
   <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm bg-green-500/5 border-green-500/30">
     <h4 className="font-bold text-green-600 mb-2">Stable Storage (Ideal State)</h4>
-    <p className="text-sm text-foreground mb-2">A theoretical/practical concept of unbreakable storage.</p>
+    <div className="text-sm text-foreground mb-2">A theoretical/practical concept of unbreakable storage.</div>
     <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
       <li><strong>How it works:</strong> Information is replicated across several non-volatile media devices with completely independent failure modes (e.g., RAID configurations in different physical locations).</li>
     </ul>
@@ -74,7 +74,7 @@ A DBMS must be prepared to handle various failure scenarios. Regardless of the e
     <div className="bg-orange-500/10 text-orange-500 font-bold px-3 py-1 rounded border border-orange-500/20 whitespace-nowrap">System Crashes</div>
     <div>
       <h4 className="font-bold text-foreground">Hardware/Software Interruptions</h4>
-      <p className="text-sm text-muted-foreground">Caused by OS bugs, power failures, or motherboard faults. This results in the immediate loss of the main memory and all active database buffers.</p>
+      <div className="text-sm text-muted-foreground">Caused by OS bugs, power failures, or motherboard faults. This results in the immediate loss of the main memory and all active database buffers.</div>
     </div>
   </div>
 
@@ -84,11 +84,11 @@ A DBMS must be prepared to handle various failure scenarios. Regardless of the e
   </div>
   <div>
     <h4 className="font-bold text-foreground">Disk/Drive Corruption</h4>
-    <p className="text-sm text-muted-foreground">
+    <div className="text-sm text-muted-foreground">
       Hard drive head crashes or unreadable disk sectors. This results in the
       loss of parts (or all) of the secondary storage containing the database
       files.
-    </p>
+    </div>
   </div>
 </div>
 
@@ -96,7 +96,7 @@ A DBMS must be prepared to handle various failure scenarios. Regardless of the e
     <div className="bg-blue-500/10 text-blue-500 font-bold px-3 py-1 rounded border border-blue-500/20 whitespace-nowrap">Logical Errors</div>
     <div>
       <h4 className="font-bold text-foreground">Application Software Faults</h4>
-      <p className="text-sm text-muted-foreground">Bad code in the application writing to the database, resulting in internal data inconsistencies (e.g., deducting money from an account but failing to credit the other).</p>
+      <div className="text-sm text-muted-foreground">Bad code in the application writing to the database, resulting in internal data inconsistencies (e.g., deducting money from an account but failing to credit the other).</div>
     </div>
   </div>
 </div>
