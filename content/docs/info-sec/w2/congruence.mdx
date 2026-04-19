@@ -5,29 +5,68 @@ description: The mathematical foundation of modular arithmetic and equivalence r
 
 import { MathWrapper } from "@/components/mdx/math-wrapper";
 import { Callout } from "fumadocs-ui/components/callout";
+import { YoutubeEmbed } from "@/components/mdx/youtube-embed";
 
 # Congruence
 
+Watch this video before understanding the concept of congruence.
+
+<YoutubeEmbed
+  videoId="6dZLq77gSGU"
+  title="What does a ≡ b (mod n) mean? Basic Modular Arithmetic, Congruence"
+/>
+
 In number theory and cryptography, **Congruence** is a way of saying that two numbers have the same remainder when divided by a specific number (called the **modulus**). It is the foundational concept behind modular arithmetic.
 
-### The Mathematical Definition
+### The Three Definitions of Congruence
 
-Two integers $a$ and $b$ are said to be **congruent modulo $n$** if their difference $(a - b)$ is an integer multiple of $n$.
+The statement that $a$ and $b$ are congruent modulo $n$ can be interpreted in three mathematically equivalent ways:
 
-This means $n$ perfectly divides $(a - b)$, written mathematically as $n \mid (a - b)$.
+**1. Same Remainder**
+$a$ and $b$ have the exact same remainder when divided by $n$.
+
+**2. Difference is a Multiple**
+The difference $(a - b)$ is an integer multiple of $n$. This means $n$ perfectly divides $(a - b)$, written mathematically as $n \mid (a - b)$.
+
+**3. Algebraic Form**
+$a$ can be written as a multiple of $n$ plus $b$, formatted as $a = k \cdot n + b$ for some integer $k$.
 
 <MathWrapper title="Congruence Notation">$$ a \equiv b \pmod n $$</MathWrapper>
 
-**Example:**
+### 3 Ways to Prove Congruence
 
+Let's prove that the statement $38 \equiv 14 \pmod{12}$ is true using all three definitions:
+
+**1. Using the "Same Remainder" Definition:**
 $$
 \begin{aligned}
-38 &\equiv 14 \pmod{12} \\
-38 \pmod{12} &= 14 \\
-\frac{38}{12} &= 2 \text{ remainder } 14 \\
-\mathbf{14} &= \mathbf{14} \text{ Match}
+\frac{38}{12} &= 3 \text{ remainder } \mathbf{2} \\
+\frac{14}{12} &= 1 \text{ remainder } \mathbf{2} \\
+\mathbf{2} &= \mathbf{2} \text{ Match}
 \end{aligned}
 $$
+Since both numbers yield the exact same remainder when divided by $12$, the congruence is confirmed true!
+
+**2. Using the "Difference is a Multiple" Definition:**
+We apply the formula $n \mid (a - b)$:
+$$
+\begin{aligned}
+12 &\mid (38 - 14) \\
+12 &\mid 24
+\end{aligned}
+$$
+Since $12$ perfectly divides $24$ without a remainder, the congruence is confirmed true!
+
+**3. Using the "Algebraic Form" Definition:**
+$$
+\begin{aligned}
+38 &= k \cdot 12 + 14 \\
+38 &= \mathbf{2} \cdot 12 + 14 \\
+38 &= 24 + 14 \\
+\mathbf{38} &= \mathbf{38} \text{ Match}
+\end{aligned}
+$$
+Since we can cleanly format $38$ as an integer multiple of the modulus plus the offset (with integer $k=2$), the congruence is confirmed true!
 
 ---
 
