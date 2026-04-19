@@ -1,0 +1,105 @@
+---
+title: Database Authentication
+description: Verifying user identities across Operating Systems and Database Management Systems.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import msAccessAuthImg from "./files/ms-access-auth.png"; // Jules: Map to Drive
+import oracleAuthImg from "./files/oracle-auth.png"; // Jules: Map to Drive
+
+# Authentication
+
+**Authentication** is the fundamental security mechanism that determines whether a user is genuinely who they claim to be. Before a user can read, write, or modify data, the system must definitively establish their identity.
+
+In enterprise environments, authentication is typically handled via a unique identifier (username/ID) paired with a secret authenticator (password).
+
+---
+
+## 1. Two-Tiered Authentication
+
+A common misconception is that logging into a computer grants automatic access to the database. In secure systems, authentication occurs in distinct layers.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-t-4 border-t-blue-500">
+    <h4 className="font-bold text-foreground mb-2">Tier 1: OS Authentication</h4>
+    <p className="text-sm text-muted-foreground mb-3">Controlled by the System Administrator. Allows the user to access the computer hardware and file system.</p>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
+      <li>Validates the login against the Operating System's directory (e.g., Windows Active Directory).</li>
+      <li>Does <strong>not</strong> guarantee access to the underlying Database Management System (DBMS).</li>
+    </ul>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-t-4 border-t-purple-500">
+    <h4 className="font-bold text-foreground mb-2">Tier 2: DBMS Authentication</h4>
+    <p className="text-sm text-muted-foreground mb-3">Controlled by the Database Administrator (DBA). Allows the user to query and manipulate the actual database.</p>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
+      <li>The DBMS often maintains its own isolated list of valid user identifiers and passwords.</li>
+      <li><strong>Pass-through Validation:</strong> Some advanced DBMS setups validate against the OS list to prevent a user from logging into the DB under a different name than their OS login.</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+## 2. Real-World Implementations
+
+Depending on the scale of the application, authentication UI and logic can vary significantly.
+
+### Desktop & Local Databases (e.g., MS Access)
+
+In simpler, file-based database systems, authentication is often applied to the entire database file globally.
+
+<ImageWrapper
+  title="Microsoft Access Password Authentication"
+  lightSrc={msAccessAuthImg}
+  darkSrc={msAccessAuthImg}
+  alt="Two dialog boxes showing MS Access database password creation and subsequent login requirement."
+/>
+
+### Enterprise Databases (e.g., Oracle)
+
+Enterprise systems require granular user accounts. The DBA must explicitly create user profiles, assign them to schemas, and enforce password policies (like mandatory password expiration).
+
+<ImageWrapper
+  title="Oracle DBMS User Authentication"
+  lightSrc={oracleAuthImg}
+  darkSrc={oracleAuthImg}
+  alt="Oracle interface showing the creation of user 'BEECH' with a password, and a subsequent Log On dialog requiring a User Name, Password, and Host String."
+/>
+
+<Callout title="Modern Cloud Authentication" type="info">
+  For Web and Cloud-based services (like online banking or e-government),
+  authentication is highly automated. Systems rarely rely on DBA intervention to
+  create accounts; instead, they use email validation, multi-factor
+  authentication (MFA), and internet services to programmatically verify and
+  provision user identities.
+</Callout>
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">
+        Authentication vs. Authorization:
+      </strong>{" "}
+      Authentication only answers "Who are you?" (Identity). It does{" "}
+      <em>not</em> answer "What are you allowed to do?" (Privileges).
+    </li>
+    <li>
+      <strong className="text-indigo-500">Separation of Duties:</strong>{" "}
+      Remember that System Administrators generally control OS access, whereas
+      Database Administrators (DBAs) control DBMS access.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** The process of verifying a user's claimed identity.
+- **Core Mechanism:** Cross-referencing unique identifiers (usernames) with secret authenticators (passwords) at both the Operating System and Database levels.
+- **Significance:** It is the primary gateway to secure systems. Without strict authentication, all downstream security controls (like permissions and auditing) become completely useless.

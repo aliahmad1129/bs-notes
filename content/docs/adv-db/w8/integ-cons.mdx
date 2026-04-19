@@ -1,0 +1,246 @@
+---
+title: Database Integrity Constraints
+description: Ensuring data accuracy, consistency, and reliability through schema-level rules and referential safeguards.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import referentialIntegrityImg from "./files/referential-integrity.png"; // Jules: Map to Drive
+
+# Integrity Constraints
+
+A database is only as valuable as the accuracy of the data it holds. **Integrity Constraints** are strict mathematical and logical rules defined at the schema level of a Database Management System (DBMS).
+
+Instead of relying on application software (like a Python or Java backend) to validate data, integrity constraints force the DBMS itself to act as the ultimate gatekeeper, instantly rejecting any `INSERT`, `UPDATE`, or `DELETE` operation that violates the rules.
+
+---
+
+## 1. Domain Constraints
+
+The most fundamental level of data integrity operates on individual attributes (columns). A **domain** is the set of all allowable values for a specific attribute.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-blue-500 mb-2">Data Type Verification</h4>
+    <div className="text-sm text-foreground mb-2">The system enforces the strict structural type of the data.</div>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
+      <li><strong>Example:</strong> An `Age` column defined as an `INTEGER` will outright reject a string insertion like `"Twenty"`.</li>
+    </ul>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="font-bold text-purple-500 mb-2">Format & Length</h4>
+    <div className="text-sm text-foreground mb-2">Restricting the size or formatting pattern of the data.</div>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-1">
+      <li><strong>Example:</strong> A `VARCHAR(50)` ensures a name doesn't exceed 50 characters, preventing buffer overflows or storage waste.</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+## 2. Entity Integrity (Primary Keys)
+
+Entity integrity ensures that every row (tuple) in a table is distinct and mathematically identifiable.
+
+**The Golden Rule of Entity Integrity:** _No part of a Primary Key can be NULL._ Because the primary key is the sole mechanism for uniquely identifying a record, allowing it to be `NULL` would mean the database has a record it can no longer reliably reference, retrieve, or link to.
+
+<div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm my-6">
+  <h4 className="font-bold text-foreground mb-3">Key Variations</h4>
+  <ul className="space-y-3 text-sm text-muted-foreground">
+    <li>
+      <strong className="text-foreground">Candidate Key:</strong> Any column (or
+      set of columns) that *could* uniquely identify a row (e.g., Email, SSN,
+      Employee ID).
+    </li>
+    <li>
+      <strong className="text-green-500">Primary Key:</strong> The specific
+      Candidate Key chosen by the database designer to act as the official
+      identifier.
+    </li>
+    <li>
+      <strong className="text-foreground">Composite Key:</strong> A Primary Key
+      made of multiple columns combined (e.g., `CourseID` + `Semester` to
+      uniquely identify a specific class instance).
+    </li>
+  </ul>
+</div>
+
+---
+
+## 3. Referential Integrity (Foreign Keys)
+
+While Entity Integrity governs a _single_ table, **Referential Integrity** governs the relationships _between_ multiple tables.
+
+A **Foreign Key** is an attribute in one table that references the Primary Key in another table. Referential Integrity dictates that **a foreign key value must either perfectly match an existing primary key value in the referenced table, or it must be completely NULL** (if the business logic allows the relationship to be optional).
+
+<Callout title="The Orphan Record Problem" type="warn">
+  Referential integrity prevents "orphan records." If a student is enrolled in a
+  university database, they must be assigned to a valid `Department_ID`. The
+  DBMS will prevent you from deleting a Department if students are still linked
+  to it via a Foreign Key.
+</Callout>
+
+### Handling Deletions and Updates
+
+When a referenced Primary Key is deleted or updated, the DBMS uses referential constraint rules to decide what happens to the linked Foreign Keys:
+
+<div className="overflow-x-auto my-6">
+  <table className="w-full text-left border-collapse">
+    <thead>
+      <tr className="bg-muted/30 border-y border-border/50">
+        <th className="py-3 px-4 font-bold text-foreground">Action Type</th>
+        <th className="py-3 px-4 font-bold text-foreground">Mechanism</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-border/50 bg-card text-sm">
+      <tr>
+        <td className="py-3 px-4 font-bold text-red-500">
+          RESTRICT / NO ACTION
+        </td>
+        <td className="py-3 px-4">
+          The DBMS instantly blocks the deletion of the parent record and throws
+          an error until the child records are handled manually.
+        </td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold text-blue-500">CASCADE</td>
+        <td className="py-3 px-4">
+          If the parent is deleted, all associated child records are
+          automatically deleted by the DBMS. (Highly dangerous but efficient).
+        </td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold text-orange-500">SET NULL</td>
+        <td className="py-3 px-4">
+          The parent is deleted, and the Foreign Key values in all child records
+          are changed to `NULL` (orphaning them safely).
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ImageWrapper
+  title="Referential Integrity Flow"
+  lightSrc={referentialIntegrityImg}
+  darkSrc={referentialIntegrityImg}
+  alt="Diagram showing Table A (Parent) linked to Table B (Child) via a Foreign Key, visually demonstrating how deleting a parent record affects the child based on Cascade, Restrict, and Set Null rules."
+/>
+
+---
+
+## 4. Check Constraints
+
+Sometimes, Domain constraints (Data Types) aren't enough to capture real-world business logic. **Check Constraints** allow database administrators to define custom, boolean (True/False) expressions that data must satisfy before being inserted.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-green-500">
+    <h4 className="font-bold text-foreground mb-2">Valid Examples</h4>
+    <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-2">
+      <li>`CHECK (Age >= 18)` ensures no minors are registered.</li>
+      <li>`CHECK (Salary > 0)` prevents negative compensation values.</li>
+      <li>`CHECK (Status IN ('Active', 'Suspended', 'Closed'))` limits categorical inputs.</li>
+    </ul>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-red-500">
+    <h4 className="font-bold text-foreground mb-2">System Rejection</h4>
+    <div className="text-sm text-muted-foreground">If a backend API attempts to write `Salary = -500`, the database evaluates the CHECK constraint, returns `FALSE`, and aborts the entire transaction, returning an SQL error to the application.</div>
+  </div>
+</div>
+
+---
+
+## 5. SQL Integrity Enhancement Feature (IEF)
+
+Database integrity refers to the correctness, validity, and consistency of stored data. Integrity is typically expressed in terms of constraints, which are consistency rules that the database is not permitted to violate. Maintaining integrity is essential to protect the database from becoming incomplete, inaccurate, or inconsistent, and it prevents data from giving misleading or incorrect results. 
+
+In SQL, the **Integrity Enhancement Feature (IEF)** provides standardized facilities for defining referential integrity and other constraints, allowing constraint checking to be centralized rather than relying on individual application programs.
+
+<div className="space-y-6 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="text-blue-500 font-bold mb-2">Primary Key and Entity Integrity</h4>
+    <div className="text-sm text-muted-foreground space-y-2">
+      <div>A primary key is the candidate key that is selected to identify tuples uniquely within a relation. By definition, a primary key is a minimal identifier, meaning that no subset of the primary key is sufficient to provide unique identification of tuples.</div>
+      <div>Entity integrity is an integrity rule that applies directly to the primary keys of base relations. Entity integrity dictates that in a base relation, <strong className="text-foreground">no attribute of a primary key can be null.</strong> If a null were allowed in any part of a primary key, it would imply that not all of the attributes are necessary to distinguish between tuples, which inherently contradicts the strict definition of a primary key.</div>
+      <div>The SQL standard supports entity integrity through the `PRIMARY KEY` clause in the `CREATE TABLE` and `ALTER TABLE` statements. SQL automatically enforces uniqueness on the primary key column and will reject any `INSERT` or `UPDATE` operation that attempts to create a duplicate value.</div>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="text-purple-500 font-bold mb-2">Foreign Key and Referential Integrity</h4>
+    <div className="text-sm text-muted-foreground space-y-2">
+      <div>A foreign key is an attribute, or set of attributes, within one relation that matches the candidate key of some (possibly the same) relation. The inclusion of a foreign key usually represents a relationship between tuples of the two relations, functioning as a link between the child table containing the foreign key and the parent table containing the matching candidate key value.</div>
+      <div>Referential integrity specifies that if a foreign key exists in a relation, the foreign key value must either match a candidate key value of some tuple in its home (parent) relation or the foreign key value must be wholly null.</div>
+      <div>In the SQL standard, referential integrity is supported through the `FOREIGN KEY` clause. To enforce this constraint, SQL rejects any operations that create a foreign key value without a match. SQL provides referential options for `UPDATE` or `DELETE` operations using `ON UPDATE` and `ON DELETE` subclauses:</div>
+      <ul className="list-disc pl-5 mt-2 space-y-1">
+        <li><strong className="text-foreground">CASCADE:</strong> Deletes or updates the row from the parent table and automatically acts on the child table.</li>
+        <li><strong className="text-foreground">SET NULL:</strong> Deletes or updates the parent row and sets the foreign key values in the child table to null.</li>
+        <li><strong className="text-foreground">SET DEFAULT:</strong> Deletes or updates the parent row and sets each component of the foreign key in the child table to its default value.</li>
+        <li><strong className="text-foreground">NO ACTION:</strong> Rejects the delete or update operation from the parent table.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h4 className="text-green-500 font-bold mb-2">Domain Constraints</h4>
+    <div className="text-sm text-muted-foreground space-y-2">
+      <div>A domain is the set of allowable values for one or more attributes. Every column has a domain, and domain constraints form restrictions on the set of legal values. The SQL standard provides two main mechanisms explicitly for specifying domains:</div>
+      <ol className="list-decimal pl-5 mt-2 space-y-1">
+        <li>The <strong className="text-foreground">CHECK clause</strong>, which allows a constraint to be defined on a column or the entire table.</li>
+        <li>The <strong className="text-foreground">CREATE DOMAIN statement</strong>, which allows domains to be defined more explicitly by giving the domain a name, a data type, an optional default value, and an optional `CHECK` constraint. It can be removed with `DROP DOMAIN`.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-indigo-500">
+    <h4 className="text-foreground font-bold mb-2">General Constraints and CHECK</h4>
+    <div className="text-sm text-muted-foreground space-y-2">
+      <div>General constraints are additional rules specified by the users or database administrators that define or constrain some aspect of the enterprise. For example, an enterprise rule might prevent a member of staff from managing more than 100 properties at the same time.</div>
+      <div>The ISO standard allows general constraints to be specified using the `CHECK` and `UNIQUE` clauses within the `CREATE` and `ALTER TABLE` statements. Additionally, you can use the `CREATE ASSERTION` statement, which creates an integrity constraint that is not directly linked with a single table definition.</div>
+    </div>
+  </div>
+</div>
+
+<Callout title="Visual Example from the Sources" type="info">
+  In alignment with architectural diagrams like <em>Figure 17.4</em>, referential integrity constraints between tables are deeply important mapping components. 
+  
+  A technical diagram of these relationships (e.g., StaffClient user views of a property rental database like DreamHome) displays associations between tables such as Staff, PropertyForRent, PrivateOwner, BusinessOwner, Client, Viewing, and Lease. It visually specifies primary key to foreign key mappings and dictates actions like <code>ON DELETE NO ACTION</code> and <code>ON UPDATE CASCADE</code>.
+</Callout>
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">
+        Entity vs. Referential Integrity:
+      </strong>{" "}
+      Know the difference! Entity integrity applies to a <em>single</em> table
+      (Primary Keys cannot be NULL). Referential integrity applies to
+      relationships <em>between</em> tables (Foreign Keys must match Primary
+      Keys or be NULL).
+    </li>
+    <li>
+      <strong className="text-indigo-500">Foreign Key NULLs:</strong> A Foreign
+      Key <em>is</em> mathematically allowed to be NULL (unlike a Primary Key),
+      provided the business logic permits a record to exist without a parent.
+    </li>
+    <li>
+      <strong className="text-indigo-500">CASCADE Danger:</strong> In an exam
+      scenario, deleting a Customer who has a cascading relationship with an
+      Orders table will recursively wipe out all of their historical financial
+      orders.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** A strict set of rules defined in the database schema to validate data before it is saved to the disk.
+- **Core Mechanism:** Includes Domain (data types), Entity (Primary Keys), Referential (Foreign Keys), and Check (custom boolean logic) constraints.
+- **Significance:** By pushing validation down to the database layer, the system guarantees perfect data consistency even if the application code or APIs interacting with the database contain bugs or malicious logic.

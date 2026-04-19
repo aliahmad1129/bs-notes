@@ -1,5 +1,33 @@
 ---
 title: Week 8
+description: Database Security - Authentication and Authorization.
 ---
 
-# Advance Database - Week 8
+# Information Security - Week 8
+
+import { WeekOverview } from "@/components/week-overview";
+
+<WeekOverview
+  title="Database Security Principles"
+  description="Understanding the core mechanisms of system access: verifying who a user is (Authentication) and strictly defining what they are allowed to do (Authorization)."
+  modules={[
+    {
+      title: "Integrity Constraints",
+      description:
+        "Ensuring data accuracy, consistency, and reliability through schema-level rules and referential safeguards.",
+      link: "/docs/adv-db/w8/integ-cons",
+    },
+    {
+      title: "Authentication",
+      description:
+        "Verifying user identities across Operating Systems and Database Management Systems.",
+      link: "/docs/adv-db/w8/authen",
+    },
+    {
+      title: "Authorization & Access Control",
+      description:
+        "Governing user privileges through Discretionary (DAC) and Mandatory (MAC) Access Control models.",
+      link: "/docs/adv-db/w8/authoriz",
+    },
+  ]}
+/>

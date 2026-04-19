@@ -1,0 +1,147 @@
+---
+title: Authorization & Access Control
+description: Governing user privileges through Discretionary (DAC) and Mandatory (MAC) Access Control models.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import oracleAuthzImg from "./files/oracle-authz.png"; // Jules: Map to Drive
+
+# Authorization & Access Control
+
+Once a user is successfully authenticated, the system must determine what actions they are permitted to perform. **Authorization** is the process of granting rights or privileges that enable a **subject** (a user or application program) to access an **object** (a database table, view, procedure, or trigger).
+
+The guiding philosophy of database authorization is the **Principle of Least Privilege**: A user should only be granted the exact privileges required to accomplish their specific job duties, and absolutely nothing more.
+
+---
+
+## 1. Discretionary Access Control (DAC)
+
+**DAC** is the most common authorization model used in commercial relational databases. It relies on the SQL standard to manage privileges dynamically.
+
+- **Mechanism:** Managed via SQL `GRANT` and `REVOKE` commands.
+- **Ownership:** The user who creates a database object automatically becomes its owner and gets all privileges on it.
+- **Discretion:** The owner has the "discretion" to pass some or all of their privileges to other users.
+
+<ImageWrapper
+  title="Assigning Privileges in Oracle (DAC)"
+  lightSrc={oracleAuthzImg}
+  darkSrc={oracleAuthzImg}
+  alt="Oracle Security Manager interface showing a user explicitly granting INSERT, SELECT, and UPDATE privileges on the PROPERTYFORRENT table to the ASSISTANT role via generated SQL commands."
+/>
+
+<Callout title="The Trojan Horse Loopholes" type="warn">
+  DAC is highly flexible but inherently vulnerable. Because privileges are
+  passed at the discretion of users, an attacker can trick a highly-privileged
+  manager into running malicious code. The code can silently copy sensitive data
+  into a hidden table owned by the attacker, completely bypassing the manager's
+  intent while technically obeying DAC rules.
+</Callout>
+
+---
+
+## 2. Mandatory Access Control (MAC)
+
+To eliminate the vulnerabilities of DAC, highly secure environments (like military or intelligence databases) use **MAC**. In this model, individual users have _no_ discretion over who accesses their data. Access is governed by rigid, system-wide policies.
+
+### How MAC Works
+
+The DBMS evaluates access requests by comparing two strict variables:
+
+1. **Object Security Class:** Every database object is tagged with a classification (e.g., _Unclassified_, _Confidential_, _Secret_, _Top Secret_).
+2. **Subject Clearance:** Every user is assigned a clearance level.
+
+### The Bell–LaPadula Model
+
+The most popular implementation of MAC is the Bell-LaPadula model, which enforces strict hierarchical security to prevent data leakage. It dictates two unbendable rules:
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-blue-500">
+    <h4 className="font-bold text-foreground mb-2">1. The Simple Security Property</h4>
+    <p className="text-sm font-semibold text-blue-500 mb-1">"No Read Up"</p>
+    <p className="text-sm text-muted-foreground">A subject can only read an object if the subject's clearance class is <strong>greater than or equal to</strong> the object's class. <br/><br/><em>(A 'Secret' user cannot read 'Top Secret' data).</em></p>
+  </div>
+
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm border-l-4 border-l-red-500">
+    <h4 className="font-bold text-foreground mb-2">2. The *-Property (Star Property)</h4>
+    <p className="text-sm font-semibold text-red-500 mb-1">"No Write Down"</p>
+    <p className="text-sm text-muted-foreground">A subject can only write an object if the subject's clearance class is <strong>less than or equal to</strong> the object's class. <br/><br/><em>(A 'Top Secret' user cannot copy data and paste it into an 'Unclassified' file, preventing accidental leaks).</em></p>
+  </div>
+</div>
+
+---
+
+## 3. Comparison: DAC vs. MAC
+
+<div className="overflow-x-auto my-6">
+  <table className="w-full text-left border-collapse">
+    <thead>
+      <tr className="bg-muted/30 border-y border-border/50">
+        <th className="py-3 px-4 font-bold text-foreground">Feature</th>
+        <th className="py-3 px-4 font-bold text-foreground">
+          Discretionary (DAC)
+        </th>
+        <th className="py-3 px-4 font-bold text-foreground">Mandatory (MAC)</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-border/50 bg-card text-sm">
+      <tr>
+        <td className="py-3 px-4 font-bold">Policy Control</td>
+        <td className="py-3 px-4">Controlled by Data Owners (Users)</td>
+        <td className="py-3 px-4">Controlled by the System Administrator</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold">SQL Support</td>
+        <td className="py-3 px-4 text-green-500 font-bold">
+          Native (`GRANT` / `REVOKE`)
+        </td>
+        <td className="py-3 px-4 text-red-500">
+          Not supported in standard SQL
+        </td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold">Flexibility</td>
+        <td className="py-3 px-4">High (Great for standard commerce)</td>
+        <td className="py-3 px-4">Low (Rigid, for high-security sectors)</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-bold">Vulnerability</td>
+        <td className="py-3 px-4 text-orange-500">
+          Susceptible to Trojan Horses
+        </td>
+        <td className="py-3 px-4 text-green-500">
+          Immune to user-level trickery
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">DAC vs. MAC:</strong> Know that DAC
+      allows users to share their own privileges, making it vulnerable to
+      phishing/social engineering. MAC ignores user intent and forces strict
+      top-down system labels.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Bell-LaPadula Star Property:</strong>{" "}
+      You must understand <em>why</em> the "No Write Down" rule exists. It
+      prevents a high-level user (or malware running on their machine) from
+      deliberately or accidentally copying classified data into an unclassified
+      public table.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** The framework governing what authenticated users are allowed to interact with.
+- **Core Mechanism:** Relies on privileges applied to subjects and objects via either Discretionary (user-managed) or Mandatory (system-managed) controls.
+- **Significance:** Enforces the principle of least privilege, ensuring that an exploited user account only compromises a tiny fraction of the database rather than the entire system.
