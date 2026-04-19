@@ -1,5 +1,49 @@
 ---
 title: Week 5
+description: Database Recovery Techniques and Algorithms.
 ---
 
-# Advance Database - Week 5
+import { WeekOverview } from "@/components/week-overview";
+
+<WeekOverview
+  title="Database Recovery"
+  description="Exploring how Database Management Systems maintain consistency and recover from hardware and software failures using transaction logs, checkpoints, and advanced algorithms like ARIES."
+  modules={[
+    {
+      title: "The Need for Recovery",
+      description:
+        "Understanding system failures, storage volatility, and why robust recovery mechanisms are essential.",
+      link: "/docs/adv-db/w5/need-for-recovery",
+    },
+    {
+      title: "Log-Based Recovery",
+      description:
+        "The anatomy of the transaction log file and how journaling safely protects database consistency.",
+      link: "/docs/adv-db/w5/log-based-recovery",
+    },
+    {
+      title: "Deferred & Immediate Update",
+      description:
+        "Analyzing the two primary log-based recovery protocols and their UNDO/REDO requirements.",
+      link: "/docs/adv-db/w5/def-imed-updt",
+    },
+    {
+      title: "Checkpoints",
+      description:
+        "Learn how checkpoints reduce recovery time by heavily synchronizing volatile buffers with the disk.",
+      link: "/docs/adv-db/w5/checkpoints",
+    },
+    {
+      title: "Shadow Paging",
+      description:
+        "An alternative copy-on-write recovery technique manipulating directory pointers instead of parsing logs.",
+      link: "/docs/adv-db/w5/shadow-paging",
+    },
+    {
+      title: "The ARIES Algorithm",
+      description:
+        "Delve into the gold standard of modern recovery algorithms, featuring Repeating History and Compensation Log Records.",
+      link: "/docs/adv-db/w5/aries",
+    },
+  ]}
+/>

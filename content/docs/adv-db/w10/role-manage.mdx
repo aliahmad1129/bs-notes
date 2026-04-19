@@ -1,0 +1,88 @@
+---
+title: Role Management in Databases
+description: Streamlining Discretionary Access Control (DAC) by utilizing privilege grouping.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import roleManagementImg from "./files/role-management-oracle.png"; // Jules: Map to Drive
+
+# Role Management
+
+In a multi-user enterprise database environment, managing user permissions individually is highly inefficient and error-prone. **Role management** is the fundamental mechanism used by Database Administrators (DBAs) to streamline authorization and Discretionary Access Control (DAC).
+
+A **role** is defined simply as a named group of privileges.
+
+---
+
+## 1. The Role Mechanism
+
+Instead of explicitly granting `INSERT`, `SELECT`, and `UPDATE` privileges to fifty individual employees one by one, the DBA utilizes a two-step hierarchical mechanism:
+
+<div className="flex flex-col md:flex-row items-center gap-4 my-6">
+  <div className="flex-1 bg-card border border-border/50 p-5 rounded-xl shadow-sm text-center">
+    <h4 className="font-bold text-blue-500 mb-2">Step 1: Grant to Role</h4>
+    <div className="text-sm text-muted-foreground">
+      The DBA grants specific table privileges to an empty role container (e.g.,
+      `Assistant`).
+    </div>
+  </div>
+  <div className="text-2xl text-muted-foreground">$\rightarrow$</div>
+  <div className="flex-1 bg-card border border-border/50 p-5 rounded-xl shadow-sm text-center">
+    <h4 className="font-bold text-purple-500 mb-2">Step 2: Grant to User</h4>
+    <div className="text-sm text-muted-foreground">
+      The DBA grants the `Assistant` role to the user (e.g., `Beech`). The user
+      instantly inherits all privileges.
+    </div>
+  </div>
+</div>
+
+### Benefits of Using Roles
+
+- **Scalability:** Several users can be assigned the exact same role simultaneously.
+- **Flexibility:** A single user can hold multiple roles at once.
+- **Maintenance:** If business logic changes and assistants no longer need `UPDATE` privileges, the DBA revokes it _once_ from the Role, and it automatically updates for all fifty users holding that role.
+
+<Callout title="Industry Standard Rule" type="info">
+  Because roles allow for significantly easier management across large
+  organizations, it is a strict database administration best practice that
+  **privileges should normally be granted to roles, and never directly to
+  individual users.**
+</Callout>
+
+---
+
+## 2. Practical Example: Oracle Security Manager
+
+Consider a scenario where an assistant needs access to a real estate database table named `PROPERTYFORRENT`.
+
+The DBA uses an interface (like the Oracle Security Manager) to configure this without writing manual SQL scripts. They select the table, choose the `INSERT`, `SELECT`, and `UPDATE` privileges, and apply them to the `ASSISTANT` role.
+
+The DBMS translates this UI interaction into the following SQL logic:
+
+```sql
+GRANT INSERT ON "SCOTT"."PROPERTYFORRENT" TO "ASSISTANT";
+GRANT SELECT ON "SCOTT"."PROPERTYFORRENT" TO "ASSISTANT";
+GRANT UPDATE ON "SCOTT"."PROPERTYFORRENT" TO "ASSISTANT";
+```
+
+<ImageWrapper
+  title="Assigning Privileges to a Role in Oracle"
+  lightSrc={roleManagementImg}
+  darkSrc={roleManagementImg}
+  alt="Oracle Security Manager interface showing a user explicitly granting INSERT, SELECT, and UPDATE privileges on the PROPERTYFORRENT table to the ASSISTANT role."
+/>
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <h4 className="text-indigo-500 font-bold mb-2">Exam Critical Points</h4>
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li><strong className="text-indigo-500">Definition of a Role:</strong> Simply put, a role is a "named group of privileges." It acts as an intermediary container between the raw database object and the human user.</li>
+    <li><strong className="text-indigo-500">DAC Integration:</strong> Understand that Role Management is the primary tool used to implement Discretionary Access Control (DAC) cleanly in large-scale relational databases.</li>
+  </ul>
+</div>
+
+### Comprehensive Summary
+
+- **What it is:** A security mechanism that bundles specific database permissions into named groups.
+- **Core Mechanism:** DBAs grant privileges to a Role, and then grant the Role to Users, rather than mapping privileges to users directly.
+- **Significance:** It drastically reduces administrative overhead, ensures consistent security policies across departments, and simplifies ongoing maintenance.
