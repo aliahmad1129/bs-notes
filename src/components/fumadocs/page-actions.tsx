@@ -89,11 +89,12 @@ export function ViewOptions({
   githubUrl: string
 }) {
   const items = useMemo(() => {
-    const fullMarkdownUrl =
+    const pageUrl = markdownUrl.replace(/\.mdx$/, '')
+    const fullPageUrl =
       typeof window !== 'undefined'
-        ? new URL(markdownUrl, window.location.origin)
+        ? new URL(pageUrl, window.location.origin)
         : 'loading'
-    const q = `Read ${fullMarkdownUrl}, I want to ask questions about it.`
+    const q = `Read ${fullPageUrl}, I want to ask questions about it.`
 
     return [
       {
