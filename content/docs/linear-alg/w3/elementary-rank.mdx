@@ -1,0 +1,233 @@
+---
+title: Elementary Matrices & Rank of a Matrix
+description: Understanding elementary row operations, echelon forms, and calculating the rank of a matrix.
+---
+
+import { MathWrapper } from '@/components/mdx/math-wrapper';
+
+# Elementary Matrices & Rank
+
+To simplify matrices and solve systems of equations, the textbook introduces **Elementary Row Operations**. These are strictly defined mathematical operations that alter the matrix without changing its underlying solution set.
+
+### Elementary Row Operations
+There are three permissible row operations:
+1. **Interchanging** any two rows ($R_i \leftrightarrow R_j$).
+2. **Multiplying** a row by a non-zero scalar ($k R_i$).
+3. **Adding** a multiple of one row to another row ($R_i + k R_j$).
+
+<div className="my-6 overflow-x-auto border border-border/50 rounded-xl bg-card shadow-sm">
+  <div className="w-max mx-auto p-6 flex flex-col items-center gap-4">
+    <div className="text-sm font-bold text-foreground/80 border-b border-border/50 pb-1 w-full text-center">Echelon vs Reduced Echelon Form</div>
+    <div className="flex gap-12">
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-xs text-muted-foreground">Echelon Form</span>
+        <div className="bg-[#0d1117] dark:bg-black/50 border border-blue-500/30 rounded-lg p-4 font-mono shadow-sm">
+          <div className="flex gap-4">
+            <span className="text-blue-400 font-bold border border-blue-400/50 px-1 rounded">1</span>
+            <span className="text-foreground">a</span>
+            <span className="text-foreground">b</span>
+          </div>
+          <div className="flex gap-4 mt-2">
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-blue-400 font-bold border border-blue-400/50 px-1 rounded">1</span>
+            <span className="text-foreground">c</span>
+          </div>
+          <div className="flex gap-4 mt-2">
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-blue-400 font-bold border border-blue-400/50 px-1 rounded">1</span>
+          </div>
+        </div>
+        <span className="text-[10px] text-muted-foreground mt-1">Leading 1s with zeros below.</span>
+      </div>
+
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-xs text-muted-foreground">Reduced Echelon Form</span>
+        <div className="bg-[#0d1117] dark:bg-black/50 border border-green-500/30 rounded-lg p-4 font-mono shadow-sm">
+          <div className="flex gap-4">
+            <span className="text-green-400 font-bold border border-green-400/50 px-1 rounded">1</span>
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-muted-foreground/30">0</span>
+          </div>
+          <div className="flex gap-4 mt-2">
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-green-400 font-bold border border-green-400/50 px-1 rounded">1</span>
+            <span className="text-muted-foreground/30">0</span>
+          </div>
+          <div className="flex gap-4 mt-2">
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-muted-foreground/30">0</span>
+            <span className="text-green-400 font-bold border border-green-400/50 px-1 rounded">1</span>
+          </div>
+        </div>
+        <span className="text-[10px] text-muted-foreground mt-1">Leading 1s with zeros above & below.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+### Rank of a Matrix
+The **Rank** of a matrix is defined as the number of non-zero rows present in the matrix after it has been fully reduced to its echelon (or reduced echelon) form.
+
+---
+
+## Conceptual Questions
+
+### Question 1
+Define the Rank of a matrix based on textbook principles.
+
+**Solution:**
+The rank of a matrix is the total count of non-zero rows that remain after the matrix has been transformed into its row echelon form using elementary row operations.
+
+### Question 2
+If an elementary row operation divides an entire row by zero, is it mathematically valid?
+
+**Solution:**
+No. According to the rules of elementary row operations, a row can only be multiplied (or divided) by a **non-zero scalar**. Dividing by zero is undefined and invalidates the matrix operation.
+
+### Question 3
+What is the visual hallmark difference between an echelon form matrix and a reduced echelon form matrix?
+
+**Solution:**
+In standard echelon form, all entries directly below the leading 1s must be zero, but entries above them can be any number. In reduced echelon form, all entries both below AND above the leading 1s must be zero.
+
+---
+
+## Exercise Questions
+
+### Question 1
+Based on Exercise 2.5 Q1(i), reduce the matrix $A = \begin{bmatrix} 1 & 3 & 5 \\ -6 & 8 & 3 \\ -4 & 6 & 5 \end{bmatrix}$ into its echelon form using elementary row operations.
+
+We use the leading 1 in the first row to eliminate the entries below it by performing $R_2 + 6R_1$ and $R_3 + 4R_1$. Then, we simplify the resulting second row.
+
+<MathWrapper title="Ex 2.5 Reduction to Echelon">
+
+$$
+\begin{aligned}
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ -6+6(1) & 8+6(3) & 3+6(5) \\ -4+4(1) & 6+4(3) & 5+4(5) \end{bmatrix} \quad (R_2+6R_1, R_3+4R_1) \\
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ 0 & 26 & 33 \\ 0 & 18 & 25 \end{bmatrix} \\
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ 0 & 1 & \frac{33}{26} \\ 0 & 18 & 25 \end{bmatrix} \quad \left(\frac{R_2}{26}\right) \\
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ 0 & 1 & \frac{33}{26} \\ 0 & 18-18(1) & 25-18\left(\frac{33}{26}\right) \end{bmatrix} \quad (R_3-18R_2) \\
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ 0 & 1 & \frac{33}{26} \\ 0 & 0 & \frac{28}{13} \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 2
+Continue the process from Question 1 to convert the matrix completely into **Reduced Echelon Form**.
+
+We must turn the leading entry of the third row into a 1, and then use the row operations to create zeros above all the leading 1s.
+
+<MathWrapper title="Reduction to Reduced Echelon">
+
+$$
+\begin{aligned}
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ 0 & 1 & \frac{33}{26} \\ 0 & 0 & 1 \end{bmatrix} \quad \left(R_3 \times \frac{13}{28}\right) \\
+A &\sim \begin{bmatrix} 1 & 3 & 5 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \quad \left(R_2 - \frac{33}{26}R_3\right) \\
+A &\sim \begin{bmatrix} 1 & 3 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \quad (R_1 - 5R_3) \\
+A &\sim \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \quad (R_1 - 3R_2)
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 3
+Determine the rank of the matrix $A$ evaluated in the previous questions.
+
+**Solution:**
+Looking at the final echelon form (or reduced echelon form), there are exactly 3 rows that are not entirely made of zeros. Therefore, the rank of matrix $A$ is $3$.
+
+### Question 4
+Perform the elementary row operation $R_1 \leftrightarrow R_2$ on the matrix $M = \begin{bmatrix} 0 & 4 & -2 \\ 1 & 5 & 7 \\ 3 & 8 & 9 \end{bmatrix}$.
+
+We simply swap the entire first and second rows.
+
+<MathWrapper title="Row Interchange Operation">
+
+$$
+\begin{aligned}
+M &\sim \begin{bmatrix} 1 & 5 & 7 \\ 0 & 4 & -2 \\ 3 & 8 & 9 \end{bmatrix} \quad (R_1 \leftrightarrow R_2)
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 5
+Determine the rank of the singular matrix $B = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{bmatrix}$.
+
+We apply elementary row operations to reduce it to echelon form. Notice that row 2 and row 3 are exact multiples of row 1.
+
+<MathWrapper title="Rank of a Singular Matrix">
+
+$$
+\begin{aligned}
+B &\sim \begin{bmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} \quad (R_2 - 2R_1, R_3 - 3R_1)
+\end{aligned}
+$$
+
+</MathWrapper>
+
+Since there is only $1$ non-zero row remaining, the rank of matrix $B$ is $1$.
+
+### Question 6
+Reduce the $2 \times 3$ matrix $C = \begin{bmatrix} 2 & -4 & 8 \\ 1 & -2 & 4 \end{bmatrix}$ to echelon form and find its rank.
+
+We first swap the rows to get a leading 1 in the top-left position, then eliminate the element below it.
+
+<MathWrapper title="Echelon Form of 2x3 Matrix">
+
+$$
+\begin{aligned}
+C &\sim \begin{bmatrix} 1 & -2 & 4 \\ 2 & -4 & 8 \end{bmatrix} \quad (R_1 \leftrightarrow R_2) \\
+C &\sim \begin{bmatrix} 1 & -2 & 4 \\ 0 & 0 & 0 \end{bmatrix} \quad (R_2 - 2R_1)
+\end{aligned}
+$$
+
+</MathWrapper>
+
+There is only $1$ non-zero row. The rank is $1$.
+
+### Question 7
+What is the rank of the identity matrix $I_4$? Provide a mathematical justification.
+
+**Solution:**
+The $4 \times 4$ identity matrix is already in reduced echelon form. Since all 4 rows possess a leading 1 and none of the rows are entirely zeros, the total number of non-zero rows is exactly 4. Thus, the rank of $I_4$ is $4$.
+
+### Question 8
+Given the matrix $X = \begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 2 & 3 & 4 \end{bmatrix}$, apply the operation $R_3 \to R_3 - 2R_1$.
+
+We subtract exactly 2 times the values of row 1 from row 3. The other rows remain untouched.
+
+<MathWrapper title="Applying Row Operation">
+
+$$
+\begin{aligned}
+X &\sim \begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 2-2(1) & 3-2(0) & 4-2(-1) \end{bmatrix} \quad (R_3 - 2R_1) \\
+X &\sim \begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & 3 & 6 \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 9
+Find the rank of a zero matrix $O = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$.
+
+**Solution:**
+The definition of rank relies on counting the number of non-zero rows in the matrix. Because every single row in a null matrix consists entirely of zeros, there are exactly $0$ non-zero rows. Therefore, the rank of the matrix is $0$.
+
+### Question 10
+Reduce the matrix $Y = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ to reduced echelon form.
+
+This matrix is already in echelon form. To convert it to reduced echelon form, we must eliminate the non-zero elements above the leading 1s working from the bottom up.
+
+<MathWrapper title="Converting to Reduced Echelon">
+
+$$
+\begin{aligned}
+Y &\sim \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \quad (R_1 - R_3, R_2 - R_3) \\
+Y &\sim \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \quad (R_1 - R_2)
+\end{aligned}
+$$
+
+</MathWrapper>

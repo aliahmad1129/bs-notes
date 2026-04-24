@@ -1,0 +1,273 @@
+---
+title: Adjoint and Inverses of Matrices
+description: Finding the inverse of square matrices using the adjoint method.
+---
+
+import { MathWrapper } from "@/components/mdx/math-wrapper";
+
+# Adjoint and Inverses of Matrices
+
+To find the multiplicative inverse of a matrix, we rely on its determinant and its **adjoint**. This process is defined exclusively for square, non-singular matrices.
+
+### The Adjoint of a Matrix
+
+The adjoint of a square matrix $A$ is the transpose of the matrix formed by its cofactors. If $C$ is the matrix of cofactors where each element $a_{ij}$ is replaced by its cofactor $C_{ij}$, then the adjoint is $C^T$.
+
+<div className="my-6 overflow-x-auto border border-border/50 rounded-xl bg-card shadow-sm">
+  <div className="w-max mx-auto p-6 flex flex-col items-center gap-4">
+    <div className="text-sm font-bold text-foreground/80 border-b border-border/50 pb-1 w-full text-center">Forming the Adjoint Matrix</div>
+    <div className="flex items-center gap-6">
+      <div className="bg-[#0d1117] dark:bg-black/50 border border-border/60 rounded-lg p-4 font-mono shadow-sm">
+        <div className="text-center text-xs text-muted-foreground mb-2">Cofactor Matrix ($C$)</div>
+        <div className="flex gap-4">
+          <span className="text-blue-400">$C_{11}$</span>
+          <span className="text-blue-400">$C_{12}$</span>
+        </div>
+        <div className="flex gap-4 mt-2">
+          <span className="text-orange-400">$C_{21}$</span>
+          <span className="text-orange-400">$C_{22}$</span>
+        </div>
+      </div>
+      <div className="text-xl font-black text-foreground/30">$\xrightarrow{\text{Transpose}}$</div>
+      <div className="bg-[#0d1117] dark:bg-black/50 border border-green-500/30 rounded-lg p-4 font-mono shadow-sm">
+        <div className="text-center text-xs text-green-500/80 mb-2">Adjoint Matrix ($Adj A$)</div>
+        <div className="flex gap-4">
+          <span className="text-blue-400">$C_{11}$</span>
+          <span className="text-orange-400">$C_{21}$</span>
+        </div>
+        <div className="flex gap-4 mt-2">
+          <span className="text-blue-400">$C_{12}$</span>
+          <span className="text-orange-400">$C_{22}$</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+### The Inverse of a Matrix
+
+The multiplicative inverse of a matrix $A$ is denoted as $A^{-1}$. When a matrix is multiplied by its inverse, the result is the Identity Matrix ($A A^{-1} = I$).
+
+The formula to calculate the inverse is:
+$$A^{-1} = \frac{1}{|A|} \times Adj(A)$$
+
+---
+
+## Conceptual Questions
+
+### Question 1
+
+What is the mathematical condition required for a square matrix to possess an inverse?
+
+**Solution:**
+A matrix possesses an inverse if and only if it is a non-singular matrix. This means its determinant must not be zero ($|A| \neq 0$). If the determinant is zero, dividing by $|A|$ in the inverse formula results in division by zero, making the inverse undefined.
+
+### Question 2
+
+How does the adjoint of a $2 \times 2$ matrix act as a shortcut compared to the full cofactor method?
+
+**Solution:**
+For a $2 \times 2$ matrix, the adjoint can be found instantly without calculating individual cofactors. You simply swap the positions of the elements on the main diagonal and multiply the elements on the secondary diagonal by $-1$.
+
+---
+
+## Exercise Questions
+
+### Question 1
+
+Evaluate the determinant of the matrix given in Exercise 2.3:
+$A = \begin{bmatrix} 2 & 3 & 1 \\ 1 & -1 & 2 \\ 4 & 1 & 2 \end{bmatrix}$
+
+We expand the determinant along the first row.
+
+<MathWrapper title="Ex 2.3 Q1 (i)">
+
+$$
+\begin{aligned}
+|A| &= 2 \begin{vmatrix} -1 & 2 \\ 1 & 2 \end{vmatrix} - 3 \begin{vmatrix} 1 & 2 \\ 4 & 2 \end{vmatrix} + 1 \begin{vmatrix} 1 & -1 \\ 4 & 1 \end{vmatrix} \\
+|A| &= 2(-2 - 2) - 3(2 - 8) + 1(1 + 4) \\
+|A| &= 2(-4) - 3(-6) + 1(5) \\
+|A| &= -8 + 18 + 5 \\
+|A| &= 15
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 2
+
+Evaluate the trigonometric determinant from Exercise 2.3:
+$M = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$
+
+Expanding along the third row is the most efficient method since it contains two zeros.
+
+<MathWrapper title="Ex 2.3 Q1 (ii)">
+
+$$
+\begin{aligned}
+|M| &= 0 - 0 + 1 \begin{vmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{vmatrix} \\
+|M| &= 1 ((\cos\theta)(\cos\theta) - (-\sin\theta)(\sin\theta)) \\
+|M| &= \cos^2\theta - (-\sin^2\theta) \\
+|M| &= \cos^2\theta + \sin^2\theta \\
+|M| &= 1
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 3
+
+Given the matrix $B = \begin{bmatrix} 2 & 3 & 4 \\ 1 & 0 & 2 \\ 0 & 1 & 3 \end{bmatrix}$, calculate the cofactors of the third row ($B_{31}, B_{32}, B_{33}$) as shown in Exercise 2.3.
+
+We apply the cofactor formula $C_{ij} = (-1)^{i+j} M_{ij}$.
+
+<MathWrapper title="Calculating Row 3 Cofactors">
+
+$$
+\begin{aligned}
+B_{31} &= (-1)^{3+1} \begin{vmatrix} 3 & 4 \\ 0 & 2 \end{vmatrix} = (1)(6 - 0) = 6 \\
+B_{32} &= (-1)^{3+2} \begin{vmatrix} 2 & 4 \\ 1 & 2 \end{vmatrix} = (-1)(4 - 4) = 0 \\
+B_{33} &= (-1)^{3+3} \begin{vmatrix} 2 & 3 \\ 1 & 0 \end{vmatrix} = (1)(0 - 3) = -3
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 4
+
+Using the full matrix of cofactors for $B$, find the Adjoint of matrix $B$. The cofactor matrix is given as $C = \begin{bmatrix} -2 & -3 & 1 \\ -5 & 6 & -2 \\ 6 & 0 & -3 \end{bmatrix}$.
+
+The Adjoint of a matrix is obtained by taking the transpose of its cofactor matrix. We convert the rows of $C$ into columns.
+
+<MathWrapper title="Finding the Adjoint">
+
+$$
+\begin{aligned}
+Adj(B) &= C^T \\
+Adj(B) &= \begin{bmatrix} -2 & -3 & 1 \\ -5 & 6 & -2 \\ 6 & 0 & -3 \end{bmatrix}^T \\
+Adj(B) &= \begin{bmatrix} -2 & -5 & 6 \\ -3 & 6 & 0 \\ 1 & -2 & -3 \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 5
+
+Calculate the final inverse $B^{-1}$ using the Adjoint from the previous question. Assume the determinant $|B| = -9$.
+
+We apply the standard inverse formula by multiplying the adjoint matrix by the scalar $1 / |B|$.
+
+<MathWrapper title="Calculating the Inverse">
+
+$$
+\begin{aligned}
+B^{-1} &= \frac{1}{|B|} \times Adj(B) \\
+B^{-1} &= \frac{1}{-9} \begin{bmatrix} -2 & -5 & 6 \\ -3 & 6 & 0 \\ 1 & -2 & -3 \end{bmatrix} \\
+B^{-1} &= \begin{bmatrix} \frac{2}{9} & \frac{5}{9} & -\frac{6}{9} \\ \frac{3}{9} & -\frac{6}{9} & 0 \\ -\frac{1}{9} & \frac{2}{9} & \frac{3}{9} \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 6
+
+Find the inverse of the $2 \times 2$ matrix $X = \begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.
+
+First, we calculate the determinant, then we use the $2 \times 2$ adjoint shortcut.
+
+<MathWrapper title="Inverse of 2x2 Matrix">
+
+$$
+\begin{aligned}
+|X| &= (4)(6) - (7)(2) = 24 - 14 = 10 \\
+Adj(X) &= \begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix} \\
+X^{-1} &= \frac{1}{10} \begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix} \\
+X^{-1} &= \begin{bmatrix} \frac{6}{10} & -\frac{7}{10} \\ -\frac{2}{10} & \frac{4}{10} \end{bmatrix} = \begin{bmatrix} \frac{3}{5} & -\frac{7}{10} \\ -\frac{1}{5} & \frac{2}{5} \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 7
+
+Verify that $X X^{-1} = I_2$ using the matrices from Question 6.
+
+We perform matrix multiplication by multiplying the original matrix $X$ by its inverse $X^{-1}$.
+
+<MathWrapper title="Verifying the Inverse">
+
+$$
+\begin{aligned}
+X X^{-1} &= \begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix} \begin{bmatrix} \frac{3}{5} & -\frac{7}{10} \\ -\frac{1}{5} & \frac{2}{5} \end{bmatrix} \\
+X X^{-1} &= \begin{bmatrix} 4(\frac{3}{5}) + 7(-\frac{1}{5}) & 4(-\frac{7}{10}) + 7(\frac{2}{5}) \\ 2(\frac{3}{5}) + 6(-\frac{1}{5}) & 2(-\frac{7}{10}) + 6(\frac{2}{5}) \end{bmatrix} \\
+X X^{-1} &= \begin{bmatrix} \frac{12}{5} - \frac{7}{5} & -\frac{28}{10} + \frac{14}{5} \\ \frac{6}{5} - \frac{6}{5} & -\frac{14}{10} + \frac{12}{5} \end{bmatrix} \\
+X X^{-1} &= \begin{bmatrix} \frac{5}{5} & -\frac{28}{10} + \frac{28}{10} \\ 0 & -\frac{14}{10} + \frac{24}{10} \end{bmatrix} \\
+X X^{-1} &= \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 8
+
+Calculate the adjoint of the diagonal matrix $D = \begin{bmatrix} 5 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$.
+
+We calculate the cofactors for the diagonal elements. The off-diagonal cofactors of a diagonal matrix are always zero.
+
+<MathWrapper title="Adjoint of a Diagonal Matrix">
+
+$$
+\begin{aligned}
+C_{11} &= +(6 - 0) = 6 \\
+C_{22} &= +(15 - 0) = 15 \\
+C_{33} &= +(10 - 0) = 10 \\
+Adj(D) &= \begin{bmatrix} 6 & 0 & 0 \\ 0 & 15 & 0 \\ 0 & 0 & 10 \end{bmatrix}^T \\
+Adj(D) &= \begin{bmatrix} 6 & 0 & 0 \\ 0 & 15 & 0 \\ 0 & 0 & 10 \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 9
+
+Verify the property $A(Adj A) = |A|I$ for the matrix $A = \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix}$.
+
+We will evaluate the left-hand side and right-hand side of the equation independently.
+
+<MathWrapper title="Verifying Matrix Property">
+
+$$
+\begin{aligned}
+|A| &= (3)(2) - (1)(4) = 6 - 4 = 2 \\
+Adj(A) &= \begin{bmatrix} 2 & -1 \\ -4 & 3 \end{bmatrix} \\
+A(Adj A) &= \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix} \begin{bmatrix} 2 & -1 \\ -4 & 3 \end{bmatrix} \\
+A(Adj A) &= \begin{bmatrix} (3)(2) + (1)(-4) & (3)(-1) + (1)(3) \\ (4)(2) + (2)(-4) & (4)(-1) + (2)(3) \end{bmatrix} \\
+A(Adj A) &= \begin{bmatrix} 6 - 4 & -3 + 3 \\ 8 - 8 & -4 + 6 \end{bmatrix} \\
+A(Adj A) &= \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} \\
+|A|I &= 2 \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 10
+
+Determine if the matrix $P = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix}$ is invertible.
+
+To determine if the matrix is invertible, we must calculate its determinant. If it is zero, no inverse exists.
+
+<MathWrapper title="Testing for Invertibility">
+
+$$
+\begin{aligned}
+|P| &= 1 \begin{vmatrix} 5 & 6 \\ 8 & 9 \end{vmatrix} - 2 \begin{vmatrix} 4 & 6 \\ 7 & 9 \end{vmatrix} + 3 \begin{vmatrix} 4 & 5 \\ 7 & 8 \end{vmatrix} \\
+|P| &= 1(45 - 48) - 2(36 - 42) + 3(32 - 35) \\
+|P| &= 1(-3) - 2(-6) + 3(-3) \\
+|P| &= -3 + 12 - 9 \\
+|P| &= 0
+\end{aligned}
+$$
+
+</MathWrapper>
+
+Since $|P| = 0$, the matrix is singular and **is not invertible**.
