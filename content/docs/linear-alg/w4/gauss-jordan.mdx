@@ -1,0 +1,337 @@
+---
+title: Gaussian & Gauss-Jordan Elimination
+description: Solving complex linear systems by systematically reducing augmented matrices.
+---
+
+import { MathWrapper } from "@/components/mdx/math-wrapper";
+
+# Gaussian & Gauss-Jordan Elimination
+
+Unlike Cramer's Rule, which relies heavily on determinants, the **Gaussian Elimination** and **Gauss-Jordan Elimination** methods utilize Elementary Row Operations on an **Augmented Matrix** to isolate variables algorithmically.
+
+### The Two Pathways
+
+<div className="my-6 overflow-x-auto border border-border/50 rounded-xl bg-card shadow-sm">
+  <div className="w-max mx-auto p-6 flex items-start gap-8">
+    <div className="flex flex-col items-center gap-4 w-64">
+      <span className="text-sm font-bold text-blue-500 border-b border-blue-500/50 pb-1 w-full text-center">Gaussian Elimination</span>
+      <div className="bg-[#0d1117] dark:bg-black/50 border border-blue-500/30 rounded-lg p-3 font-mono text-sm shadow-sm w-full text-center">
+        Row Echelon Form
+      </div>
+      <div className="text-xs text-muted-foreground text-center px-4 leading-relaxed">
+        Creates leading 1s and eliminates elements directly <strong>below</strong> them.
+      </div>
+      <div className="bg-blue-500/10 text-blue-400 font-bold px-3 py-1 rounded text-xs">
+        Requires Back-Substitution
+      </div>
+    </div>
+
+    <div className="w-px h-40 bg-border/50 self-center"></div>
+
+    <div className="flex flex-col items-center gap-4 w-64">
+      <span className="text-sm font-bold text-green-500 border-b border-green-500/50 pb-1 w-full text-center">Gauss-Jordan Elimination</span>
+      <div className="bg-[#0d1117] dark:bg-black/50 border border-green-500/30 rounded-lg p-3 font-mono text-sm shadow-sm w-full text-center">
+        Reduced Row Echelon Form
+      </div>
+      <div className="text-xs text-muted-foreground text-center px-4 leading-relaxed">
+        Creates leading 1s and eliminates elements <strong>both above and below</strong> them.
+      </div>
+      <div className="bg-green-500/10 text-green-400 font-bold px-3 py-1 rounded text-xs">
+        Direct Variable Solutions
+      </div>
+    </div>
+
+  </div>
+</div>
+
+---
+
+## Conceptual Questions
+
+### Question 1
+
+What is an Augmented Matrix?
+
+**Solution:**
+An augmented matrix is a unified matrix that combines the coefficient matrix of a linear system with the constant matrix. It is formed by appending the constants as an additional final column, usually separated by a vertical line. This allows row operations to be performed on both the coefficients and constants simultaneously.
+
+### Question 2
+
+Why is Gauss-Jordan elimination considered a complete method compared to standard Gaussian elimination?
+
+**Solution:**
+Gaussian elimination stops at row echelon form, meaning it only resolves the final variable directly. The remaining variables must be found sequentially through manual algebraic back-substitution. Gauss-Jordan elimination continues until the coefficient matrix becomes the identity matrix (reduced row echelon form), meaning every variable is solved directly within the matrix itself without any additional algebra.
+
+---
+
+## Exercise Questions
+
+### Question 1
+
+Solve the system using **Gaussian Elimination**.
+$x + 2y - z = 3$
+$2x + 5y + 2z = 10$
+$x + 3y + 4z = 9$
+
+We formulate the augmented matrix and apply elementary row operations to achieve Row Echelon Form.
+
+<MathWrapper title="Reduction to Row Echelon Form">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 2 & 5 & 2 & | & 10 \\ 1 & 3 & 4 & | & 9 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 0 & 1 & 4 & | & 4 \\ 0 & 1 & 5 & | & 6 \end{bmatrix} \quad \begin{matrix} R_2 - 2R_1 \\ R_3 - R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 0 & 1 & 4 & | & 4 \\ 0 & 0 & 1 & | & 2 \end{bmatrix} \quad R_3 - R_2
+\end{aligned}
+$$
+
+</MathWrapper>
+
+Now we perform back-substitution algebraically.
+
+<MathWrapper title="Back-Substitution">
+
+$$
+\begin{aligned}
+z &= 2 \\
+y + 4z &= 4 \implies y + 4(2) = 4 \implies y = -4 \\
+x + 2y - z &= 3 \implies x + 2(-4) - (2) = 3 \implies x - 10 = 3 \implies x = 13 \\
+x &= 13, \quad y = -4, \quad z = 2
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 2
+
+Solve the system using **Gaussian Elimination**.
+$2x + 4y - 6z = -4$
+$x + 5y + 3z = 10$
+$x + 3y + 2z = 5$
+
+<MathWrapper title="Gaussian Reduction">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 2 & 4 & -6 & | & -4 \\ 1 & 5 & 3 & | & 10 \\ 1 & 3 & 2 & | & 5 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 5 & 3 & | & 10 \\ 2 & 4 & -6 & | & -4 \\ 1 & 3 & 2 & | & 5 \end{bmatrix} \quad R_1 \leftrightarrow R_2 \\
+&\sim \begin{bmatrix} 1 & 5 & 3 & | & 10 \\ 0 & -6 & -12 & | & -24 \\ 0 & -2 & -1 & | & -5 \end{bmatrix} \quad \begin{matrix} R_2 - 2R_1 \\ R_3 - R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 5 & 3 & | & 10 \\ 0 & 1 & 2 & | & 4 \\ 0 & -2 & -1 & | & -5 \end{bmatrix} \quad R_2 / (-6) \\
+&\sim \begin{bmatrix} 1 & 5 & 3 & | & 10 \\ 0 & 1 & 2 & | & 4 \\ 0 & 0 & 3 & | & 3 \end{bmatrix} \quad R_3 + 2R_2 \\
+&\sim \begin{bmatrix} 1 & 5 & 3 & | & 10 \\ 0 & 1 & 2 & | & 4 \\ 0 & 0 & 1 & | & 1 \end{bmatrix} \quad R_3 / 3
+\end{aligned}
+$$
+
+</MathWrapper>
+
+<MathWrapper title="Back-Substitution">
+
+$$
+\begin{aligned}
+z &= 1 \\
+y + 2(1) &= 4 \implies y = 2 \\
+x + 5(2) + 3(1) &= 10 \implies x + 13 = 10 \implies x = -3 \\
+x &= -3, \quad y = 2, \quad z = 1
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 3
+
+Solve the system using **Gaussian Elimination**.
+$3x - y + 2z = 12$
+$x + 2y - z = 3$
+$2x - 3y + z = 1$
+
+<MathWrapper title="Gaussian Reduction">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 3 & -1 & 2 & | & 12 \\ 1 & 2 & -1 & | & 3 \\ 2 & -3 & 1 & | & 1 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 3 & -1 & 2 & | & 12 \\ 2 & -3 & 1 & | & 1 \end{bmatrix} \quad R_1 \leftrightarrow R_2 \\
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 0 & -7 & 5 & | & 3 \\ 0 & -7 & 3 & | & -5 \end{bmatrix} \quad \begin{matrix} R_2 - 3R_1 \\ R_3 - 2R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 0 & -7 & 5 & | & 3 \\ 0 & 0 & -2 & | & -8 \end{bmatrix} \quad R_3 - R_2 \\
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 3 \\ 0 & 1 & -\frac{5}{7} & | & -\frac{3}{7} \\ 0 & 0 & 1 & | & 4 \end{bmatrix} \quad \begin{matrix} R_2 / (-7) \\ R_3 / (-2) \end{matrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+<MathWrapper title="Back-Substitution">
+
+$$
+\begin{aligned}
+z &= 4 \\
+y - \frac{5}{7}(4) &= -\frac{3}{7} \implies y = \frac{20}{7} - \frac{3}{7} = \frac{17}{7} \\
+x + 2\left(\frac{17}{7}\right) - 4 &= 3 \implies x = 7 - \frac{34}{7} = \frac{49 - 34}{7} = \frac{15}{7} \\
+x &= \frac{15}{7}, \quad y = \frac{17}{7}, \quad z = 4
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 4
+
+Solve the system using **Gaussian Elimination**.
+$x - y + 2z = 4$
+$2x + y - z = 5$
+$-x + 2y + z = 1$
+
+<MathWrapper title="Gaussian Reduction and Substitution">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 1 & -1 & 2 & | & 4 \\ 2 & 1 & -1 & | & 5 \\ -1 & 2 & 1 & | & 1 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 4 \\ 0 & 3 & -5 & | & -3 \\ 0 & 1 & 3 & | & 5 \end{bmatrix} \quad \begin{matrix} R_2 - 2R_1 \\ R_3 + R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 4 \\ 0 & 1 & 3 & | & 5 \\ 0 & 3 & -5 & | & -3 \end{bmatrix} \quad R_2 \leftrightarrow R_3 \\
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 4 \\ 0 & 1 & 3 & | & 5 \\ 0 & 0 & -14 & | & -18 \end{bmatrix} \quad R_3 - 3R_2 \\
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 4 \\ 0 & 1 & 3 & | & 5 \\ 0 & 0 & 1 & | & \frac{9}{7} \end{bmatrix} \quad R_3 / (-14) \\
+z &= \frac{9}{7} \\
+y + 3\left(\frac{9}{7}\right) &= 5 \implies y = \frac{35}{7} - \frac{27}{7} = \frac{8}{7} \\
+x - \left(\frac{8}{7}\right) + 2\left(\frac{9}{7}\right) &= 4 \implies x = \frac{28}{7} + \frac{8}{7} - \frac{18}{7} = \frac{18}{7} \\
+x &= \frac{18}{7}, \quad y = \frac{8}{7}, \quad z = \frac{9}{7}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 5
+
+Solve the system using **Gaussian Elimination**.
+$x_1 + x_2 - x_3 = 2$
+$x_1 - 2x_2 + x_3 = -1$
+$2x_1 + x_2 + 2x_3 = 5$
+
+<MathWrapper title="Gaussian Reduction and Substitution">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 1 & 1 & -1 & | & 2 \\ 1 & -2 & 1 & | & -1 \\ 2 & 1 & 2 & | & 5 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 1 & -1 & | & 2 \\ 0 & -3 & 2 & | & -3 \\ 0 & -1 & 4 & | & 1 \end{bmatrix} \quad \begin{matrix} R_2 - R_1 \\ R_3 - 2R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 1 & -1 & | & 2 \\ 0 & -1 & 4 & | & 1 \\ 0 & -3 & 2 & | & -3 \end{bmatrix} \quad R_2 \leftrightarrow R_3 \\
+&\sim \begin{bmatrix} 1 & 1 & -1 & | & 2 \\ 0 & 1 & -4 & | & -1 \\ 0 & 0 & -10 & | & -6 \end{bmatrix} \quad \begin{matrix} R_2 \times (-1) \\ R_3 - 3R_2 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 1 & -1 & | & 2 \\ 0 & 1 & -4 & | & -1 \\ 0 & 0 & 1 & | & \frac{3}{5} \end{bmatrix} \quad R_3 / (-10) \\
+x_3 &= \frac{3}{5} \\
+x_2 - 4\left(\frac{3}{5}\right) &= -1 \implies x_2 = -1 + \frac{12}{5} = \frac{7}{5} \\
+x_1 + \frac{7}{5} - \frac{3}{5} &= 2 \implies x_1 = 2 - \frac{4}{5} = \frac{6}{5} \\
+x_1 &= \frac{6}{5}, \quad x_2 = \frac{7}{5}, \quad x_3 = \frac{3}{5}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 6
+
+Solve the system using **Gauss-Jordan Elimination**.
+$x + 2y + z = 8$
+$2x + 3y + z = 11$
+$x + y + z = 6$
+
+We will reduce the matrix completely to Reduced Row Echelon Form.
+
+<MathWrapper title="Gauss-Jordan Complete Reduction">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 1 & 2 & 1 & | & 8 \\ 2 & 3 & 1 & | & 11 \\ 1 & 1 & 1 & | & 6 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 2 & 1 & | & 8 \\ 0 & -1 & -1 & | & -5 \\ 0 & -1 & 0 & | & -2 \end{bmatrix} \quad \begin{matrix} R_2 - 2R_1 \\ R_3 - R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 2 & 1 & | & 8 \\ 0 & 1 & 1 & | & 5 \\ 0 & -1 & 0 & | & -2 \end{bmatrix} \quad R_2 \times (-1) \\
+&\sim \begin{bmatrix} 1 & 0 & -1 & | & -2 \\ 0 & 1 & 1 & | & 5 \\ 0 & 0 & 1 & | & 3 \end{bmatrix} \quad \begin{matrix} R_1 - 2R_2 \\ R_3 + R_2 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 0 & 0 & | & 1 \\ 0 & 1 & 0 & | & 2 \\ 0 & 0 & 1 & | & 3 \end{bmatrix} \quad \begin{matrix} R_1 + R_3 \\ R_2 - R_3 \end{matrix} \\
+x &= 1, \quad y = 2, \quad z = 3
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 7
+
+Solve the system using **Gauss-Jordan Elimination**.
+$2x - y + z = 4$
+$-x + 2y - z = -1$
+$x + y + 2z = 5$
+
+<MathWrapper title="Gauss-Jordan Complete Reduction">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 2 & -1 & 1 & | & 4 \\ -1 & 2 & -1 & | & -1 \\ 1 & 1 & 2 & | & 5 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 1 & 2 & | & 5 \\ -1 & 2 & -1 & | & -1 \\ 2 & -1 & 1 & | & 4 \end{bmatrix} \quad R_1 \leftrightarrow R_3 \\
+&\sim \begin{bmatrix} 1 & 1 & 2 & | & 5 \\ 0 & 3 & 1 & | & 4 \\ 0 & -3 & -3 & | & -6 \end{bmatrix} \quad \begin{matrix} R_2 + R_1 \\ R_3 - 2R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 1 & 2 & | & 5 \\ 0 & 1 & \frac{1}{3} & | & \frac{4}{3} \\ 0 & -3 & -3 & | & -6 \end{bmatrix} \quad R_2 / 3 \\
+&\sim \begin{bmatrix} 1 & 0 & \frac{5}{3} & | & \frac{11}{3} \\ 0 & 1 & \frac{1}{3} & | & \frac{4}{3} \\ 0 & 0 & -2 & | & -2 \end{bmatrix} \quad \begin{matrix} R_1 - R_2 \\ R_3 + 3R_2 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 0 & \frac{5}{3} & | & \frac{11}{3} \\ 0 & 1 & \frac{1}{3} & | & \frac{4}{3} \\ 0 & 0 & 1 & | & 1 \end{bmatrix} \quad R_3 / (-2) \\
+&\sim \begin{bmatrix} 1 & 0 & 0 & | & 2 \\ 0 & 1 & 0 & | & 1 \\ 0 & 0 & 1 & | & 1 \end{bmatrix} \quad \begin{matrix} R_1 - \frac{5}{3}R_3 \\ R_2 - \frac{1}{3}R_3 \end{matrix} \\
+x &= 2, \quad y = 1, \quad z = 1
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 8
+
+Solve the system using **Gauss-Jordan Elimination**.
+$x_1 + 3x_2 - x_3 = 4$
+$2x_1 + 5x_2 + 2x_3 = 11$
+$x_1 + 2x_2 + x_3 = 5$
+
+<MathWrapper title="Gauss-Jordan Complete Reduction">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 1 & 3 & -1 & | & 4 \\ 2 & 5 & 2 & | & 11 \\ 1 & 2 & 1 & | & 5 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 3 & -1 & | & 4 \\ 0 & -1 & 4 & | & 3 \\ 0 & -1 & 2 & | & 1 \end{bmatrix} \quad \begin{matrix} R_2 - 2R_1 \\ R_3 - R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 3 & -1 & | & 4 \\ 0 & 1 & -4 & | & -3 \\ 0 & -1 & 2 & | & 1 \end{bmatrix} \quad R_2 \times (-1) \\
+&\sim \begin{bmatrix} 1 & 0 & 11 & | & 13 \\ 0 & 1 & -4 & | & -3 \\ 0 & 0 & -2 & | & -2 \end{bmatrix} \quad \begin{matrix} R_1 - 3R_2 \\ R_3 + R_2 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 0 & 11 & | & 13 \\ 0 & 1 & -4 & | & -3 \\ 0 & 0 & 1 & | & 1 \end{bmatrix} \quad R_3 / (-2) \\
+&\sim \begin{bmatrix} 1 & 0 & 0 & | & 2 \\ 0 & 1 & 0 & | & 1 \\ 0 & 0 & 1 & | & 1 \end{bmatrix} \quad \begin{matrix} R_1 - 11R_3 \\ R_2 + 4R_3 \end{matrix} \\
+x_1 &= 2, \quad x_2 = 1, \quad x_3 = 1
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 9
+
+Solve the system using **Gauss-Jordan Elimination**.
+$2x_1 + x_2 - x_3 = 1$
+$3x_1 + 2x_2 + x_3 = 10$
+$x_1 - x_2 + 2x_3 = 5$
+
+<MathWrapper title="Gauss-Jordan Complete Reduction">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 2 & 1 & -1 & | & 1 \\ 3 & 2 & 1 & | & 10 \\ 1 & -1 & 2 & | & 5 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 5 \\ 3 & 2 & 1 & | & 10 \\ 2 & 1 & -1 & | & 1 \end{bmatrix} \quad R_1 \leftrightarrow R_3 \\
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 5 \\ 0 & 5 & -5 & | & -5 \\ 0 & 3 & -5 & | & -9 \end{bmatrix} \quad \begin{matrix} R_2 - 3R_1 \\ R_3 - 2R_1 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & -1 & 2 & | & 5 \\ 0 & 1 & -1 & | & -1 \\ 0 & 3 & -5 & | & -9 \end{bmatrix} \quad R_2 / 5 \\
+&\sim \begin{bmatrix} 1 & 0 & 1 & | & 4 \\ 0 & 1 & -1 & | & -1 \\ 0 & 0 & -2 & | & -6 \end{bmatrix} \quad \begin{matrix} R_1 + R_2 \\ R_3 - 3R_2 \end{matrix} \\
+&\sim \begin{bmatrix} 1 & 0 & 1 & | & 4 \\ 0 & 1 & -1 & | & -1 \\ 0 & 0 & 1 & | & 3 \end{bmatrix} \quad R_3 / (-2) \\
+&\sim \begin{bmatrix} 1 & 0 & 0 & | & 1 \\ 0 & 1 & 0 & | & 2 \\ 0 & 0 & 1 & | & 3 \end{bmatrix} \quad \begin{matrix} R_1 - R_3 \\ R_2 + R_3 \end{matrix} \\
+x_1 &= 1, \quad x_2 = 2, \quad x_3 = 3
+\end{aligned}
+$$
+
+</MathWrapper>
+
+### Question 10
+
+Determine if the following system has infinitely many solutions or no solution using **Gaussian Elimination**.
+$x + 2y - z = 4$
+$2x + 4y - 2z = 8$
+$3x + 6y - 3z = 12$
+
+<MathWrapper title="Detecting Dependent Systems">
+
+$$
+\begin{aligned}
+\begin{bmatrix} 1 & 2 & -1 & | & 4 \\ 2 & 4 & -2 & | & 8 \\ 3 & 6 & -3 & | & 12 \end{bmatrix}
+&\sim \begin{bmatrix} 1 & 2 & -1 & | & 4 \\ 0 & 0 & 0 & | & 0 \\ 0 & 0 & 0 & | & 0 \end{bmatrix} \quad \begin{matrix} R_2 - 2R_1 \\ R_3 - 3R_1 \end{matrix}
+\end{aligned}
+$$
+
+</MathWrapper>
+
+Because the entire second and third rows (including the constants) reduce to exactly zero, the equations are strictly proportional. Therefore, the system is dependent and has **infinitely many solutions**.
