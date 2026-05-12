@@ -1,0 +1,139 @@
+---
+title: Core DBMS Concepts (Short)
+description: A concise overview of Object-Relational databases, recovery protocols, views, and indexing.
+---
+
+import { ImageWrapper } from "@/components/mdx/image-wrapper";
+import { Callout } from "fumadocs-ui/components/callout";
+import { MathWrapper } from "@/components/mdx/math-wrapper";
+
+# Core DBMS Concepts: Architecture & Recovery
+
+This module covers fundamental, high-yield Database Management System (DBMS) concepts, including architectural paradigms, recovery mechanisms, virtual tables, and indexing structures.
+
+---
+
+## 1. ORDBMS vs. RDBMS
+
+An **Object-Relational DBMS (ORDBMS)** extends the traditional relational model with object-oriented concepts, bridging the gap between relational data storage and complex application logic.
+
+<div className="my-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h3 className="text-lg font-bold text-blue-500 mb-2">Reuse and Sharing</h3>
+    <p className="text-sm text-muted-foreground">
+      Standard functionality and complex data types (e.g., spatial data) are
+      embedded centrally in the server. They are shared across all applications
+      instead of being hardcoded into individual software clients, massively
+      increasing productivity.
+    </p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-5 shadow-sm">
+    <h3 className="text-lg font-bold text-teal-500 mb-2">
+      Knowledge Preservation
+    </h3>
+    <p className="text-sm text-muted-foreground">
+      It preserves the massive body of knowledge, tools, and established
+      relational structures. Organizations can incrementally adopt
+      object-oriented features without abandoning their legacy RDBMS
+      investments.
+    </p>
+  </div>
+</div>
+
+---
+
+## 2. Database Recovery Protocols
+
+When a system fails, the DBMS relies on **Log Files (Journals)** to restore a consistent state. Logs track exact historical traces, enabling both `UNDO` (before-images) and `REDO` (after-images) operations.
+
+### Immediate vs. Deferred Update
+
+| Feature              | Immediate Update                                                                                         | Deferred Update                                                                                       |
+| :------------------- | :------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| **Core Mechanism**   | Updates are written to the database disk _before_ the transaction commits (using Write-Ahead Logging).   | Updates are _only_ written to the database disk _after_ the transaction successfully commits.         |
+| **Log Write Timing** | Log flushed to disk before DB buffer flush.                                                              | Log flushed to disk before DB update.                                                                 |
+| **REDO Operations**  | Redone if log has both `START` and `COMMIT`. Applies _after-images_.                                     | Redone if log has both `START` and `COMMIT`. Applies _after-images_.                                  |
+| **UNDO Operations**  | **Required.** If log has `START` but no `COMMIT`, _before-images_ are applied to reverse partial writes. | **No Action (No UNDO).** Uncommitted transactions never reached the disk, so nothing needs reversing. |
+
+<Callout title="Write-Ahead Log (WAL) Protocol" type="warn">
+  In immediate update, a strict Write-Ahead Log protocol is mandatory. The log
+  record detailing the change *must* hit the physical disk before the actual
+  database page is overwritten in memory.
+</Callout>
+
+---
+
+## 3. The Power of Views
+
+A **View** is a virtual or derived relation produced dynamically upon request. It does not exist as physical data but rather as a saved query.
+
+<div className="overflow-x-auto my-6">
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 min-w-[700px]">
+    <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+      <h4 className="font-bold text-foreground">Logical Data Independence</h4>
+      <p className="text-xs text-muted-foreground mt-1">
+        Presents a consistent database structure. Underlying tables can be split
+        or altered without breaking user applications.
+      </p>
+    </div>
+    <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+      <h4 className="font-bold text-foreground">Security & Customization</h4>
+      <p className="text-xs text-muted-foreground mt-1">
+        Hides sensitive columns (like salaries) and customizes the data layout
+        specifically for different user roles.
+      </p>
+    </div>
+    <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+      <h4 className="font-bold text-foreground">Reduced Complexity</h4>
+      <p className="text-xs text-muted-foreground mt-1">
+        Transforms massive, multi-table joins into a single, simple virtual
+        table for end-users to query against.
+      </p>
+    </div>
+  </div>
+</div>
+
+---
+
+## 4. Indexing: B+ Trees vs. Heap Files
+
+For databases requiring frequent range searches, standard unordered files (Heap Files) are highly inefficient.
+
+<MathWrapper title="Range Query Example">
+$$A < x, \quad A \le x, \quad A > x$$
+</MathWrapper>
+
+| Structure     | Range Search Mechanism                                                                                            | Efficiency                                                 |
+| :------------ | :---------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------- |
+| **Heap File** | Requires a full linear table scan. The DBMS must check every single block $nBlocks(R)$ because data is unordered. | **Low**: High Disk I/O cost.                               |
+| **B+ Tree**   | Locates the start point via the tree, then simply traverses the linked leaf nodes sequentially.                   | **High**: Minimal Disk I/O. Accesses only relevant blocks. |
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">Recovery Rule:</strong> In Deferred
+      Update, you NEVER UNDO. If it didn't commit, it didn't hit the disk.
+    </li>
+    <li>
+      <strong className="text-indigo-500">View Integrity:</strong> The{" "}
+      <code>WITH CHECK OPTION</code> clause is heavily tested. It prevents rows
+      from being inserted/updated through a view if they violate the view's{" "}
+      <code>WHERE</code> clause.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Log necessity:</strong> Before-images
+      facilitate UNDO (roll-back), while after-images facilitate REDO
+      (roll-forward).
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** A collection of critical architectural mechanics within a DBMS, spanning storage (ORDBMS, B+ Trees), safety (Recovery Logs), and abstraction (Views).
+- **Core Mechanism:** Recovery utilizes before/after images in log files; indexing utilizes ordered leaf-node linking (B+ Trees); and views utilize dynamic query execution over base tables.
+- **Significance:** These features collectively ensure a database is resilient against crashes, fast to query, and secure against unauthorized schema or data access.

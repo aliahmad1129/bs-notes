@@ -1,0 +1,143 @@
+---
+title: DBMS Security, Integrity & Transactions (Long)
+description: In-depth analysis of Access Control, Integrity Constraints, and Transaction ACID properties.
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+# Security, Integrity, and Transactions
+
+This module covers the deeper conceptual mechanics of managing a multi-user database system, focusing on securing data, maintaining logical accuracy, and handling concurrent transactions.
+
+---
+
+## 1. System Security & Access Control
+
+Securing a DBMS requires a layered approach, differentiating between proving identity and granting permissions.
+
+<div className="my-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div className="bg-card border border-l-4 border-l-purple-500 border-border/50 rounded-xl p-5 shadow-sm">
+    <h3 className="text-lg font-bold text-purple-500 mb-2">Authentication</h3>
+    <p className="text-sm text-muted-foreground">
+      The mechanism determining{" "}
+      <strong>if a user is who they claim to be</strong> (e.g., via passwords,
+      2FA). Validating identity at the OS level does not automatically
+      authenticate a user at the DBMS level; the DBA usually sets up separate
+      DBMS accounts.
+    </p>
+  </div>
+  <div className="bg-card border border-l-4 border-l-blue-500 border-border/50 rounded-xl p-5 shadow-sm">
+    <h3 className="text-lg font-bold text-blue-500 mb-2">Authorization</h3>
+    <p className="text-sm text-muted-foreground">
+      The granting of rights/privileges enabling a subject (user/program)
+      legitimate access to an object (table/view). It dictates exactly{" "}
+      <strong>what the authenticated user is permitted to do</strong>.
+    </p>
+  </div>
+</div>
+
+### Access Control Models
+
+**Access Controls** are mechanisms based on granting/revoking privileges. To streamline this, DBAs use **Role Management**—bundling privileges into a "Role" (e.g., `HR_Admin`) and assigning the role to users, rather than assigning rights individually.
+
+| Model                                  | Description                                                                                                | Key Characteristics                                                                                                     |
+| :------------------------------------- | :--------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| **Discretionary Access Control (DAC)** | Users are given rights (via SQL `GRANT`/`REVOKE`) and can pass those rights to others at their discretion. | Common in commercial DBMS. Vulnerable to "trickery" (unauthorized users tricking authorized ones into disclosing data). |
+| **Mandatory Access Control (MAC)**     | Strict, system-wide policies based on clearance levels. Users cannot bypass or alter these rules.          | Uses Security Classes (Top Secret, Secret) and Clearance levels. Relies on the Bell-LaPadula model rules.               |
+
+<Callout title="Bell-LaPadula Model Rules (MAC)" type="info">
+1. **Simple Security Property:** A subject can *read* an object only if `Clearance >= Object Class`.
+2. **Star (*) Property:** A subject can *write* an object only if `Clearance <= Object Class` (prevents copying secret data to unclassified files).
+</Callout>
+
+---
+
+## 2. Integrity Constraints
+
+Integrity constraints are strictly defined consistency rules protecting the database from inaccurate data.
+
+| Concept                   | Application  | The Rule                                                                                | Enforcement (SQL)                                          |
+| :------------------------ | :----------- | :-------------------------------------------------------------------------------------- | :--------------------------------------------------------- |
+| **Entity Integrity**      | Primary Keys | No attribute of a primary key can be `NULL`.                                            | `PRIMARY KEY` clause.                                      |
+| **Referential Integrity** | Foreign Keys | A foreign key must exactly match an existing parent candidate key, or be wholly `NULL`. | `FOREIGN KEY` clause with actions (`CASCADE`, `SET NULL`). |
+
+---
+
+## 3. Transactions & Concurrency Control
+
+A **Transaction** is a logical unit of work (read/write operations) that transforms a database from one consistent state to another. It must output as either completely **Committed** or fully **Aborted** (Rolled back).
+
+### The ACID Properties
+
+Every transaction must guarantee four foundational properties:
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+    <h4 className="font-bold text-amber-500">Atomicity</h4>
+    <p className="text-sm text-muted-foreground">
+      The <em>"all or nothing"</em> rule. Managed by the recovery subsystem. The
+      transaction is fully executed, or not executed at all.
+    </p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+    <h4 className="font-bold text-green-500">Consistency</h4>
+    <p className="text-sm text-muted-foreground">
+      The transaction must transition the DB between valid states. Shared
+      responsibility of the DBMS (constraints) and Application Devs (logic).
+    </p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+    <h4 className="font-bold text-blue-500">Isolation</h4>
+    <p className="text-sm text-muted-foreground">
+      Transactions execute independently. Partial/intermediate results of an
+      incomplete transaction are invisible to concurrent transactions.
+    </p>
+  </div>
+  <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+    <h4 className="font-bold text-purple-500">Durability</h4>
+    <p className="text-sm text-muted-foreground">
+      Once committed, changes are permanently recorded and survive
+      hardware/software failures. Managed by the recovery subsystem.
+    </p>
+  </div>
+</div>
+
+### Concurrency: Timestamps vs. Locking
+
+To maintain _Isolation_, the DBMS must control concurrent execution.
+
+| Protocol         | Mechanism                                                                                                    | Deadlocks                                            | Conflict Handling                                                                                                         |
+| :--------------- | :----------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
+| **Locking**      | Forces transactions to acquire shared/exclusive locks and **wait** for others to release them.               | **Yes.** Can cause deadlocks due to mutual waiting.  | Wait in queue.                                                                                                            |
+| **Timestamping** | Assigns a unique, monotonically increasing logical counter (timestamp) at transaction start. **No waiting.** | **No.** No locks exist, so deadlocks are impossible. | Conflicting transactions are aborted, rolled back, and restarted with a _new_ timestamp. Older transactions get priority. |
+
+---
+
+## Exam Critical Points
+
+<div className="bg-indigo-500/5 border-l-4 border-indigo-500 p-5 rounded-xl my-6 shadow-sm">
+  <ul className="list-disc pl-5 space-y-2 text-sm font-medium text-foreground">
+    <li>
+      <strong className="text-indigo-500">DAC vs MAC:</strong> Remember that DAC
+      relies on user discretion (GRANT/REVOKE), while MAC is rigidly enforced by
+      the OS/DBMS clearance levels.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Timestamp Rule:</strong> When a
+      timestamp-based transaction aborts and restarts, it MUST receive a new
+      timestamp; otherwise, it will be infinitely preempted by younger commits.
+    </li>
+    <li>
+      <strong className="text-indigo-500">Integrity Trap:</strong> Entity
+      integrity forbids NULLs entirely. Referential integrity ALLOWS NULLs
+      (meaning the record has no parent relationship), but forbids matching
+      non-existent parents.
+    </li>
+  </ul>
+</div>
+
+## Comprehensive Summary
+
+- **What it is:** The rulesets governing user access (Security), data validity (Integrity), and operational safety (Transactions).
+- **Core Mechanism:** Auth systems verify identity/rights, constraint checks validate PK/FK logic, and ACID protocols guarantee transaction survivability via locking or timestamping.
+- **Significance:** Without these pillars, databases would instantly succumb to data corruption, unauthorized data breaches, and fatal race conditions in multi-user environments.
