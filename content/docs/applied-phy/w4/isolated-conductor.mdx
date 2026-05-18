@@ -1,0 +1,51 @@
+---
+title: Isolated Conductor
+---
+
+# A Charged Isolated Conductor
+
+<div className="relative w-full aspect-video mb-8 rounded-xl overflow-hidden shadow-lg">
+  <iframe
+    className="absolute top-0 left-0 w-full h-full"
+    src="https://www.youtube.com/embed/bb-V1XKJBfM"
+    title="Isolated Conductor"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+</div>
+
+Conductors contain free electrons that can move easily. When an isolated conductor is given a net charge, these charges move until they reach a state of electrostatic equilibrium.
+
+## 1. Electric Field Inside a Conductor is Zero
+If there were an electric field inside the conductor, the free charges would move. Since they are in equilibrium (not moving), the net electric field inside must be exactly zero.
+$$ \mathbf{E}_{\text{inside}} = 0 $$
+
+## 2. Net Charge Resides on the Surface
+We can prove this using Gauss's Law.
+Imagine a Gaussian surface just inside the physical surface of the conductor.
+*   Since $\mathbf{E} = 0$ everywhere on this surface, the total flux is zero.
+*   According to Gauss's Law ($\Phi = q_{\text{enc}} / \varepsilon_0$), the enclosed charge must be zero.
+*   Therefore, there can be no net charge inside the solid body of the conductor. All excess charge must reside on the outer surface.
+
+## 3. Electric Field at the Surface
+The electric field just outside the surface of a charged conductor must be **perpendicular** to the surface.
+*   If there were a parallel component, charges on the surface would move, violating equilibrium.
+
+Using a tiny cylindrical Gaussian surface (pillbox) penetrating the surface:
+*   Flux inside = 0 (since $E=0$).
+*   Flux parallel to surface = 0 (since $E$ is perpendicular).
+*   Flux outward = $E \cdot A$.
+*   $q_{\text{enc}} = \sigma A$ (where $\sigma$ is the local surface charge density).
+
+$$ E \cdot A = \frac{\sigma A}{\varepsilon_0} \implies \mathbf{E} = \frac{\sigma}{\varepsilon_0} $$
+
+<div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg my-4 border border-blue-100 dark:border-blue-800">
+  <p className="text-sm m-0"><strong>Note:</strong> The magnitude of the electric field just outside a conductor is directly proportional to the local surface charge density $\sigma$.</p>
+</div>
+
+<div className="mt-8 p-6 bg-fd-card rounded-xl border border-fd-border">
+  <h3 className="text-lg font-semibold mb-2 mt-0">Placeholder for Custom Diagram</h3>
+  <p className="text-fd-muted-foreground text-sm">
+    Generate custom visual representations of a charged irregular conductor showing charge accumulating at points (sharp edges) using Nano Banana 2 and place the image here.
+  </p>
+</div>
