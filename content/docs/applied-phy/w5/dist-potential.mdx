@@ -1,0 +1,61 @@
+---
+title: Charge Distributions
+---
+
+# Potential Due to Point and Continuous Charge Distributions
+
+<div className="relative w-full aspect-video mb-8 rounded-xl overflow-hidden shadow-lg">
+  <iframe
+    className="absolute top-0 left-0 w-full h-full"
+    src="https://www.youtube.com/embed/sGoMuXrsFuA"
+    title="Potential Due to Charge Distributions"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+</div>
+
+We can find the electric potential $V$ created by any charge distribution by adding up the contributions from every tiny piece of charge. Because potential is a **scalar** (just a number), this is often much easier than finding the electric field (a vector).
+
+## 1. Potential Due to a Point Charge
+
+For a single point charge $q$, the electric potential at a distance $r$ is:
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \frac{q}{r} $$
+
+*   We assume $V = 0$ at $r = \infty$.
+*   A positive charge creates a positive potential around it.
+*   A negative charge creates a negative potential around it.
+
+<div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg my-4 border border-blue-100 dark:border-blue-800">
+  <p className="text-sm m-0"><strong>Note:</strong> While the electric field drops off as $1/r^2$, the electric potential drops off more slowly, as $1/r$.</p>
+</div>
+
+## 2. Potential Due to Multiple Point Charges
+
+For a group of point charges ($q_1, q_2, \dots, q_n$), the total potential at a point $P$ is the simple algebraic sum of the potentials from each individual charge.
+
+$$ V = \sum_{i=1}^{n} V_i = \frac{1}{4\pi\varepsilon_0} \sum_{i=1}^{n} \frac{q_i}{r_i} $$
+
+Where $r_i$ is the distance from charge $q_i$ to point $P$. Remember to include the signs of the charges!
+
+## 3. Potential Due to a Continuous Charge Distribution
+
+For a solid object (a line, surface, or volume of charge), we break the object into tiny infinitesimally small elements of charge $dq$.
+
+Each tiny $dq$ acts like a point charge and creates a tiny potential $dV$ at point $P$:
+$$ dV = \frac{1}{4\pi\varepsilon_0} \frac{dq}{r} $$
+
+To find the total potential, we integrate over the entire object:
+$$ V = \int dV = \frac{1}{4\pi\varepsilon_0} \int \frac{dq}{r} $$
+
+### Types of Distributions for $dq$
+*   **Linear (Wire/Rod):** $dq = \lambda \, dl$ (where $\lambda$ is charge per unit length)
+*   **Surface (Disk/Sheet):** $dq = \sigma \, dA$ (where $\sigma$ is charge per unit area)
+*   **Volume (Solid Sphere):** $dq = \rho \, dV$ (where $\rho$ is charge per unit volume)
+
+<div className="mt-8 p-6 bg-fd-card rounded-xl border border-fd-border">
+  <h3 className="text-lg font-semibold mb-2 mt-0">Placeholder for Custom Diagram</h3>
+  <p className="text-fd-muted-foreground text-sm">
+    Generate custom visual representations of integrating $dq$ over a continuous body using Nano Banana 2 and place the image here.
+  </p>
+</div>

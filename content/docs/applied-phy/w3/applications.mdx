@@ -1,0 +1,95 @@
+---
+title: Applications of Gauss's Law
+---
+
+# Applications of Gauss's Law
+
+<div className="relative w-full aspect-video mb-8 rounded-xl overflow-hidden shadow-lg">
+  <iframe
+    className="absolute top-0 left-0 w-full h-full"
+    src="https://www.youtube.com/embed/y33N03KzJLc"
+    title="Applications of Gauss's Law"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+</div>
+
+Gauss’s Law is an incredibly powerful tool for calculating electric fields, especially when there is **high symmetry** in the charge distribution.
+
+## How to Apply Gauss's Law
+
+To calculate the electric field $E$ using Gauss's Law $\oint \mathbf{E} \cdot d\mathbf{A} = \frac{q_{\text{enc}}}{\varepsilon_0}$, follow these simple steps:
+
+1.  **Identify the Symmetry:** Look at the charge distribution (spherical, cylindrical, or planar).
+2.  **Choose a Gaussian Surface:** Pick an imaginary closed surface that matches the symmetry. $E$ should be constant in magnitude and either parallel or perpendicular to the surface.
+3.  **Calculate the Flux:** Evaluate $\oint \mathbf{E} \cdot d\mathbf{A}$. Since $E$ is constant over the chosen parts of the surface, this simplifies to $E \times A$.
+4.  **Find the Enclosed Charge ($q_{\text{enc}}$):** Determine how much charge is inside your Gaussian surface.
+5.  **Solve for $E$:** Equate the flux to $q_{\text{enc}} / \varepsilon_0$ and solve for $E$.
+
+---
+
+## 1. Electric Field due to an Infinite Line of Charge
+
+For a very long straight wire with a uniform linear charge density $\lambda$ (charge per unit length).
+
+*   **Symmetry:** Cylindrical.
+*   **Gaussian Surface:** A cylinder of radius $r$ and length $L$ co-axial with the wire.
+*   **Enclosed Charge:** $q_{\text{enc}} = \lambda L$.
+*   **Flux:** The field lines only pass through the curved surface, not the flat ends. Flux $\Phi = E(2\pi r L)$.
+
+**Result:**
+$$E(2\pi r L) = \frac{\lambda L}{\varepsilon_0} \implies \mathbf{E} = \frac{\lambda}{2\pi\varepsilon_0 r}$$
+
+<div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg my-4 border border-blue-100 dark:border-blue-800">
+  <p className="text-sm m-0"><strong>Note:</strong> The electric field decreases as $1/r$, not $1/r^2$ like a point charge.</p>
+</div>
+
+---
+
+## 2. Electric Field due to an Infinite Sheet of Charge
+
+For a large, flat sheet with a uniform surface charge density $\sigma$ (charge per unit area).
+
+*   **Symmetry:** Planar.
+*   **Gaussian Surface:** A "pillbox" (a small cylinder) penetrating the sheet, with cross-sectional area $A$ on each side.
+*   **Enclosed Charge:** $q_{\text{enc}} = \sigma A$.
+*   **Flux:** The field lines pass only through the two flat end caps. Flux $\Phi = EA + EA = 2EA$.
+
+**Result:**
+$$2EA = \frac{\sigma A}{\varepsilon_0} \implies \mathbf{E} = \frac{\sigma}{2\varepsilon_0}$$
+
+<div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg my-4 border border-blue-100 dark:border-blue-800">
+  <p className="text-sm m-0"><strong>Note:</strong> The electric field is uniform (constant) everywhere outside the sheet and does not depend on the distance from the sheet.</p>
+</div>
+
+---
+
+## 3. Electric Field Between Two Parallel Plates
+
+If you have two oppositely charged infinite parallel plates, each with charge density $+\sigma$ and $-\sigma$.
+
+*   **Outside the plates:** The fields from the positive and negative plates cancel out. $E = 0$.
+*   **Between the plates:** The fields add up in the same direction.
+
+**Result:**
+$$\mathbf{E} = \frac{\sigma}{2\varepsilon_0} + \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0}$$
+
+---
+
+## 4. Electric Field Inside a Hollow Conductor
+
+If a charge is placed on a solid or hollow conductor, the charge moves entirely to the outer surface.
+
+*   **Gaussian Surface:** A sphere just inside the surface of the conductor.
+*   **Enclosed Charge:** $q_{\text{enc}} = 0$ (all charge is outside this surface).
+*   **Flux:** $\Phi = E \cdot A = 0$.
+
+**Result:**
+$$\mathbf{E} = 0 \text{ (inside any isolated conductor)}$$
+
+<div className="mt-8 p-6 bg-fd-card rounded-xl border border-fd-border">
+  <h3 className="text-lg font-semibold mb-2 mt-0">Placeholder for Custom Diagram</h3>
+  <p className="text-fd-muted-foreground text-sm">
+    Generate custom visual representations for cylindrical, planar, and spherical Gaussian surfaces using Nano Banana 2 and place the image here.
+  </p>
+</div>

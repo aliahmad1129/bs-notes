@@ -1,0 +1,62 @@
+---
+title: Spherical Charge Distribution
+---
+
+# Spherically Symmetric Charge Distribution
+
+<div className="relative w-full aspect-video mb-8 rounded-xl overflow-hidden shadow-lg">
+  <iframe
+    className="absolute top-0 left-0 w-full h-full"
+    src="https://www.youtube.com/embed/HfrI-OjK2Zk"
+    title="Spherical Charge Distribution"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+</div>
+
+Applying Gauss's Law to spherically symmetric charge distributions is one of its most common and powerful applications.
+
+## Key Concept
+A spherically symmetric charge distribution means the charge density $\rho$ depends only on the distance $r$ from the center, not on the direction.
+
+Because of this symmetry, the electric field $\mathbf{E}$ must point radially outward (or inward) and its magnitude $E$ depends only on $r$.
+
+## The Gaussian Surface
+We always choose a concentric sphere of radius $r$ as our Gaussian surface.
+The area vector $d\mathbf{A}$ and the electric field $\mathbf{E}$ are parallel everywhere on the surface.
+
+Therefore, the flux simplifies to:
+$$ \oint \mathbf{E} \cdot d\mathbf{A} = E \oint dA = E(4\pi r^2) $$
+
+---
+
+## Case 1: Uniformly Charged Solid Sphere
+
+Consider an insulating solid sphere of radius $R$ with total charge $Q$ distributed uniformly throughout its volume.
+
+### Outside the Sphere ($r > R$)
+The Gaussian surface completely encloses the sphere.
+*   **Enclosed Charge:** $q_{\text{enc}} = Q$
+*   **Gauss's Law:** $E(4\pi r^2) = \frac{Q}{\varepsilon_0}$
+*   **Result:** $\mathbf{E} = \frac{1}{4\pi\varepsilon_0} \frac{Q}{r^2}$
+
+<div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg my-4 border border-blue-100 dark:border-blue-800">
+  <p className="text-sm m-0"><strong>Note:</strong> Outside a spherical charge distribution, the electric field behaves exactly as if all the charge were concentrated at a point in the center.</p>
+</div>
+
+### Inside the Sphere ($r < R$)
+The Gaussian surface is inside the sphere. It only encloses a fraction of the total charge.
+*   The volume of the Gaussian sphere is $V' = \frac{4}{3}\pi r^3$.
+*   The total volume is $V = \frac{4}{3}\pi R^3$.
+*   **Enclosed Charge:** $q_{\text{enc}} = Q \frac{V'}{V} = Q \frac{r^3}{R^3}$
+*   **Gauss's Law:** $E(4\pi r^2) = \frac{Q r^3}{\varepsilon_0 R^3}$
+*   **Result:** $\mathbf{E} = \frac{1}{4\pi\varepsilon_0} \frac{Q}{R^3} r$
+
+Here, the electric field increases linearly with distance from the center.
+
+<div className="mt-8 p-6 bg-fd-card rounded-xl border border-fd-border">
+  <h3 className="text-lg font-semibold mb-2 mt-0">Placeholder for Custom Diagram</h3>
+  <p className="text-fd-muted-foreground text-sm">
+    Generate custom visual representation of a solid charged sphere and the Electric Field vs distance (r) graph using Nano Banana 2 and place the image here.
+  </p>
+</div>

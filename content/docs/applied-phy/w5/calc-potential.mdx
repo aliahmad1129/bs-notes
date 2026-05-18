@@ -1,0 +1,50 @@
+---
+title: Calculating Potential
+---
+
+# Calculating Potential from the Electric Field
+
+<div className="relative w-full aspect-video mb-8 rounded-xl overflow-hidden shadow-lg">
+  <iframe
+    className="absolute top-0 left-0 w-full h-full"
+    src="https://www.youtube.com/embed/hTqO3psRsJk"
+    title="Calculating Potential from Electric Field"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+</div>
+
+If you know the electric field $\mathbf{E}$ throughout a region, you can calculate the electric potential difference $\Delta V$ between any two points.
+
+## The Integral Relationship
+
+The potential difference $V_f - V_i$ between an initial point $i$ and a final point $f$ is the negative integral of the electric field $\mathbf{E}$ dot the path element $d\mathbf{s}$.
+
+$$ \Delta V = V_f - V_i = -\int_{i}^{f} \mathbf{E} \cdot d\mathbf{s} $$
+
+*   **Path Independence:** Because the electrostatic force is conservative, the value of this integral is the same regardless of the path taken from $i$ to $f$.
+*   **Moving along the field lines:** If you move exactly in the direction of $\mathbf{E}$, $\mathbf{E} \cdot d\mathbf{s}$ is positive, so $\Delta V$ is negative. This proves that **electric potential decreases as you move in the direction of the electric field.**
+
+## Finding Potential from a Known Field
+
+To find the absolute potential $V$ at a specific point $f$, we usually set the initial point $i$ at infinity, where we define $V_i = 0$.
+
+$$ V = -\int_{\infty}^{f} \mathbf{E} \cdot d\mathbf{s} $$
+
+### Example: Uniform Electric Field
+In a uniform electric field (like between two parallel plates), $E$ is constant.
+If you move a distance $\Delta x$ directly against the field:
+$$ \Delta V = -E \int_{x_i}^{x_f} dx = -E(\Delta x) $$
+Taking magnitude only, $V = Ed$.
+
+## Potential Gradient (Electric Field from Potential)
+If we know the potential $V(x,y,z)$, we can find the electric field by taking the derivative (gradient). The electric field is the negative gradient of the potential.
+
+$$ E_s = -\frac{dV}{ds} $$
+
+In 3D coordinates:
+$$ \mathbf{E} = -\left( \frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j} + \frac{\partial V}{\partial z}\hat{k} \right) $$
+
+<div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg my-4 border border-blue-100 dark:border-blue-800">
+  <p className="text-sm m-0"><strong>Note:</strong> The negative sign means that the electric field points in the direction of the most rapid decrease in electric potential.</p>
+</div>
